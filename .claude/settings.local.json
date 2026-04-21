@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(pip show *)",
+      "Bash(sort -k6 -r)",
+      "Bash(xargs ls *)",
+      "Bash(PYTHONIOENCODING=utf-8 python *)",
+      "WebFetch(domain:polymarket.com)",
+      "WebFetch(domain:x.com)",
+      "Bash(taskkill /F /IM python.exe /T)",
+      "PowerShell(Stop-Process *)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(tasklist)",
+      "Bash(ps -W)",
+      "Bash(PYTHONIOENCODING=utf-8 python main.py --mode polymarket-realtime --interval 60)",
+      "Bash(echo \"PID=$!\")",
+      "Bash(sort find *)",
+      "Bash(grep -v \"0\\\\.0000,8\\\\.8900$\" runtime/realtime_logs/2026-04-21/scan_log.csv)",
+      "Bash(xargs grep *)",
+      "Bash(wmic process *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(taskkill *)",
+      "PowerShell(Get-Process python | Select-Object Id, @{N='Mem\\(MB\\)';E={[math]::Round\\($_.WorkingSet/1MB,0\\)}})"
+    ]
+  }
+}

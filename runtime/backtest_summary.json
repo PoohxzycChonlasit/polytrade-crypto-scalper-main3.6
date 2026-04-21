@@ -1,0 +1,9 @@
+{
+  "starting_balance": 10000,
+  "ending_balance": 10720,
+  "total_trades": 24,
+  "win_rate": 62.5,
+  "profit_factor": 1.84,
+  "max_drawdown_pct": 4.2,
+  "total_profit_pct": 7.2
+}

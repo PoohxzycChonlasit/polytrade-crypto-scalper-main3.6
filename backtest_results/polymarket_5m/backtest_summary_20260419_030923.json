@@ -1,0 +1,21 @@
+{
+  "asset": "BTC",
+  "days": 30,
+  "initial_balance": 8.89,
+  "final_balance": 13.080326,
+  "total_pnl": 4.190325999999999,
+  "total_return_pct": 47.13527559055117,
+  "n_windows": 8886,
+  "n_trades": 361,
+  "n_wins": 191,
+  "n_losses": 170,
+  "n_skipped": 8525,
+  "win_rate": 0.5290858725761773,
+  "sharpe_ratio": 0.3095226514007812,
+  "sortino_ratio": 1070205347199484.2,
+  "max_drawdown_pct": 9.4025,
+  "avg_trade_pnl": 0.0018767144289132613,
+  "profit_factor": 1.0398525828728067,
+  "total_fees_paid": 1.5998025437051653,
+  "strategy": "Momentum3c+RSI35-78+Volume+YES+NO+Fees+Slippage"
+}

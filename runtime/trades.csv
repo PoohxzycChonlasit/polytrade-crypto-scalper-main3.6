@@ -1,0 +1,5 @@
+pair,side,profit_pct,duration_min,result
+BTC/USDT,long,1.8,35,win
+ETH/USDT,long,-1.2,22,loss
+SOL/USDT,long,2.4,41,win
+BTC/USDT,long,1.1,28,win

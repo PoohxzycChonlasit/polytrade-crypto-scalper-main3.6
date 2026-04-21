@@ -1,0 +1,13 @@
+{
+  "name": "polytrade-crypto-scalper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NPM helpers for running the PolyTrade Bot dashboard, tests, and backtest tooling.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dashboard": "node scripts/dashboard.mjs",
+    "backtest:sample": "node scripts/backtest-sample.mjs",
+    "test": "node scripts/test.mjs",
+    "test:agents": "node scripts/test.mjs"
+  }
+}

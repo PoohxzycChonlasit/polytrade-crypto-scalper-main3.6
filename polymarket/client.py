@@ -1,0 +1,316 @@
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from typing import Any
+
+try:
+    from py_clob_client.client import ClobClient
+    from py_clob_client.clob_types import ApiCreds, OrderArgs, OrderType, BalanceAllowanceParams, AssetType
+    _CLOB_AVAILABLE = True
+except ImportError:  # pragma: no cover
+    ClobClient = None  # type: ignore[assignment,misc]
+    ApiCreds = None  # type: ignore[assignment,misc]
+    OrderArgs = None  # type: ignore[assignment,misc]
+    OrderType = None  # type: ignore[assignment,misc]
+    BalanceAllowanceParams = None  # type: ignore[assignment,misc]
+    AssetType = None  # type: ignore[assignment,misc]
+    _CLOB_AVAILABLE = False
+
+try:
+    from web3 import Web3
+    _WEB3_AVAILABLE = True
+except ImportError:
+    Web3 = None  # type: ignore[assignment,misc]
+    _WEB3_AVAILABLE = False
+
+from config.settings import get_settings
+
+# USDC contracts on Polygon (6 decimals)
+# Polymarket migrated to native USDC in 2024 — check both
+_USDC_NATIVE  = "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"  # Native USDC (primary)
+_USDC_BRIDGED = "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"  # USDC.e (bridged, legacy)
+_POLYGON_RPC  = "https://polygon-rpc.com"
+_USDC_ABI     = [{"inputs":[{"name":"account","type":"address"}],"name":"balanceOf","outputs":[{"name":"","type":"uint256"}],"type":"function","stateMutability":"view"}]
+
+
+LOGGER = logging.getLogger(__name__)
+
+BUY = "BUY"
+SELL = "SELL"
+
+
+@dataclass(slots=True)
+class OrderbookSnapshot:
+    token_id: str
+    best_bid: float
+    best_ask: float
+    spread: float
+    bid_size: float
+    ask_size: float
+
+
+@dataclass(slots=True)
+class OrderReceipt:
+    order_id: str
+    status: str
+    token_id: str
+    price: float
+    size: float
+    side: str
+
+
+class PolymarketClient:
+    """Thin wrapper around py-clob-client for CLOB order flow."""
+
+    def __init__(self) -> None:
+        self.settings = get_settings()
+        self._client: Any | None = None
+
+    # ------------------------------------------------------------------
+    # Auth helpers
+    # ------------------------------------------------------------------
+
+    def _require_clob(self) -> Any:
+        if not _CLOB_AVAILABLE:
+            raise RuntimeError(
+                "py-clob-client is not installed. Run: pip install py-clob-client"
+            )
+        if self._client is None:
+            raise RuntimeError(
+                "PolymarketClient not connected. Call connect() first."
+            )
+        return self._client
+
+    def connect(self) -> None:
+        """Create the ClobClient and derive/set L2 API credentials."""
+        if not _CLOB_AVAILABLE:
+            LOGGER.warning("py-clob-client not installed — running in stub mode.")
+            return
+
+        private_key = self.settings.polymarket_private_key.get_secret_value()
+        if not private_key:
+            raise ValueError("POLYMARKET_PRIVATE_KEY is required to connect.")
+
+        LOGGER.info(
+            "Connecting to Polymarket CLOB host=%s chain_id=%s",
+            self.settings.polymarket_host,
+            self.settings.polymarket_chain_id,
+        )
+
+        client = ClobClient(
+            host=self.settings.polymarket_host,
+            chain_id=self.settings.polymarket_chain_id,
+            key=private_key,
+            signature_type=self.settings.polymarket_signature_type,
+            funder=self.settings.polymarket_funder or None,
+        )
+
+        try:
+            creds: Any = client.create_or_derive_api_creds()
+            client.set_api_creds(creds)
+            LOGGER.info("Polymarket L2 API credentials set.")
+        except Exception:
+            LOGGER.exception("Failed to derive Polymarket API credentials.")
+            raise
+
+        self._client = client
+
+    # ------------------------------------------------------------------
+    # Market helpers
+    # ------------------------------------------------------------------
+
+    def get_markets(self, limit: int = 25) -> list[dict[str, Any]]:
+        """Return a list of active CLOB markets (raw dicts from the API)."""
+        client = self._require_clob()
+        markets: list[dict[str, Any]] = []
+        next_cursor = ""
+
+        while len(markets) < limit:
+            try:
+                resp = client.get_markets(next_cursor=next_cursor)
+            except Exception:
+                LOGGER.exception("get_markets call failed.")
+                break
+
+            batch: list[dict[str, Any]] = resp.get("data", [])
+            markets.extend(batch)
+            next_cursor = resp.get("next_cursor", "LTE=")
+            if next_cursor == "LTE=" or not batch:
+                break
+
+        result = markets[:limit]
+        LOGGER.info("Fetched %s CLOB markets.", len(result))
+        return result
+
+    def get_orderbook(self, token_id: str) -> OrderbookSnapshot:
+        """Return a normalized orderbook snapshot for a binary outcome token."""
+        client = self._require_clob()
+        raw = client.get_order_book(token_id)
+
+        bids: list[dict[str, Any]] = raw.bids or []
+        asks: list[dict[str, Any]] = raw.asks or []
+
+        best_bid = float(bids[0]["price"]) if bids else 0.0
+        bid_size = float(bids[0]["size"]) if bids else 0.0
+        best_ask = float(asks[0]["price"]) if asks else 0.0
+        ask_size = float(asks[0]["size"]) if asks else 0.0
+        spread = round(best_ask - best_bid, 6) if best_bid and best_ask else 0.0
+
+        snapshot = OrderbookSnapshot(
+            token_id=token_id,
+            best_bid=best_bid,
+            best_ask=best_ask,
+            spread=spread,
+            bid_size=bid_size,
+            ask_size=ask_size,
+        )
+        LOGGER.debug(
+            "Orderbook | token=%s bid=%.4f ask=%.4f spread=%.6f",
+            token_id,
+            best_bid,
+            best_ask,
+            spread,
+        )
+        return snapshot
+
+    def _fetch_clob_balance(self) -> float:
+        """Primary: Fetch USDC balance via Polymarket CLOB API (~200ms)."""
+        client = self._require_clob()
+        params = BalanceAllowanceParams(asset_type=AssetType.COLLATERAL)
+        res = client.get_balance_allowance(params)
+        raw = res.get("balance", 0)
+        # CLOB returns raw integer in micro-USDC (6 decimals)
+        return int(raw) / 1_000_000
+
+    def _fetch_onchain_balance(self) -> float:
+        """Fallback: Read USDC balance directly from Polygon blockchain.
+        Checks native USDC first, then USDC.e, returns the sum."""
+        if not _WEB3_AVAILABLE:
+            raise RuntimeError("web3 not installed")
+        funder = self.settings.polymarket_funder
+        if not funder:
+            raise ValueError("POLYMARKET_FUNDER not set")
+
+        # Prefer Alchemy RPC (from .env) for reliability
+        rpc_url = getattr(self.settings, "alchemy_url", None) or _POLYGON_RPC
+        w3 = Web3(Web3.HTTPProvider(rpc_url))
+        checksum_addr = Web3.to_checksum_address(funder)
+
+        total = 0.0
+        for label, addr in [("native USDC", _USDC_NATIVE), ("USDC.e", _USDC_BRIDGED)]:
+            try:
+                contract = w3.eth.contract(
+                    address=Web3.to_checksum_address(addr), abi=_USDC_ABI
+                )
+                raw = contract.functions.balanceOf(checksum_addr).call()
+                amount = raw / 1_000_000
+                LOGGER.info("[OnChain] %s balance: $%.4f", label, amount)
+                total += amount
+            except Exception as e:
+                LOGGER.warning("[OnChain] %s check failed: %s", label, e)
+
+        return total
+
+    def get_usdc_balance(self) -> float:
+        """Fetch USDC balance: on-chain wallet balance (source of truth).
+        Also logs CLOB internal balance for reference."""
+        # Log CLOB internal balance (what Polymarket has approved/deposited)
+        try:
+            clob_balance = self._fetch_clob_balance()
+            LOGGER.info("[CLOB] Polymarket internal balance: $%.4f", clob_balance)
+        except Exception as e:
+            LOGGER.warning("CLOB balance check failed: %s", e)
+
+        # On-chain wallet balance is the source of truth for trading capacity
+        try:
+            balance = self._fetch_onchain_balance()
+            LOGGER.info("[Wallet] Total on-chain USDC: $%.4f", balance)
+            return balance
+        except Exception as e:
+            LOGGER.warning("On-chain balance failed: %s — returning 0.0", e)
+            return 0.0
+
+    # ------------------------------------------------------------------
+    # Order flow
+    # ------------------------------------------------------------------
+
+    def place_limit_order(
+        self,
+        token_id: str,
+        price: float,
+        size: float,
+        side: str,
+    ) -> OrderReceipt:
+        """Place a GTC limit order. side must be BUY or SELL."""
+        client = self._require_clob()
+
+        if side not in (BUY, SELL):
+            raise ValueError(f"side must be BUY or SELL, got {side!r}.")
+        if price <= 0 or size <= 0:
+            raise ValueError("price and size must be positive.")
+
+        LOGGER.info(
+            "Placing limit order | token=%s side=%s price=%.4f size=%.4f",
+            token_id,
+            side,
+            price,
+            size,
+        )
+
+        order_args = OrderArgs(token_id=token_id, price=price, size=size, side=side)
+        signed_order = client.create_order(order_args)
+        resp: dict[str, Any] = client.post_order(signed_order, OrderType.GTC)
+
+        order_id: str = resp.get("orderID", resp.get("order_id", "unknown"))
+        status: str = resp.get("status", "unknown")
+        receipt = OrderReceipt(
+            order_id=order_id,
+            status=status,
+            token_id=token_id,
+            price=price,
+            size=size,
+            side=side,
+        )
+        LOGGER.info(
+            "Order placed | id=%s status=%s",
+            receipt.order_id,
+            receipt.status,
+        )
+        return receipt
+
+    def cancel_order(self, order_id: str) -> bool:
+        """Cancel an open order. Returns True if the cancel was accepted."""
+        client = self._require_clob()
+        LOGGER.info("Cancelling order id=%s", order_id)
+        try:
+            client.cancel(order_id)
+            LOGGER.info("Order cancelled id=%s", order_id)
+            return True
+        except Exception:
+            LOGGER.exception("Failed to cancel order id=%s", order_id)
+            return False
+
+    def get_open_orders(self) -> list[dict[str, Any]]:
+        """Return all open orders for the configured account."""
+        client = self._require_clob()
+        try:
+            resp = client.get_orders()
+            orders: list[dict[str, Any]] = resp if isinstance(resp, list) else resp.get("data", [])
+            LOGGER.info("Fetched %s open orders.", len(orders))
+            return orders
+        except Exception:
+            LOGGER.exception("Failed to fetch open orders.")
+            return []
+
+    # ------------------------------------------------------------------
+    # Legacy factory (kept for backward compatibility)
+    # ------------------------------------------------------------------
+
+    def create(self) -> Any | None:
+        """Return the underlying ClobClient after connecting, or None if unavailable."""
+        if not _CLOB_AVAILABLE:
+            LOGGER.warning("py-clob-client not installed — returning None.")
+            return None
+        self.connect()
+        return self._client

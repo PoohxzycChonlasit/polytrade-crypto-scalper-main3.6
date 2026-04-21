@@ -1,0 +1,917 @@
+timestamp_utc,date_th,time_th,asset,feed,decision,confidence,edge,true_prob,setup_quality,signal,position_size,order_id,order_status,skip_reason,daily_pnl_pct,bankroll
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,BTC,BTC/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,ETH,ETH/USD,buy,0.5900,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-et,paper,,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,SOL,SOL/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,DOGE,DOGE/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,HYPE,HYPE/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:49:07.364643+00:00,17/04/2026,15:49:07,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,DOGE,DOGE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6200.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:50:30.524697+00:00,17/04/2026,15:50:30,BNB,BNB/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8450.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,BTC,BTC/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,ETH,ETH/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,XRP,XRP/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6800.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,HYPE,HYPE/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7400.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:51:48.403186+00:00,17/04/2026,15:51:48,BNB,BNB/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8450.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,BTC,BTC/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,SOL,SOL/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,HYPE,HYPE/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:53:08.682692+00:00,17/04/2026,15:53:08,BNB,BNB/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 9050.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,BTC,BTC/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7400.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,SOL,SOL/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,DOGE,DOGE/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7550.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,HYPE,HYPE/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:54:28.124629+00:00,17/04/2026,15:54:28,BNB,BNB/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 9050.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,BTC,BTC/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,SOL,SOL/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7550.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,HYPE,HYPE/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:55:47.851469+00:00,17/04/2026,15:55:47,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,BTC,BTC/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,SOL,SOL/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,HYPE,HYPE/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:57:08.535619+00:00,17/04/2026,15:57:08,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,BTC,BTC/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,ETH,ETH/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7550.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,SOL,SOL/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,DOGE,DOGE/USD,skip,0.6100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8000.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,HYPE,HYPE/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T08:58:28.188395+00:00,17/04/2026,15:58:28,BNB,BNB/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,XRP,XRP/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6200.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,DOGE,DOGE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:00:32.877627+00:00,17/04/2026,16:00:32,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5750.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,BTC,BTC/USD,skip,0.6100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,ETH,ETH/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,XRP,XRP/USD,buy,0.3900,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-xr,paper,,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,DOGE,DOGE/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:01:54.010784+00:00,17/04/2026,16:01:54,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,BTC,BTC/USD,skip,0.6500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,ETH,ETH/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,XRP,XRP/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6300.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:03:20.001628+00:00,17/04/2026,16:03:20,BNB,BNB/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6000.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,ETH,ETH/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,SOL,SOL/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,XRP,XRP/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,HYPE,HYPE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:05:33.665433+00:00,17/04/2026,16:05:33,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,BTC,BTC/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,ETH,ETH/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,SOL,SOL/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,XRP,XRP/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:06:59.020933+00:00,17/04/2026,16:06:59,BNB,BNB/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,BTC,BTC/USD,skip,0.6600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 9600.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,ETH,ETH/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,SOL,SOL/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,XRP,XRP/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,DOGE,DOGE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:08:19.358622+00:00,17/04/2026,16:08:19,BNB,BNB/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7050.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,BTC,BTC/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7200.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,ETH,ETH/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,SOL,SOL/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:10:31.678952+00:00,17/04/2026,16:10:31,BNB,BNB/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 9000.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,SOL,SOL/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,XRP,XRP/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7500.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,DOGE,DOGE/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:11:52.030222+00:00,17/04/2026,16:11:52,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 6150.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,BTC,BTC/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,ETH,ETH/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,SOL,SOL/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,DOGE,DOGE/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,HYPE,HYPE/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:13:12.831686+00:00,17/04/2026,16:13:12,BNB,BNB/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7500.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,SOL,SOL/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5400.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,DOGE,DOGE/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:15:34.010213+00:00,17/04/2026,16:15:34,BNB,BNB/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7650.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,BTC,BTC/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,XRP,XRP/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,DOGE,DOGE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7050.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:16:54.036127+00:00,17/04/2026,16:16:54,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,BTC,BTC/USD,skip,0.6600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,ETH,ETH/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7350.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,SOL,SOL/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,XRP,XRP/USD,skip,0.6100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8850.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,DOGE,DOGE/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:18:12.751018+00:00,17/04/2026,16:18:12,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,ETH,ETH/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7650.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,SOL,SOL/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:20:31.795517+00:00,17/04/2026,16:20:31,BNB,BNB/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5400.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,SOL,SOL/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,HYPE,HYPE/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:21:50.813671+00:00,17/04/2026,16:21:50,BNB,BNB/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5850.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 7950.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,HYPE,HYPE/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8250.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:23:10.284925+00:00,17/04/2026,16:23:10,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 5700.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,BTC,BTC/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,ETH,ETH/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 8100.00 > 5000.00 (50% of balance).,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,SOL,SOL/USD,buy,0.3500,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-so,paper,,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,HYPE,HYPE/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:24:29.050987+00:00,17/04/2026,16:24:29,BNB,BNB/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,BTC,BTC/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,ETH,ETH/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,SOL,SOL/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,XRP,XRP/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,DOGE,DOGE/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:25:49.020046+00:00,17/04/2026,16:25:49,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,BTC,BTC/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,ETH,ETH/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,XRP,XRP/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,DOGE,DOGE/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,HYPE,HYPE/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:27:12.030175+00:00,17/04/2026,16:27:12,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,BTC,BTC/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,ETH,ETH/USD,skip,0.6500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,SOL,SOL/USD,skip,0.6100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,XRP,XRP/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,DOGE,DOGE/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,HYPE,HYPE/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:28:32.540211+00:00,17/04/2026,16:28:32,BNB,BNB/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,DOGE,DOGE/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,HYPE,HYPE/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:30:34.717128+00:00,17/04/2026,16:30:34,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,BTC,BTC/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,XRP,XRP/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,DOGE,DOGE/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,HYPE,HYPE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:31:53.427824+00:00,17/04/2026,16:31:53,BNB,BNB/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,BTC,BTC/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,ETH,ETH/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,SOL,SOL/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,XRP,XRP/USD,skip,0.6600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,DOGE,DOGE/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,HYPE,HYPE/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:33:11.469051+00:00,17/04/2026,16:33:11,BNB,BNB/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,BTC,BTC/USD,skip,0.6500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,SOL,SOL/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,XRP,XRP/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,DOGE,DOGE/USD,skip,0.6700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,HYPE,HYPE/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:34:30.082119+00:00,17/04/2026,16:34:30,BNB,BNB/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,BTC,BTC/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,ETH,ETH/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,XRP,XRP/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,DOGE,DOGE/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:35:47.374923+00:00,17/04/2026,16:35:47,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,BTC,BTC/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,ETH,ETH/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,SOL,SOL/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,XRP,XRP/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,DOGE,DOGE/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:37:06.995898+00:00,17/04/2026,16:37:06,BNB,BNB/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,BTC,BTC/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,ETH,ETH/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,SOL,SOL/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,XRP,XRP/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,DOGE,DOGE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:38:25.390087+00:00,17/04/2026,16:38:25,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,ETH,ETH/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:40:33.974963+00:00,17/04/2026,16:40:33,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,XRP,XRP/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,DOGE,DOGE/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:41:52.127768+00:00,17/04/2026,16:41:52,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,ETH,ETH/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,XRP,XRP/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:43:10.652460+00:00,17/04/2026,16:43:10,BNB,BNB/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,BTC,BTC/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,XRP,XRP/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:44:28.702499+00:00,17/04/2026,16:44:28,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,BTC,BTC/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,ETH,ETH/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,XRP,XRP/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,DOGE,DOGE/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,HYPE,HYPE/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:45:48.308693+00:00,17/04/2026,16:45:48,BNB,BNB/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,BTC,BTC/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,ETH,ETH/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,SOL,SOL/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,DOGE,DOGE/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,HYPE,HYPE/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:47:06.865716+00:00,17/04/2026,16:47:06,BNB,BNB/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,BTC,BTC/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,ETH,ETH/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,XRP,XRP/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,DOGE,DOGE/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,HYPE,HYPE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:48:25.739253+00:00,17/04/2026,16:48:25,BNB,BNB/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,BTC,BTC/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,SOL,SOL/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,XRP,XRP/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,DOGE,DOGE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,HYPE,HYPE/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:50:30.211642+00:00,17/04/2026,16:50:30,BNB,BNB/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,SOL,SOL/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,XRP,XRP/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,DOGE,DOGE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,HYPE,HYPE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:51:48.466704+00:00,17/04/2026,16:51:48,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,BTC,BTC/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,ETH,ETH/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,XRP,XRP/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,DOGE,DOGE/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,HYPE,HYPE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:53:07.025853+00:00,17/04/2026,16:53:07,BNB,BNB/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,SOL,SOL/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,DOGE,DOGE/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,HYPE,HYPE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:54:24.781475+00:00,17/04/2026,16:54:24,BNB,BNB/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,BTC,BTC/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,ETH,ETH/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,SOL,SOL/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,DOGE,DOGE/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,HYPE,HYPE/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:55:43.723927+00:00,17/04/2026,16:55:43,BNB,BNB/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,BTC,BTC/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,ETH,ETH/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,SOL,SOL/USD,skip,0.2400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,XRP,XRP/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,DOGE,DOGE/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,HYPE,HYPE/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:57:02.691816+00:00,17/04/2026,16:57:02,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,BTC,BTC/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,ETH,ETH/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,SOL,SOL/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,XRP,XRP/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,DOGE,DOGE/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,HYPE,HYPE/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T09:58:21.448181+00:00,17/04/2026,16:58:21,BNB,BNB/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,ETH,ETH/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,SOL,SOL/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,XRP,XRP/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,DOGE,DOGE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,HYPE,HYPE/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:00:31.003850+00:00,17/04/2026,17:00:31,BNB,BNB/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,BTC,BTC/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,SOL,SOL/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,XRP,XRP/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,DOGE,DOGE/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,HYPE,HYPE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:01:51.750547+00:00,17/04/2026,17:01:51,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,BTC,BTC/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,ETH,ETH/USD,skip,0.6100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,SOL,SOL/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,XRP,XRP/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,DOGE,DOGE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,HYPE,HYPE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:03:10.643260+00:00,17/04/2026,17:03:10,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,ETH,ETH/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,SOL,SOL/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,XRP,XRP/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,HYPE,HYPE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:05:33.060081+00:00,17/04/2026,17:05:33,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,BTC,BTC/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,ETH,ETH/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,SOL,SOL/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,XRP,XRP/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,DOGE,DOGE/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,HYPE,HYPE/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:06:53.062167+00:00,17/04/2026,17:06:53,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,BTC,BTC/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,ETH,ETH/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,SOL,SOL/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:08:11.803764+00:00,17/04/2026,17:08:11,BNB,BNB/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,BTC,BTC/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,DOGE,DOGE/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:10:33.518748+00:00,17/04/2026,17:10:33,BNB,BNB/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,BTC,BTC/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,ETH,ETH/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:11:51.769460+00:00,17/04/2026,17:11:51,BNB,BNB/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,BTC,BTC/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,ETH,ETH/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,SOL,SOL/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,XRP,XRP/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:13:10.351673+00:00,17/04/2026,17:13:10,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,BTC,BTC/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,SOL,SOL/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,XRP,XRP/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,DOGE,DOGE/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:14:28.269994+00:00,17/04/2026,17:14:28,BNB,BNB/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,BTC,BTC/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,ETH,ETH/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,SOL,SOL/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:15:46.218484+00:00,17/04/2026,17:15:46,BNB,BNB/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,BTC,BTC/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,ETH,ETH/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:17:04.307361+00:00,17/04/2026,17:17:04,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:18:23.964535+00:00,17/04/2026,17:18:23,BNB,BNB/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,ETH,ETH/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,SOL,SOL/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:20:30.740421+00:00,17/04/2026,17:20:30,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,BTC,BTC/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,ETH,ETH/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:21:50.008408+00:00,17/04/2026,17:21:50,BNB,BNB/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,ETH,ETH/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,HYPE,HYPE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:23:09.054687+00:00,17/04/2026,17:23:09,BNB,BNB/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,ETH,ETH/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,XRP,XRP/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,HYPE,HYPE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:24:27.791731+00:00,17/04/2026,17:24:27,BNB,BNB/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,BTC,BTC/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,ETH,ETH/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,XRP,XRP/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,DOGE,DOGE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:25:49.593749+00:00,17/04/2026,17:25:49,BNB,BNB/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,ETH,ETH/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,SOL,SOL/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,DOGE,DOGE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,HYPE,HYPE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:27:07.910164+00:00,17/04/2026,17:27:07,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,BTC,BTC/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,ETH,ETH/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,DOGE,DOGE/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,HYPE,HYPE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:28:26.549665+00:00,17/04/2026,17:28:26,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:30:33.857000+00:00,17/04/2026,17:30:33,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,XRP,XRP/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,HYPE,HYPE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:31:52.699346+00:00,17/04/2026,17:31:52,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,ETH,ETH/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,XRP,XRP/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,HYPE,HYPE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:33:13.554978+00:00,17/04/2026,17:33:13,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,ETH,ETH/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:35:33.325684+00:00,17/04/2026,17:35:33,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:36:52.430090+00:00,17/04/2026,17:36:52,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,HYPE,HYPE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:38:11.468632+00:00,17/04/2026,17:38:11,BNB,BNB/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,BTC,BTC/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,HYPE,HYPE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:39:29.501968+00:00,17/04/2026,17:39:29,BNB,BNB/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:40:48.859007+00:00,17/04/2026,17:40:48,BNB,BNB/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:42:09.239362+00:00,17/04/2026,17:42:09,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:43:27.603045+00:00,17/04/2026,17:43:27,BNB,BNB/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,DOGE,DOGE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:45:33.704725+00:00,17/04/2026,17:45:33,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:46:52.764763+00:00,17/04/2026,17:46:52,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,ETH,ETH/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:48:12.335176+00:00,17/04/2026,17:48:12,BNB,BNB/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,ETH,ETH/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:49:30.132473+00:00,17/04/2026,17:49:30,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:50:47.962405+00:00,17/04/2026,17:50:47,BNB,BNB/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,ETH,ETH/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:52:06.139640+00:00,17/04/2026,17:52:06,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,ETH,ETH/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:53:24.162324+00:00,17/04/2026,17:53:24,BNB,BNB/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,BTC,BTC/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,ETH,ETH/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,XRP,XRP/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:55:32.536158+00:00,17/04/2026,17:55:32,BNB,BNB/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,BTC,BTC/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,XRP,XRP/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:56:50.741129+00:00,17/04/2026,17:56:50,BNB,BNB/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,ETH,ETH/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,XRP,XRP/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:58:09.827742+00:00,17/04/2026,17:58:09,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,BTC,BTC/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,ETH,ETH/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,XRP,XRP/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T10:59:28.937341+00:00,17/04/2026,17:59:28,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,ETH,ETH/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,XRP,XRP/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,DOGE,DOGE/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:00:49.267250+00:00,17/04/2026,18:00:49,BNB,BNB/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,BTC,BTC/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,ETH,ETH/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,SOL,SOL/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,XRP,XRP/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:02:09.054987+00:00,17/04/2026,18:02:09,BNB,BNB/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,BTC,BTC/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,ETH,ETH/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,XRP,XRP/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,DOGE,DOGE/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:03:26.326009+00:00,17/04/2026,18:03:26,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,BTC,BTC/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,ETH,ETH/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,SOL,SOL/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,XRP,XRP/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,DOGE,DOGE/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:05:31.300881+00:00,17/04/2026,18:05:31,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,ETH,ETH/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,SOL,SOL/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,XRP,XRP/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,DOGE,DOGE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:06:50.164564+00:00,17/04/2026,18:06:50,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,BTC,BTC/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,ETH,ETH/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,XRP,XRP/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,DOGE,DOGE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,HYPE,HYPE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:08:08.702813+00:00,17/04/2026,18:08:08,BNB,BNB/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,BTC,BTC/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,ETH,ETH/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,SOL,SOL/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,XRP,XRP/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,DOGE,DOGE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:09:28.202102+00:00,17/04/2026,18:09:28,BNB,BNB/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,BTC,BTC/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,ETH,ETH/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,SOL,SOL/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,XRP,XRP/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,DOGE,DOGE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:10:47.577389+00:00,17/04/2026,18:10:47,BNB,BNB/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,BTC,BTC/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,ETH,ETH/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,SOL,SOL/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,XRP,XRP/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,DOGE,DOGE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:12:08.696094+00:00,17/04/2026,18:12:08,BNB,BNB/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,BTC,BTC/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,ETH,ETH/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,SOL,SOL/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,XRP,XRP/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,DOGE,DOGE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:13:27.511622+00:00,17/04/2026,18:13:27,BNB,BNB/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,BTC,BTC/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,ETH,ETH/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,SOL,SOL/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,XRP,XRP/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,DOGE,DOGE/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:15:30.596324+00:00,17/04/2026,18:15:30,BNB,BNB/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,BTC,BTC/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,ETH,ETH/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,SOL,SOL/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,XRP,XRP/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,DOGE,DOGE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:16:48.241086+00:00,17/04/2026,18:16:48,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,BTC,BTC/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,SOL,SOL/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,XRP,XRP/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,DOGE,DOGE/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,HYPE,HYPE/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:18:05.508280+00:00,17/04/2026,18:18:05,BNB,BNB/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,BTC,BTC/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,ETH,ETH/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,SOL,SOL/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,XRP,XRP/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,DOGE,DOGE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,HYPE,HYPE/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:19:25.726274+00:00,17/04/2026,18:19:25,BNB,BNB/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,BTC,BTC/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,ETH,ETH/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,SOL,SOL/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,XRP,XRP/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,DOGE,DOGE/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:20:43.316827+00:00,17/04/2026,18:20:43,BNB,BNB/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,BTC,BTC/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,ETH,ETH/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,SOL,SOL/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,XRP,XRP/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,DOGE,DOGE/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,HYPE,HYPE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:22:02.810576+00:00,17/04/2026,18:22:02,BNB,BNB/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,ETH,ETH/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,XRP,XRP/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,HYPE,HYPE/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:23:25.598035+00:00,17/04/2026,18:23:25,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,BTC,BTC/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,ETH,ETH/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,HYPE,HYPE/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:25:33.913066+00:00,17/04/2026,18:25:33,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,BTC,BTC/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,ETH,ETH/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,SOL,SOL/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,HYPE,HYPE/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:26:52.784096+00:00,17/04/2026,18:26:52,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,ETH,ETH/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,SOL,SOL/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,XRP,XRP/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,HYPE,HYPE/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:28:10.345899+00:00,17/04/2026,18:28:10,BNB,BNB/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,BTC,BTC/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,ETH,ETH/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,SOL,SOL/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,XRP,XRP/USD,skip,0.6300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,DOGE,DOGE/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,HYPE,HYPE/USD,skip,0.6400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:29:29.551223+00:00,17/04/2026,18:29:29,BNB,BNB/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,BTC,BTC/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,SOL,SOL/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,HYPE,HYPE/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:30:52.665709+00:00,17/04/2026,18:30:52,BNB,BNB/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,BTC,BTC/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,ETH,ETH/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,SOL,SOL/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,DOGE,DOGE/USD,skip,0.6500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,HYPE,HYPE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:32:15.035813+00:00,17/04/2026,18:32:15,BNB,BNB/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,ETH,ETH/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,SOL,SOL/USD,skip,0.6500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,DOGE,DOGE/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=hold — no order placed.,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,HYPE,HYPE/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:33:38.495235+00:00,17/04/2026,18:33:38,BNB,BNB/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,BTC,BTC/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,ETH,ETH/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,SOL,SOL/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,HYPE,HYPE/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:35:31.070156+00:00,17/04/2026,18:35:31,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,ETH,ETH/USD,skip,0.4100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,SOL,SOL/USD,skip,0.5300,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,DOGE,DOGE/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:36:54.917639+00:00,17/04/2026,18:36:54,BNB,BNB/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,BTC,BTC/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,ETH,ETH/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,SOL,SOL/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,XRP,XRP/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,DOGE,DOGE/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,HYPE,HYPE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:38:15.126134+00:00,17/04/2026,18:38:15,BNB,BNB/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,ETH,ETH/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,SOL,SOL/USD,skip,0.4900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,XRP,XRP/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,DOGE,DOGE/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,HYPE,HYPE/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:40:32.020473+00:00,17/04/2026,18:40:32,BNB,BNB/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,BTC,BTC/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,ETH,ETH/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,XRP,XRP/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,DOGE,DOGE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:42:05.394405+00:00,17/04/2026,18:42:05,BNB,BNB/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,BTC,BTC/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,ETH,ETH/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,SOL,SOL/USD,skip,0.3700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,XRP,XRP/USD,skip,0.6800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,HYPE,HYPE/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:43:34.525282+00:00,17/04/2026,18:43:34,BNB,BNB/USD,skip,0.3400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,BTC,BTC/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,ETH,ETH/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,SOL,SOL/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,XRP,XRP/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,DOGE,DOGE/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,HYPE,HYPE/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:45:32.125623+00:00,17/04/2026,18:45:32,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,BTC,BTC/USD,skip,0.4000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,ETH,ETH/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,SOL,SOL/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,XRP,XRP/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,DOGE,DOGE/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,HYPE,HYPE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:46:56.257525+00:00,17/04/2026,18:46:56,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,BTC,BTC/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,ETH,ETH/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,SOL,SOL/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,XRP,XRP/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,DOGE,DOGE/USD,skip,0.4500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,HYPE,HYPE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:48:20.717924+00:00,17/04/2026,18:48:20,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,BTC,BTC/USD,skip,0.2500,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,ETH,ETH/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,SOL,SOL/USD,skip,0.3600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,XRP,XRP/USD,skip,0.3500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,DOGE,DOGE/USD,skip,0.4200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,HYPE,HYPE/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:50:30.806008+00:00,17/04/2026,18:50:30,BNB,BNB/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,BTC,BTC/USD,skip,0.3300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,ETH,ETH/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,SOL,SOL/USD,skip,0.5100,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,XRP,XRP/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,DOGE,DOGE/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,HYPE,HYPE/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:51:55.860526+00:00,17/04/2026,18:51:55,BNB,BNB/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,BTC,BTC/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,ETH,ETH/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,SOL,SOL/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,DOGE,DOGE/USD,skip,0.6200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,HYPE,HYPE/USD,skip,0.2600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:53:22.748766+00:00,17/04/2026,18:53:22,BNB,BNB/USD,skip,0.2800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,BTC,BTC/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,ETH,ETH/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,SOL,SOL/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,XRP,XRP/USD,skip,0.5200,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,HYPE,HYPE/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:55:32.272680+00:00,17/04/2026,18:55:32,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,BTC,BTC/USD,skip,0.4300,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,ETH,ETH/USD,skip,0.3900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,SOL,SOL/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,XRP,XRP/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,DOGE,DOGE/USD,skip,0.3800,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,HYPE,HYPE/USD,skip,0.3200,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:56:59.923525+00:00,17/04/2026,18:56:59,BNB,BNB/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,BTC,BTC/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,ETH,ETH/USD,skip,0.5900,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,SOL,SOL/USD,skip,0.5600,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,XRP,XRP/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,DOGE,DOGE/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,HYPE,HYPE/USD,skip,0.4800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T11:58:27.211457+00:00,17/04/2026,18:58:27,BNB,BNB/USD,skip,0.3000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,BTC,BTC/USD,skip,0.4400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,ETH,ETH/USD,skip,0.4600,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,SOL,SOL/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,XRP,XRP/USD,skip,0.4700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,DOGE,DOGE/USD,skip,0.3100,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,HYPE,HYPE/USD,skip,0.5000,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Max open positions reached (3/3).,0.0000,10000.0000
+2026-04-17T12:00:33.609293+00:00,17/04/2026,19:00:33,BNB,BNB/USD,skip,0.2900,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10000.0000
+2026-04-17T13:52:55.361128+00:00,17/04/2026,20:52:55,SOL,SOL/USD,buy,0.5600,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-so,paper,,0.0000,10.0000
+2026-04-17T13:52:55.361128+00:00,17/04/2026,20:52:55,XRP,XRP/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10.0000
+2026-04-17T13:52:55.361128+00:00,17/04/2026,20:52:55,BNB,BNB/USD,buy,0.5600,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-bn,paper,,0.0000,10.0000
+2026-04-17T13:54:04.522957+00:00,17/04/2026,20:54:04,SOL,SOL/USD,skip,0.5800,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 4.50 > 3.00 (30% of balance).,0.0000,10.0000
+2026-04-17T13:54:04.522957+00:00,17/04/2026,20:54:04,XRP,XRP/USD,skip,0.6000,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10.0000
+2026-04-17T13:54:04.522957+00:00,17/04/2026,20:54:04,BNB,BNB/USD,skip,0.5700,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,BTC,BTC/USD,skip,0.2700,0.0000,0.0000,0.0000,-,0.000000,,skipped,Risk plan returned zero position size — skipping.,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,ETH,ETH/USD,buy,0.4800,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-et,paper,,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,SOL,SOL/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,AI decision=skip — no order placed.,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,XRP,XRP/USD,buy,0.5400,0.0000,0.0000,0.0000,-,0.000000,paper-pm-5m-xr,paper,,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,DOGE,DOGE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 4.50 > 3.00 (30% of balance).,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,HYPE,HYPE/USD,skip,0.5400,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 4.50 > 3.00 (30% of balance).,0.0000,10.0000
+2026-04-17T14:10:34.461693+00:00,17/04/2026,21:10:34,BNB,BNB/USD,skip,0.5500,0.0000,0.0000,0.0000,-,0.000000,,skipped,Position tracker blocked: Total exposure would exceed limit: 4.50 > 3.00 (30% of balance).,0.0000,10.0000

@@ -1,0 +1,18 @@
+{
+  "date": "2026-04-20",
+  "start_balance": 8.89,
+  "end_balance": 8.89,
+  "net_pnl": 0.0,
+  "return_pct": 0.0,
+  "total_scans": 273,
+  "trades_executed": 0,
+  "trades_skipped": 273,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": 0.0,
+  "best_asset": "-",
+  "worst_asset": "-",
+  "target_hit": false,
+  "notes": "",
+  "asset_breakdown": {}
+}

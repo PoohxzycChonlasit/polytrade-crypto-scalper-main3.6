@@ -1,0 +1,63 @@
+  CURRENT_PROJECT_STATUS.md
+
+  เน้น ข้อมูลแม่นยำ ใช้งานได้จริง:
+  - ตัวเลข backtest ครบจาก JSON จริง (ไม่ rounded)
+  - Bankroll tiers ทั้ง 5 ระดับพร้อม min bet
+  - Kelly formula แบบ exact
+  - Timeline ว่าทำอะไรไปวันไหน
+  - คำสั่ง reproduce backtest ที่รันได้จริง (ไม่ต้องมี API key)
+
+  research/OVERVIEW.md
+
+  เน้น เข้าใจได้ทันที สำหรับ AI ภายนอก:
+  - อธิบาย Polymarket market structure ว่าทำงานยังไง
+  - Discovery process — ทำไม EMA ถึงล้มเหลว → ค้นพบ mean reversion
+  - เหตุผลทางเศรษฐศาสตร์ว่า mean reversion เกิดจากอะไร (market makers + arb)
+  - Breakeven calculation step-by-step
+  - Open research questions สำหรับถาม AI ต่อ
+  - ตัวอย่างวิธีถาม Gemini/GPT ที่ท้ายเอกสาร — copy prompt ไปใช้ได้เลย
+
+ วิธีใช้งาน
+
+  ทุกเช้าที่เปิด Claude Code ใหม่ — paste แค่นี้:
+
+  อ่าน CLAUDE.md และ CURRENT_PROJECT_STATUS.md ก่อนเลย
+  แล้วอ่าน research/daily/ ไฟล์ล่าสุดด้วย
+  สรุปให้ฉันฟังสั้นๆ ว่าตอนนี้อยู่ที่ไหน มี issue อะไรค้าง วันนี้ควรทำอะไร
+
+  Claude จะรู้ context ทั้งหมดทันที ไม่ต้องอธิบายใหม่ตั้งแต่ต้น
+
+  ทำไมต้องมีไฟล์นี้แยกจาก CLAUDE.md?
+
+  CLAUDE.md = สำหรับ Claude Code เท่านั้น — อ่านอัตโนมัติ ใส่ instructions ได้
+
+  FOR_OTHER_AI.md = สำหรับ Gemini / GPT / Grok — ต้อง copy-paste เอง AI พวกนี้ไม่รู้จัก project เลย ต้องได้ context ครบในครั้งเดียว
+
+  ---
+  วิธีใช้กับ AI ตัวอื่น
+
+  ไฟล์แบ่งเป็น 6 Section — ไม่ต้อง paste ทั้งหมด เลือกเฉพาะที่เกี่ยวกับงาน:
+
+  ┌─────────────────────────┬───────────────┐
+  │      จะถามเรื่องไหน       │ Paste Section │
+  ├─────────────────────────┼───────────────┤
+  │ ทุกเรื่อง / ไม่แน่ใจ         │ A เสมอ        │
+  ├─────────────────────────┼───────────────┤
+  │ แก้ signal / strategy    │ A + B + C     │
+  ├─────────────────────────┼───────────────┤
+  │ Code review             │ A + B         │
+  ├─────────────────────────┼───────────────┤
+  │ Money management        │ A + D         │
+  ├─────────────────────────┼───────────────┤
+  │ Architecture / codebase │ A + E         │
+  ├─────────────────────────┼───────────────┤
+  │ Research / next steps   │ A + F         │
+  └─────────────────────────┴───────────────┘
+
+  ตัวอย่าง prompt ที่ดี:
+  [paste Section A]
+  [paste Section B]
+
+  ฉันอยากเพิ่ม Profit Factor จาก 1.161 ให้ถึง 1.2+
+  มีข้อมูลแค่ 5-min BTC OHLCV ห้ามใช้ lookahead bias
+  ควรแก้ signal ยังไง?

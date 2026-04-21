@@ -1,0 +1,16 @@
+{
+  "final_balance": 16.3373492151478,
+  "total_trades": 116,
+  "wins": 65,
+  "losses": 51,
+  "win_rate": 0.5603448275862069,
+  "avg_win_per_trade": 0.1963,
+  "avg_loss_per_trade": -0.1259,
+  "max_win_per_trade": 2.8106,
+  "max_loss_per_trade": -1.5435,
+  "max_loss_pct_of_bankroll": 15.44,
+  "avg_daily_return_usd": 0.7041,
+  "avg_daily_return_pct": 7.04,
+  "est_weekly_return_pct": 49.29,
+  "days_traded": 9
+}
