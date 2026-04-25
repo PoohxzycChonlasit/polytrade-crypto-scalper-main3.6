@@ -115,34 +115,17 @@ These are hard limits — enforced in code, never overridden at runtime.
 
 ---
 
-## 6. AI Agent Rules
+## 6. AI Guidelines (Offline Only)
 
-### 6.1 Agent Roles (Fixed)
+### 6.1 Role of AI
+- **Strict Rule:** AI (LLMs, API calls to Claude/OpenAI) is **strictly forbidden** in the real-time execution loop (`signal.py`, `trader.py`). The 5-minute binary markets are too fast, and API latency/hallucinations cause missed opportunities.
+- The system operates on a **Pure Quant Engine** (math/statistics).
+- AI is only permitted for **Offline Analysis**, running asynchronously (e.g., via `scripts/ai_analyst.py`) to read logs, evaluate the Quant Engine's performance, and suggest parameter optimizations.
 
-| Agent | Responsibility | Cannot Do |
-|-------|---------------|-----------|
-| Orchestrator | Coordinate workflow, final decision | Place orders directly |
-| Data Agent | Fetch, clean, normalize data | Make trading opinions |
-| Quant Agent | EV, probability, Kelly sizing | Override risk limits |
-| Strategy Agent | Technical signals, setup validation | Approve execution |
-| Risk & Execution | Final trade gatekeeper | Lower risk thresholds |
-
-- Orchestrator is the **only** agent that outputs a final `buy/sell/hold/skip` decision.
-- Risk & Execution Agent must **explicitly approve** before any order is placed.
-- Never proceed if Risk & Execution Agent returns `rejected`.
-
-### 6.2 Prompt Improvement Protocol
-
-- System prompts live in `ai_agents/prompts/*.md` — version-controlled.
-- When improving a prompt: test on 10+ real scenarios before deploying.
-- Document the change reason in a comment at the top of the prompt file.
-- Revert immediately if agent output quality degrades after a prompt change.
-
-### 6.3 Fallback Behavior
-
-- All agents must have a deterministic fallback if Claude API is unavailable.
-- Fallback must be conservative — default to `skip` or minimum size.
-- Log all fallback activations with reason and timestamp.
+### 6.2 Offline AI Analyst Protocol
+- The AI Analyst reads `scan_log.csv` and `backtest_summary.json`.
+- The AI Analyst outputs Markdown reports and Telegram alerts with actionable tweaks for `config/settings.py`.
+- Humans must review and manually apply the AI's suggested parameter changes. The AI should not autonomously rewrite `settings.py`.
 
 ---
 

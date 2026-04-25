@@ -908,3 +908,86 @@ timestamp_utc,date_th,time_th,asset,feed,decision,confidence,edge,momentum_pct,s
 2026-04-25T15:49:56.239706+00:00,25/04/2026,15:49:56,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
 2026-04-25T15:49:56.241303+00:00,25/04/2026,15:49:56,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
 2026-04-25T15:49:56.242311+00:00,25/04/2026,15:49:56,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:50:23.498774+00:00,25/04/2026,15:50:23,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:50:55.873085+00:00,25/04/2026,15:50:55,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:51:10.048805+00:00,25/04/2026,15:51:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:51:56.745992+00:00,25/04/2026,15:51:56,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:52:08.719200+00:00,25/04/2026,15:52:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:52:55.921384+00:00,25/04/2026,15:52:55,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:53:07.724158+00:00,25/04/2026,15:53:07,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:53:55.917260+00:00,25/04/2026,15:53:55,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:54:08.529149+00:00,25/04/2026,15:54:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:54:56.269249+00:00,25/04/2026,15:54:56,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.271763+00:00,25/04/2026,15:54:56,ETH,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.272763+00:00,25/04/2026,15:54:56,SOL,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.272763+00:00,25/04/2026,15:54:56,XRP,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.275809+00:00,25/04/2026,15:54:56,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.277329+00:00,25/04/2026,15:54:56,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:54:56.277329+00:00,25/04/2026,15:54:56,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 8s < 30s min,-0.8236,8.8177
+2026-04-25T15:55:07.766627+00:00,25/04/2026,15:55:07,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:55:57.250875+00:00,25/04/2026,15:55:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:56:09.086097+00:00,25/04/2026,15:56:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:56:57.170531+00:00,25/04/2026,15:56:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:57:09.304234+00:00,25/04/2026,15:57:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:57:57.209887+00:00,25/04/2026,15:57:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:58:08.726599+00:00,25/04/2026,15:58:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:58:58.095380+00:00,25/04/2026,15:58:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:59:09.757119+00:00,25/04/2026,15:59:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T15:59:57.160461+00:00,25/04/2026,15:59:57,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.162519+00:00,25/04/2026,15:59:57,ETH,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.164062+00:00,25/04/2026,15:59:57,SOL,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.165583+00:00,25/04/2026,15:59:57,XRP,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.167263+00:00,25/04/2026,15:59:57,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.168290+00:00,25/04/2026,15:59:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T15:59:57.170359+00:00,25/04/2026,15:59:57,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:00:08.572970+00:00,25/04/2026,16:00:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:00:56.650560+00:00,25/04/2026,16:00:56,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:01:08.101236+00:00,25/04/2026,16:01:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:01:58.216266+00:00,25/04/2026,16:01:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:02:08.947721+00:00,25/04/2026,16:02:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:02:57.442254+00:00,25/04/2026,16:02:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:03:08.628770+00:00,25/04/2026,16:03:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:03:57.340580+00:00,25/04/2026,16:03:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:04:08.778370+00:00,25/04/2026,16:04:08,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:04:57.600728+00:00,25/04/2026,16:04:57,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.601737+00:00,25/04/2026,16:04:57,ETH,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.604751+00:00,25/04/2026,16:04:57,SOL,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.607401+00:00,25/04/2026,16:04:57,XRP,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.609417+00:00,25/04/2026,16:04:57,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.611422+00:00,25/04/2026,16:04:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:04:57.616774+00:00,25/04/2026,16:04:57,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 7s < 30s min,-0.8236,8.8177
+2026-04-25T16:05:09.413661+00:00,25/04/2026,16:05:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:05:58.635034+00:00,25/04/2026,16:05:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:06:09.713296+00:00,25/04/2026,16:06:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:06:58.541127+00:00,25/04/2026,16:06:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:07:09.666564+00:00,25/04/2026,16:07:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:07:57.771773+00:00,25/04/2026,16:07:57,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:08:09.564462+00:00,25/04/2026,16:08:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:08:58.236489+00:00,25/04/2026,16:08:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:09:09.569151+00:00,25/04/2026,16:09:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:09:58.373468+00:00,25/04/2026,16:09:58,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.374465+00:00,25/04/2026,16:09:58,ETH,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.376722+00:00,25/04/2026,16:09:58,SOL,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.378244+00:00,25/04/2026,16:09:58,XRP,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.378750+00:00,25/04/2026,16:09:58,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.379777+00:00,25/04/2026,16:09:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:09:58.382129+00:00,25/04/2026,16:09:58,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:10:09.734257+00:00,25/04/2026,16:10:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:10:58.657437+00:00,25/04/2026,16:10:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:11:10.224498+00:00,25/04/2026,16:11:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:11:58.827031+00:00,25/04/2026,16:11:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:12:10.110248+00:00,25/04/2026,16:12:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:12:58.950613+00:00,25/04/2026,16:12:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:13:10.588705+00:00,25/04/2026,16:13:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:13:58.087139+00:00,25/04/2026,16:13:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:14:10.352599+00:00,25/04/2026,16:14:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:14:58.558263+00:00,25/04/2026,16:14:58,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.561266+00:00,25/04/2026,16:14:58,ETH,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.562340+00:00,25/04/2026,16:14:58,SOL,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.564346+00:00,25/04/2026,16:14:58,XRP,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.565347+00:00,25/04/2026,16:14:58,DOGE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.566355+00:00,25/04/2026,16:14:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:14:58.568883+00:00,25/04/2026,16:14:58,BNB,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 6s < 30s min,-0.8236,8.8177
+2026-04-25T16:15:10.282279+00:00,25/04/2026,16:15:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:15:58.836540+00:00,25/04/2026,16:15:58,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177
+2026-04-25T16:16:10.570328+00:00,25/04/2026,16:16:10,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,-0.8236,8.8177

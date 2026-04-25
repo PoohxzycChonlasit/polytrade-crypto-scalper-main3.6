@@ -29,7 +29,7 @@ LOGGER = logging.getLogger(__name__)
 # ── Indicator periods ─────────────────────────────────────────────────────────
 _RSI_LEN  = 14
 _VOL_BARS = 20
-_WARMUP   = 26  # covers RSI(14), ATR(14), volume_mean(20) + warmup buffer
+_WARMUP   = 27  # covers RSI(14), ATR(14), MACD(26), BB(20), volume_mean(20) + warmup buffer
 
 # ── Strategy thresholds — loaded from settings (edit via .env, then re-run 60d backtest)
 _s                   = get_settings()
@@ -159,6 +159,20 @@ def _build_indicators(df: pd.DataFrame) -> pd.DataFrame:
     
     dx = 100 * abs(plus_di - minus_di) / (plus_di + minus_di + 1e-8)
     df["adx"] = dx.ewm(alpha=1/14, adjust=False).mean()
+
+    # 4. MACD (Moving Average Convergence Divergence)
+    ema_12 = df["close"].ewm(span=12, adjust=False).mean()
+    ema_26 = df["close"].ewm(span=26, adjust=False).mean()
+    df["macd"] = ema_12 - ema_26
+    df["macd_signal"] = df["macd"].ewm(span=9, adjust=False).mean()
+    df["macd_hist"] = df["macd"] - df["macd_signal"]
+
+    # 5. Bollinger Bands (20-bar, 2-std dev)
+    sma_20 = df["close"].rolling(window=20).mean()
+    std_20 = df["close"].rolling(window=20).std().replace(0, 1e-8)
+    df["bb_upper"] = sma_20 + (2 * std_20)
+    df["bb_lower"] = sma_20 - (2 * std_20)
+    df["bb_middle"] = sma_20
 
     return df.dropna().reset_index(drop=True)
 
@@ -324,6 +338,16 @@ def _compute_reversion_signal(
     no_score  = 0.0
     abs_mom   = abs(momentum_pct)
 
+    # ── MACD & Bollinger Band confluences — extracted once ──────────────────
+    macd_hist_val  = float(row.get("macd_hist", 0.0))
+    macd_bull      = macd_hist_val > 0  # positive histogram = bullish momentum
+    macd_bear      = macd_hist_val < 0
+    close_val      = float(row["close"])
+    bb_lower_val   = float(row.get("bb_lower", 0.0))
+    bb_upper_val   = float(row.get("bb_upper", 0.0))
+    near_bb_lower  = bb_lower_val > 0 and close_val <= bb_lower_val * 1.002  # within 0.2% of lower band
+    near_bb_upper  = bb_upper_val > 0 and close_val >= bb_upper_val * 0.998  # within 0.2% of upper band
+
     if mom_lower <= abs_mom < mom_upper:
         if momentum_pct > mom_lower:
             # Strong up move → mean reversion → bet NO
@@ -334,6 +358,10 @@ def _compute_reversion_signal(
             if vol_ok:                   no_score += 0.10
             if cvd_60s_norm > 0.10:      no_score += 0.05  # crowd still buying → strengthens fade
             if ls_ratio > 1.2:           no_score += 0.05  # longs crowded → reversal more likely
+            # ── MACD: falling histogram confirms reversal conviction ──
+            if macd_bear:                no_score += 0.05
+            # ── BB: price touching upper band = exhaustion zone ──
+            if near_bb_upper:            no_score += 0.07
         else:
             # Strong down move → mean reversion → bet YES
             yes_score += 0.50
@@ -343,6 +371,10 @@ def _compute_reversion_signal(
             if vol_ok:                   yes_score += 0.10
             if cvd_60s_norm < -0.10:     yes_score += 0.05  # crowd still selling → bounce likely
             if 0 < ls_ratio < 0.8:       yes_score += 0.05  # shorts crowded → squeeze risk
+            # ── MACD: rising histogram confirms bounce conviction ──
+            if macd_bull:                yes_score += 0.05
+            # ── BB: price touching lower band = deep value / snap-back zone ──
+            if near_bb_lower:            yes_score += 0.07
 
     # Orderbook imbalance confirmation (+0.05 when >10% imbalance aligns with direction)
     if abs(imbalance) > 0.10:
