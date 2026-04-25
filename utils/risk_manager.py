@@ -253,10 +253,22 @@ def calculate_safe_bet_size(
     hard_cap_applied = capped_by_tier > HARD_CAP_SINGLE_TRADE
     applied_risk_pct = min(capped_by_tier, HARD_CAP_SINGLE_TRADE)
 
-    # Position sizing
+    # Position sizing (Kelly base)
     position_dollars = bankroll * applied_risk_pct
     profit_per_share = max(1.0 - entry_price, 1e-9)
     shares           = position_dollars / profit_per_share
+    
+    # ── User Request: Dynamic Minimum Shares (1-5) based on Opportunity (Edge) ──
+    # If edge is small (0.01), min_shares ~ 1. If edge is high (>=0.15), min_shares ~ 5.
+    opportunity_factor = min(edge / 0.15, 1.0)  # 0.0 to 1.0
+    dynamic_min_shares = 1.0 + (opportunity_factor * 4.0)  # 1.0 to 5.0
+    
+    # Override shares if Kelly gave us too little (common in Micro tier)
+    if shares < dynamic_min_shares:
+        shares = round(dynamic_min_shares)
+        # Recalculate costs based on forced minimum shares
+        position_dollars = shares * profit_per_share
+
     cost_to_enter    = shares * entry_price
     max_profit       = position_dollars
     max_loss         = cost_to_enter

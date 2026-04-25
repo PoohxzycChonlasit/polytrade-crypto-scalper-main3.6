@@ -271,10 +271,10 @@ class RealtimeTickerDisplay:
     def _ai_panel(self) -> Panel:
         if not self._ai:
             if self.ai_cycle_seconds > 0:
-                msg = Text(f"  🤖 AI analysis runs every {self.ai_cycle_seconds}s — waiting for first cycle…", style="grey50")
+                msg = Text(f"  🧠 Quant analysis runs every {self.ai_cycle_seconds}s — waiting for first cycle…", style="grey50")
             else:
-                msg = Text("  🤖 AI analysis disabled. Use --ai-cycle N to enable.", style="grey50")
-            return Panel(msg, title="[bold bright_white]🤖 AI Analysis[/bold bright_white]", border_style="grey42")
+                msg = Text("  🧠 Quant analysis disabled. Use --ai-cycle N to enable.", style="grey50")
+            return Panel(msg, title="[bold bright_white]🧠 Quant Analysis[/bold bright_white]", border_style="grey42")
 
         decision = str(self._ai.get("decision", "--")).upper()
         confidence = float(self._ai.get("confidence", 0))
@@ -308,13 +308,13 @@ class RealtimeTickerDisplay:
 
         l3 = Text()
         if next_in > 0:
-            l3.append(f"  ⏱  Next AI cycle in ", style="grey50")
+            l3.append(f"  ⏱  Next cycle in ", style="grey50")
             l3.append(f"{next_in}s", style="bold bright_cyan")
         else:
             l3.append("  ──", style="grey50")
 
         content = Text.assemble(l1, "\n", l2, "\n", l3)
-        return Panel(content, title="[bold bright_cyan]🤖 AI Analysis[/bold bright_cyan]", border_style="bright_cyan")
+        return Panel(content, title="[bold bright_cyan]🧠 Quant Analysis[/bold bright_cyan]", border_style="bright_cyan")
 
     def _footer(self) -> Text:
         uptime = datetime.now(tz=UTC) - self._started_at
@@ -763,18 +763,15 @@ class PolymarketRealtimeDisplay:
         return Panel(content, title="[bold bright_white]💼 Portfolio[/bold bright_white]", border_style="grey42")
 
     # ------------------------------------------------------------------
-    # AI cycle results panel
-    # ------------------------------------------------------------------
-
     def _cycle_panel(self) -> Panel:
         if not self._cycle_results:
             wait_text = Text()
-            wait_text.append("  🤖 Waiting for first AI cycle…\n", style="grey50")
+            wait_text.append("  🧠 Waiting for first signal cycle…\n", style="grey50")
             wait_text.append("  ⏱  Next in ", style="grey70")
             wait_text.append(f"{self._next_in}s", style="bold bright_cyan")
             return Panel(
                 wait_text,
-                title="[bold bright_white]🤖 AI Cycle Results[/bold bright_white]",
+                title="[bold bright_white]🧠 Quant Engine Results[/bold bright_white]",
                 border_style="grey42",
             )
 

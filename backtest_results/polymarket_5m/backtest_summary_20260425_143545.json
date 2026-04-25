@@ -1,0 +1,21 @@
+{
+  "asset": "ETH",
+  "days": 60,
+  "initial_balance": 8.89,
+  "final_balance": 37.832864,
+  "total_pnl": 28.942864,
+  "total_return_pct": 325.5665241844769,
+  "n_windows": 17526,
+  "n_trades": 3818,
+  "n_wins": 2073,
+  "n_losses": 1745,
+  "n_skipped": 13708,
+  "win_rate": 0.5429544264012572,
+  "sharpe_ratio": 0.5459630723194222,
+  "sortino_ratio": 1.5137747567409032,
+  "max_drawdown_pct": 20.421,
+  "avg_trade_pnl": 0.007580634484564777,
+  "profit_factor": 1.07611723153436,
+  "total_fees_paid": 17.37365447534831,
+  "strategy": "Momentum3c+RSI35-78+Volume+YES+NO+Fees+Slippage"
+}

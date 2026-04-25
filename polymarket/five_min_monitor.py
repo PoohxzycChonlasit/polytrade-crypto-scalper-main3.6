@@ -199,10 +199,6 @@ def build_table(rounds: list[MarketRound], timestamp: str, errors: list[str]) ->
         Text.from_markup(f"  {title_line.plain}"),
         table,
     )
-    if errors:
-        from rich.text import Text as RText
-        pass
-
     # Simple layout
     header = f"[bold cyan]Polymarket - 5-Min Price To Beat Monitor[/bold cyan]  [dim]{now_thai}[/dim]  [{'green' if found_count == 7 else 'yellow'}]{found_count}/7 markets[/{'green' if found_count == 7 else 'yellow'}]"
     if errors:

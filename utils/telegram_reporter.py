@@ -278,6 +278,32 @@ def send_message_direct(text: str) -> bool:
         print(f"[telegram_reporter] send failed: {e}")
         return False
 
+def build_settlement_alert(
+    asset: str,
+    won: bool,
+    pnl: float,
+    bankroll: float,
+    paper: bool = True,
+) -> str:
+    mode_tag = "🟡 PAPER" if paper else "🟢 LIVE"
+    if won:
+        emoji = "🟢"
+        result_text = "WIN"
+        pnl_str = f"+${abs(pnl):.4f}"
+    else:
+        emoji = "🔴"
+        result_text = "LOSS"
+        pnl_str = f"-${abs(pnl):.4f}"
+        
+    return (
+        f"{emoji} <b>Trade Settled: {result_text}</b>  {mode_tag}\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"🪙 Asset      <code>{asset}</code>\n"
+        f"💵 P&amp;L        <code>{pnl_str}</code>\n"
+        f"💼 Bankroll   <code>${bankroll:.4f}</code>\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
 

@@ -23,6 +23,8 @@ from typing import Any
 import httpx
 from tenacity import retry, stop_after_attempt, wait_fixed
 
+from utils.rate_limiter import coinbase_limiter, gamma_limiter
+
 LOGGER = logging.getLogger(__name__)
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -136,6 +138,7 @@ class PriceToBeatFetcher:
         """ดึง current spot price จาก Coinbase Public API"""
         url = f"{COINBASE_BASE}/{coinbase_pair}/spot"
         try:
+            coinbase_limiter.acquire()
             resp = self._http.get(url)
             resp.raise_for_status()
             data = resp.json()
@@ -173,6 +176,7 @@ class PriceToBeatFetcher:
             "tag_slug": "crypto-prices",
         }
         try:
+            gamma_limiter.acquire()
             resp = self._http.get(url, params=params)
             resp.raise_for_status()
             events: list[dict[str, Any]] = resp.json()
@@ -191,6 +195,7 @@ class PriceToBeatFetcher:
             "active": "true",
             "closed": "false",
         }
+        gamma_limiter.acquire()
         resp = self._http.get(url, params=params)
         resp.raise_for_status()
         return resp.json()
@@ -269,7 +274,8 @@ class PriceToBeatFetcher:
             yes_price = float(prices[0]) if prices else 0.5
             no_price = float(prices[1]) if len(prices) > 1 else 1.0 - yes_price
             return yes_price, no_price
-        except Exception:
+        except Exception as exc:
+            LOGGER.debug("yes/no price parse failed: %s", exc)
             return 0.5, 0.5
 
     # ── Main Fetch ─────────────────────────────────────────────────────────────
@@ -348,8 +354,8 @@ class PriceToBeatFetcher:
                     end_dt = datetime.fromisoformat(end_date_str.replace("Z", "+00:00"))
                     delta = end_dt - now_utc
                     seconds_remaining = max(0.0, delta.total_seconds())
-            except Exception:
-                pass
+            except Exception as exc:
+                LOGGER.debug("end_date parse failed for %r: %s", end_date_str, exc)
 
             # Get YES/NO prices
             yes_price, no_price = self._get_yes_no_prices_from_market(mkt)
@@ -358,7 +364,8 @@ class PriceToBeatFetcher:
             clob_raw = mkt.get("clobTokenIds", "[]")
             try:
                 clob_ids = json.loads(clob_raw) if isinstance(clob_raw, str) else clob_raw
-            except Exception:
+            except Exception as exc:
+                LOGGER.debug("clob token ids parse failed: %s", exc)
                 clob_ids = []
 
             current_price = coinbase_prices.get(asset, 0.0)

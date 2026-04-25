@@ -552,8 +552,8 @@ class PolymarketOracleFeed:
                             break
                         try:
                             self._handle_ws_message(json.loads(raw))
-                        except Exception:
-                            pass
+                        except Exception as exc:
+                            LOGGER.debug("[OracleWSFeed] Message parse error: %s", exc)
 
             except websockets.exceptions.ConnectionClosed as exc:
                 self._ws_connected = False

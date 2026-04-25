@@ -44,9 +44,8 @@ class TelegramNotifier:
             }
             resp = self._session.post(self._url, json=payload, timeout=5)
             resp.raise_for_status()
-        except Exception as e:
-            # Drop silently here so we don't spam the console logs endlessly if Telegram is down
-            pass
+        except Exception:
+            pass  # intentionally silent — Telegram failures must never block the trading loop
 
 class TelegramLogHandler(logging.Handler):
     """Logging handler that routes ERROR and CRITICAL logs to Telegram."""

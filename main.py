@@ -7,7 +7,7 @@ import subprocess
 import threading
 from pathlib import Path
 
-from ai_agents.orchestrator import PolyTradeOrchestrator
+
 from config.settings import get_settings
 from crypto_scalper.live_runner import main as run_scalper
 from utils.logger import setup_logger
@@ -20,15 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PolyTrade Crypto Scalper.")
     parser.add_argument(
         "--mode",
-        choices=["polymarket", "scalper", "ai-orchestrator", "dashboard", "realtime", "polymarket-backtest", "polymarket-5m-dashboard", "polymarket-realtime"],
+        choices=["polymarket", "scalper", "dashboard", "realtime", "polymarket-backtest", "polymarket-5m-dashboard", "polymarket-realtime"],
         required=True,
         help="Which subsystem to run.",
     )
-    parser.add_argument(
-        "--objective",
-        default="Review market state and propose the safest next action.",
-        help="Objective for ai-orchestrator mode.",
-    )
+
     parser.add_argument(
         "--scalper-mode",
         choices=["dry-run", "live"],
@@ -39,13 +35,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--symbol",
         default="BTC/USDT",
         help="Trading pair for realtime mode, e.g. BTC/USDT or BTC/USD.",
-    )
-    parser.add_argument(
-        "--ai-cycle",
-        type=int,
-        default=0,
-        metavar="SECONDS",
-        help="Run AI analysis every N seconds in realtime mode (0 = disabled).",
     )
     parser.add_argument(
         "--interval",
@@ -72,6 +61,28 @@ def build_parser() -> argparse.ArgumentParser:
         dest="min_edge",
         help="Minimum edge %% to enter a trade in backtest (default: 3.0). "
              "3.0=aggressive, 5.0=moderate, 8.0=conservative.",
+    )
+    parser.add_argument(
+        "--balance",
+        type=float,
+        default=8.89,
+        metavar="USD",
+        help="Starting balance in USD for polymarket-backtest (default: 8.89).",
+    )
+    parser.add_argument(
+        "--score-scale",
+        action="store_true",
+        default=False,
+        dest="score_scale",
+        help="Score-proportional bet sizing: score=0.95→2x, score=0.85→1.5x, score=0.50→1x.",
+    )
+    parser.add_argument(
+        "--momentum-price",
+        action="store_true",
+        default=False,
+        dest="momentum_price",
+        help="Momentum-adjusted entry price: simulate buying counter-side at real discount "
+             "when momentum is strong (e.g. BTC +0.60pct -> NO priced at ~0.44 not 0.50).",
     )
     return parser
 
@@ -115,10 +126,37 @@ def run_polymarket_mode() -> int:
     return 0
 
 
-def run_polymarket_backtest(days: int = 60, asset: str = "BTC", min_edge: float = 3.0) -> int:
+def run_polymarket_backtest(
+    days: int = 60, asset: str = "BTC", min_edge: float = 3.0,
+    balance: float = 8.89, score_scale: bool = False, momentum_price: bool = False,
+) -> int:
     from polymarket.backtester_5m import main_runner
-    LOGGER.info("Starting polymarket-backtest | asset=%s days=%d min_edge=%.1f%%", asset, days, min_edge)
-    return main_runner(days=days, asset=asset, min_edge_pct=min_edge)
+    assets = [a.strip().upper() for a in asset.split(",")]
+    if len(assets) == 1:
+        LOGGER.info(
+            "Starting polymarket-backtest | asset=%s days=%d balance=$%.2f "
+            "min_edge=%.1f%% score_scale=%s momentum_price=%s",
+            assets[0], days, balance, min_edge, score_scale, momentum_price,
+        )
+        return main_runner(days=days, asset=assets[0], initial_balance=balance,
+                           min_edge_pct=min_edge, score_scale=score_scale,
+                           momentum_price=momentum_price)
+
+    # Multi-asset: split capital evenly, run each asset separately
+    LOGGER.info(
+        "Starting multi-asset backtest | assets=%s days=%d balance=$%.2f "
+        "min_edge=%.1f%% score_scale=%s momentum_price=%s",
+        assets, days, balance, min_edge, score_scale, momentum_price,
+    )
+    per_asset_balance = balance / len(assets)
+    for a in assets:
+        LOGGER.info("  Running %s (balance=$%.2f) ...", a, per_asset_balance)
+        main_runner(days=days, asset=a, initial_balance=per_asset_balance,
+                    min_edge_pct=min_edge, score_scale=score_scale,
+                    momentum_price=momentum_price)
+
+    LOGGER.info("Multi-asset backtest complete. Check backtest_results/polymarket_5m/ for per-asset results.")
+    return 0
 
 
 def run_polymarket_realtime(interval: int) -> int:
@@ -214,6 +252,12 @@ def run_polymarket_realtime(interval: int) -> int:
 
                 display.update_realtime_batch(ticker_updates)
 
+                # v3.1: Panic Sell check (every second when countdown <= 20s)
+                trader.panic_sell_check(countdown)
+
+                # v3.1: Take Profit check (every second — catch profits early)
+                trader.check_take_profit(countdown)
+
                 # Push WebSocket sync status
                 ws_status = trader.ptb_tracker._feed.get_ws_sync_status()
                 display.update_ws_status(ws_status)
@@ -233,7 +277,7 @@ def run_polymarket_realtime(interval: int) -> int:
                 last_cycle = time.monotonic()
                 cycle_num += 1
 
-                LOGGER.info("[PM-REALTIME] AI Cycle #%s starting", cycle_num)
+                LOGGER.info("[PM-REALTIME] Cycle #%s starting", cycle_num)
 
                 # ── Run full AI + execution cycle ──────────────────────────
                 try:
@@ -259,8 +303,8 @@ def run_polymarket_realtime(interval: int) -> int:
                         ask    = ob.best_ask
                         spread = ob.spread
                         snipe_score = trader._snipe_score(ask, outcome.confidence)
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        LOGGER.debug("Orderbook fetch failed for display %s: %s", outcome.market_id, exc)
 
                     decision  = "rejected" if outcome.skipped else "approved"
                     notional  = outcome.risk_plan.notional_size if outcome.risk_plan else 0.0
@@ -337,27 +381,7 @@ def run_polymarket_realtime(interval: int) -> int:
 
                 display.update_cycle(cycle_results, cycle_num)
 
-                # ── Push AI Layer breakdown to dashboard ───────────────────
-                ai_layers: list[dict] = []
-                for ticker_key, layer in trader.last_ai_layers.items():
-                    ai_layers.append({
-                        "ticker":            layer.ticker,
-                        "decision":          layer.decision.upper(),
-                        "confidence":        layer.confidence,
-                        "data_quality":      layer.data_quality,
-                        "data_price":        layer.data_price,
-                        "quant_edge":        layer.quant_edge,
-                        "quant_ev":          layer.quant_ev,
-                        "quant_confidence":  layer.quant_confidence,
-                        "quant_true_prob":   layer.quant_true_prob,
-                        "strategy_signal":   layer.strategy_signal,
-                        "strategy_quality":  layer.strategy_quality,
-                        "risk_decision":     layer.risk_decision,
-                        "risk_size":         layer.risk_size,
-                        "at":                layer.at,
-                    })
-                if ai_layers:
-                    display.update_ai_layer(ai_layers)
+
 
             time.sleep(0.25)
 
@@ -384,31 +408,8 @@ def run_scalper_mode(scalper_mode: str) -> int:
     return run_scalper()
 
 
-def run_ai_mode(objective: str) -> int:
-    orchestrator = PolyTradeOrchestrator()
-    result = orchestrator.run(objective=objective, context={"source": "main.py"})
-    LOGGER.info("AI Orchestrator decision=%s confidence=%.2f", result.decision, result.confidence)
-    print(json.dumps(
-        {
-            "decision": result.decision,
-            "confidence": result.confidence,
-            "summary": result.summary,
-            "responses": [
-                {
-                    "agent_name": response.agent_name,
-                    "status": response.status,
-                    "content": response.content,
-                    "metadata": response.metadata,
-                }
-                for response in result.responses
-            ],
-        },
-        indent=2,
-    ))
-    return 0
 
-
-def run_realtime_mode(symbol: str, ai_cycle_seconds: int) -> int:
+def run_realtime_mode(symbol: str) -> int:
     import signal
     import time
 
@@ -419,8 +420,6 @@ def run_realtime_mode(symbol: str, ai_cycle_seconds: int) -> int:
     settings = get_settings()
     feed = CryptoRealtimeFeed(symbol=symbol, settings=settings)
     tracker = PositionTracker(settings=settings)
-    orchestrator = PolyTradeOrchestrator() if ai_cycle_seconds > 0 else None
-    last_ai_run = 0.0
     stop = threading.Event()
 
     def _handle_sigint(*_args: object) -> None:
@@ -432,7 +431,6 @@ def run_realtime_mode(symbol: str, ai_cycle_seconds: int) -> int:
         symbol=symbol,
         exchange=settings.crypto_exchange,
         paper_trading=settings.paper_trading,
-        ai_cycle_seconds=ai_cycle_seconds,
     )
 
     def _on_tick(tick: object) -> None:
@@ -446,46 +444,14 @@ def run_realtime_mode(symbol: str, ai_cycle_seconds: int) -> int:
     feed.start()
 
     LOGGER.info(
-        "Realtime feed started | symbol=%s exchange=%s ai_cycle=%s",
+        "Realtime feed started | symbol=%s exchange=%s",
         symbol,
         settings.crypto_exchange,
-        f"{ai_cycle_seconds}s" if ai_cycle_seconds > 0 else "off",
     )
 
     with display:
         while not stop.is_set():
             time.sleep(0.25)
-
-            if orchestrator and ai_cycle_seconds > 0:
-                now = time.monotonic()
-                elapsed = now - last_ai_run
-                remaining = max(0, ai_cycle_seconds - int(elapsed))
-
-                if elapsed >= ai_cycle_seconds:
-                    last_ai_run = now
-                    tick = feed.get_latest()
-                    if tick is not None:
-                        LOGGER.info("[AI CYCLE] %s @ %.2f", symbol, tick.last_price)
-                        result = orchestrator.run(
-                            objective=(
-                                f"Analyse realtime {symbol} data: "
-                                f"price={tick.last_price:.2f} bid={tick.bid:.2f} "
-                                f"ask={tick.ask:.2f} change={tick.change_pct_24h:.2f}% "
-                                f"vol={tick.volume_24h:.0f}"
-                            ),
-                            context={"symbol": symbol, "source": tick.source},
-                        )
-                        summary = json.loads(result.summary)
-                        display.update_ai(
-                            decision=result.decision,
-                            confidence=result.confidence,
-                            edge=summary.get("quant_edge", "n/a"),
-                            next_in=ai_cycle_seconds,
-                        )
-                else:
-                    tick = feed.get_latest()
-                    if tick is not None and display._ai:
-                        display._ai["next_in"] = remaining
 
     feed.stop()
     return 0
@@ -509,7 +475,9 @@ def main() -> int:
     if args.mode == "polymarket-realtime":
         return run_polymarket_realtime(args.interval)
     if args.mode == "polymarket-backtest":
-        return run_polymarket_backtest(days=args.days, asset=args.asset, min_edge=args.min_edge)
+        return run_polymarket_backtest(days=args.days, asset=args.asset, min_edge=args.min_edge,
+                                       balance=args.balance, score_scale=args.score_scale,
+                                       momentum_price=args.momentum_price)
     if args.mode == "polymarket-5m-dashboard":
         return run_polymarket_5m_dashboard()
     if args.mode == "scalper":
@@ -517,8 +485,8 @@ def main() -> int:
     if args.mode == "dashboard":
         return run_dashboard_mode()
     if args.mode == "realtime":
-        return run_realtime_mode(args.symbol, args.ai_cycle)
-    return run_ai_mode(args.objective)
+        return run_realtime_mode(args.symbol)
+    return 0
 
 
 if __name__ == "__main__":

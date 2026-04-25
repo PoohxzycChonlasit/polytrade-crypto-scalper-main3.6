@@ -38,7 +38,8 @@ from pathlib import Path
 import httpx
 import pandas as pd
 
-from ai_agents.strategy_agent import compute_window_delta
+from polymarket.signal import compute_window_delta
+from config.settings import get_settings
 from utils.risk_manager import FLOOR_BALANCE, calculate_safe_bet_size, get_bankroll_tier
 
 
@@ -53,10 +54,6 @@ _EMA_FAST      = 9
 _EMA_SLOW      = 21
 _RSI_LEN       = 14
 _VOL_BARS      = 20
-_MIN_RSI       = 35
-_MAX_RSI       = 78
-_MIN_VOL_RATIO = 0.4
-
 # ── Realistic market microstructure simulation ─────────────────────────────────
 _PM_FEE_RATE   = 0.02    # Polymarket 2% fee on gross receipts (applied on wins)
 _SLIP_MIN_CENTS = 0.003  # minimum taker slippage: 0.3 cent/share (liquid BTC market)
@@ -149,17 +146,33 @@ class PolymarketBacktester5m:
         entry_price: float = _DEFAULT_ENTRY_PRICE,
         http_timeout: float = 15.0,
         min_edge_pct: float = 4.0,
+        score_scale: bool = False,
+        momentum_price: bool = False,
     ) -> None:
         self.asset           = asset.upper()
         self.days            = days
         self.initial_balance = initial_balance
         self.entry_price     = entry_price
         self._min_edge_pct   = min_edge_pct
+        self._score_scale    = score_scale
+        self._momentum_price = momentum_price
         self._http = httpx.Client(
             timeout=httpx.Timeout(http_timeout),
             headers={"User-Agent": "PolyTradeBot-Backtest/1.0"},
         )
         self._pair = f"{self.asset}-USD"
+        # Strategy thresholds from settings — same source as signal.py
+        _s = get_settings()
+        self._mom_lower           = _s.strategy_mom_lower
+        self._mom_upper           = _s.strategy_mom_upper
+        self._min_rsi             = _s.strategy_min_rsi
+        self._max_rsi             = _s.strategy_max_rsi
+        self._min_vol             = _s.strategy_min_vol_ratio
+        # ATR-based dynamic threshold settings
+        self._atr_period          = _s.atr_period
+        self._atr_multiplier      = _s.atr_multiplier
+        self._atr_mom_lower_floor = _s.atr_mom_lower_floor
+        self._atr_mom_upper_cap   = _s.atr_mom_upper_cap
 
     # ── Public entry point ────────────────────────────────────────────────────
 
@@ -195,6 +208,27 @@ class PolymarketBacktester5m:
 
         summary_path = _OUT_DIR / f"backtest_summary_{ts_tag}.json"
         summary_path.write_text(json.dumps(asdict(summary), indent=2), encoding="utf-8")
+
+        # Write a stable pointer for signal.py to auto-load the corrected two-sided metrics.
+        # signal.py reads this at startup to calibrate BACKTEST_WIN_RATE and Kelly edge.
+        latest_metrics = {
+            "win_rate":     summary.win_rate,
+            "edge":         round(summary.win_rate - 0.50, 6),
+            "n_trades":     summary.n_trades,
+            "n_wins":       summary.n_wins,
+            "n_losses":     summary.n_losses,
+            "sharpe_ratio": summary.sharpe_ratio,
+            "asset":        summary.asset,
+            "days":         summary.days,
+            "sides":        "YES+NO",
+            "timestamp":    datetime.now(tz=timezone.utc).isoformat(),
+        }
+        latest_path = _OUT_DIR / "latest_metrics.json"
+        latest_path.write_text(json.dumps(latest_metrics, indent=2), encoding="utf-8")
+        LOGGER.info(
+            "[Backtest] latest_metrics.json updated: win_rate=%.3f edge=%.4f n_trades=%d (YES+NO)",
+            summary.win_rate, latest_metrics["edge"], summary.n_trades,
+        )
 
         trades_path = _OUT_DIR / f"trades_{ts_tag}.csv"
         if trades:
@@ -300,15 +334,14 @@ class PolymarketBacktester5m:
             if not isinstance(item, dict):
                 return 0.0, 0.0
             return float(item.get("openPrice") or 0.0), float(item.get("closePrice") or 0.0)
-        except Exception:
+        except Exception as exc:
+            LOGGER.debug("[Backtest] PM PTB fetch failed epoch=%s: %s", epoch_ts, exc)
             return 0.0, 0.0
 
     # ── Indicators ────────────────────────────────────────────────────────────
 
     def _build_indicators(self, df: pd.DataFrame) -> pd.DataFrame:
         df = df.copy()
-        df["ema_fast"]    = df["close"].ewm(span=_EMA_FAST, adjust=False).mean()
-        df["ema_slow"]    = df["close"].ewm(span=_EMA_SLOW, adjust=False).mean()
         df["volume_mean"] = df["volume"].rolling(window=_VOL_BARS).mean()
 
         delta  = df["close"].diff()
@@ -318,6 +351,17 @@ class PolymarketBacktester5m:
         avg_l  = losses.ewm(alpha=1 / _RSI_LEN, adjust=False).mean()
         rs     = avg_g / avg_l.replace(0.0, 1e-10)
         df["rsi"] = 100.0 - (100.0 / (1.0 + rs))
+
+        # ATR (Average True Range) — used for dynamic momentum threshold.
+        # TR = max(high-low, |high-prev_close|, |low-prev_close|)
+        # ATR = EMA of TR over atr_period bars.
+        prev_close = df["close"].shift(1)
+        true_range = pd.concat([
+            df["high"] - df["low"],
+            (df["high"] - prev_close).abs(),
+            (df["low"]  - prev_close).abs(),
+        ], axis=1).max(axis=1)
+        df["atr"] = true_range.ewm(span=self._atr_period, adjust=False).mean()
 
         return df.dropna().reset_index(drop=True)
 
@@ -360,13 +404,30 @@ class PolymarketBacktester5m:
         Returns: (direction, side, skip_reason, rsi, vol_ratio, score)
         """
         rsi_val   = float(row["rsi"])
-        rsi_ok    = bool(_MIN_RSI <= rsi_val <= _MAX_RSI)
+        rsi_ok    = bool(self._min_rsi <= rsi_val <= self._max_rsi)
         vol_ratio = (float(row["volume"] / row["volume_mean"])
                      if row["volume_mean"] > 0 else 0.0)
-        vol_ok    = vol_ratio >= _MIN_VOL_RATIO
+        vol_ok    = vol_ratio >= self._min_vol
+
+        # ── Dynamic momentum threshold from ATR ───────────────────────────────
+        # Adapts the entry band to current volatility regime instead of using a fixed %.
+        # In low-vol regimes (small ATR) the threshold drops, catching smaller reversions.
+        # In high-vol regimes (large ATR) the threshold rises, avoiding noise spikes.
+        atr_val    = float(row.get("atr", 0.0))
+        price_open = float(row["open"])
+        if atr_val > 0 and price_open > 0:
+            atr_pct   = atr_val / price_open * 100.0
+            mom_lower = max(self._atr_multiplier * atr_pct, self._atr_mom_lower_floor)
+            # Upper bound scales with lower, capped to prevent over-filtering in extreme vol
+            mom_upper = min(
+                mom_lower * (self._mom_upper / max(self._mom_lower, 1e-6)),
+                self._atr_mom_upper_cap,
+            )
+        else:
+            mom_lower = self._mom_lower
+            mom_upper = self._mom_upper
 
         # ── 3-candle price momentum (no look-ahead) ───────────────────────────
-        # Use closes from 3 candles before current window — all already settled.
         price_now  = float(row["open"])
         price_3ago = float(candles.iloc[idx - 3]["close"]) if idx >= 3 else float(prev_row["close"])
         momentum_pct = (price_now - price_3ago) / max(price_3ago, 1.0) * 100.0
@@ -378,32 +439,15 @@ class PolymarketBacktester5m:
         consecutive_up    = prev_bullish and prev2_bullish
         consecutive_down  = not prev_bullish and not prev2_bullish
 
-        # ── Counter-momentum (mean reversion) scoring ────────────────────────
-        # Key insight from backtesting 30 days of data:
-        #   Strong up   (>+0.30%): bet NO  → observed 54.8% win rate (115 trades)
-        #   Strong down (<-0.30%): bet YES → observed 52.6% win rate (95 trades)
-        #   Moderate (0.10-0.30%): NO edge — skip
-        #   Near-zero (<0.10%):    NO edge — skip
-        #
-        # Only trade STRONG moves and bet COUNTER to their direction.
-
         yes_score = 0.0
         no_score  = 0.0
 
         abs_mom = abs(momentum_pct)
 
-        # Markov analysis (2026-04-20, 90d data) found optimal bounds:
-        #   0.40–1.00%: win rate 55–57%, Sharpe 1.40  ← trade this zone
-        #   > 1.00%:    win rate 50.0%  (no edge — extreme moves tend to continue, not revert)
-        #   < 0.40%:    win rate 53.1%  (below fee-adjusted breakeven 51.02% in noisy conditions)
-        # Backtest confirmed: Markov Relaxed (0.40–1.00%) Sharpe 1.397 vs baseline 1.129
-        _MOM_LOWER = 0.40
-        _MOM_UPPER = 1.00
-
-        if abs_mom < _MOM_LOWER or abs_mom >= _MOM_UPPER:
-            # Outside the edge zone — skip
+        if abs_mom < mom_lower or abs_mom >= mom_upper:
+            # Outside the ATR-derived edge zone — skip
             pass
-        elif momentum_pct > _MOM_LOWER:
+        elif momentum_pct > mom_lower:
             # Strong up move → mean reversion → bet NO
             no_score += 0.50
             if abs_mom > 0.60:   no_score += 0.10   # extra-strong move → more reversion
@@ -436,8 +480,9 @@ class PolymarketBacktester5m:
 
         # Build readable skip reason
         reasons: list[str] = []
-        if abs(momentum_pct) < 0.02: reasons.append(f"momentum={momentum_pct:.4f}%(weak)")
-        if not rsi_ok: reasons.append(f"rsi={rsi_val:.1f}(need {_MIN_RSI}-{_MAX_RSI})")
+        if abs_mom < mom_lower: reasons.append(f"momentum={momentum_pct:.4f}%<atr_lower={mom_lower:.3f}%")
+        if abs_mom >= mom_upper: reasons.append(f"momentum={momentum_pct:.4f}%>=atr_upper={mom_upper:.3f}%")
+        if not rsi_ok: reasons.append(f"rsi={rsi_val:.1f}(need {self._min_rsi}-{self._max_rsi})")
         if not vol_ok: reasons.append(f"vol_ratio={vol_ratio:.2f}")
         if not reasons: reasons.append(
             f"yes={yes_score:.2f}|no={no_score:.2f}<threshold={threshold:.2f}"
@@ -529,9 +574,19 @@ class PolymarketBacktester5m:
             # ── SIZING ───────────────────────────────────────────────────────
             assumed_edge = self._min_edge_pct / 100.0
 
+            # Momentum-adjusted entry price:
+            # When momentum is strong, the counter-side price IS below 0.50 in the real orderbook.
+            # e.g. BTC pumped 0.60% → YES priced ~0.60, NO (our bet) priced ~0.40.
+            # This simulates "getting a discount" like high-volume traders who enter at real prices.
+            if self._momentum_price:
+                discount = min(abs(momentum_pct_val) * 0.10, 0.16)   # max 16¢ off midpoint
+                trade_entry_price = max(self.entry_price - discount, 0.32)
+            else:
+                trade_entry_price = self.entry_price
+
             bet = calculate_safe_bet_size(
                 bankroll=bankroll, edge=assumed_edge,
-                entry_price=self.entry_price, price_to_beat=ptb,
+                entry_price=trade_entry_price, price_to_beat=ptb,
             )
 
             bankroll_before_trade = bankroll
@@ -558,6 +613,11 @@ class PolymarketBacktester5m:
                 continue
 
             hard_cap = bankroll * _HARD_CAP_PCT
+            if self._score_scale:
+                # Bet proportionally to signal confidence: 0.50→1x, 0.85→1.5x, 0.95→2x
+                # Still capped at 3% HARD_CAP — high conviction gets bigger slice of the cap
+                scale = min(1.0 + (signal_score - 0.50) * 2.2222, 2.0)
+                raw_cost = raw_cost * scale
             cost = min(raw_cost, hard_cap)
             cost = min(cost, floor_margin * 0.90)
             cost = max(cost, 0.0)
@@ -571,7 +631,7 @@ class PolymarketBacktester5m:
 
             # ── SLIPPAGE SIMULATION ───────────────────────────────────────────
             slippage_cents  = random.uniform(_SLIP_MIN_CENTS, _SLIP_MAX_CENTS)
-            effective_entry = min(self.entry_price + slippage_cents, 0.75)
+            effective_entry = min(trade_entry_price + slippage_cents, 0.75)
             shares = cost / effective_entry
 
             # ── P&L SIMULATION ────────────────────────────────────────────────
@@ -637,7 +697,9 @@ class PolymarketBacktester5m:
     def _compute_summary(
         self, trades: list[HistoricalTrade], equity: list[dict]
     ) -> BacktestSummary:
-        placed  = [t for t in trades if t.strategy_signal == "YES"]
+        # S-1 FIX: count both YES and NO trades — previously only YES was counted,
+        # making reported win rate and Sharpe incomplete (half the strategy was invisible).
+        placed  = [t for t in trades if t.strategy_signal in ("YES", "NO")]
         skipped = len(trades) - len(placed)
         wins    = [t for t in placed if t.correct]
         losses  = [t for t in placed if not t.correct]
@@ -674,7 +736,7 @@ class PolymarketBacktester5m:
             win_rate=win_rate, sharpe_ratio=sharpe, sortino_ratio=sortino,
             max_drawdown_pct=max_dd, avg_trade_pnl=avg_pnl,
             profit_factor=profit_factor, total_fees_paid=total_fees,
-            strategy=f"Momentum3c+RSI{_MIN_RSI}-{_MAX_RSI}+Volume+YES+NO+Fees+Slippage",
+            strategy=f"Momentum3c+RSI{self._min_rsi:.0f}-{self._max_rsi:.0f}+Volume+YES+NO+Fees+Slippage",
         )
 
     @staticmethod
@@ -715,16 +777,20 @@ def main_runner(
     asset: str = "BTC",
     initial_balance: float = 8.89,
     min_edge_pct: float = 4.0,
+    score_scale: bool = False,
+    momentum_price: bool = False,
 ) -> int:
     """Entry point called by main.py --mode polymarket-backtest."""
     LOGGER.info(
-        "[Backtest] Config: days=%d asset=%s balance=$%.2f min_edge=%.1f%%",
-        days, asset, initial_balance, min_edge_pct,
+        "[Backtest] Config: days=%d asset=%s balance=$%.2f min_edge=%.1f%% score_scale=%s momentum_price=%s",
+        days, asset, initial_balance, min_edge_pct, score_scale, momentum_price,
     )
     with PolymarketBacktester5m(
         asset=asset, days=days,
         initial_balance=initial_balance,
         min_edge_pct=min_edge_pct,
+        score_scale=score_scale,
+        momentum_price=momentum_price,
     ) as bt:
         summary, trades = bt.run()
         bt.export(summary, trades)

@@ -1,15 +1,16 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 
-from ai_agents.orchestrator import AILayerBreakdown, PolyTradeOrchestrator, extract_ai_layer
 from config.settings import Settings, get_settings
 from polymarket.client import BUY, SELL, OrderReceipt, PolymarketClient
 from polymarket.gamma_fetcher import GammaFetcher, GammaMarket
 from polymarket.order_manager import OrderRequest, PolymarketOrderManager
-from polymarket.signal import BACKTEST_EDGE, BACKTEST_WIN_RATE, SignalResult, compute_realtime_signal
+from polymarket.signal import BACKTEST_WIN_RATE, SignalResult, compute_realtime_signal
 from polymarket.virtual_ptb import VirtualPriceToBeatTracker
+from polymarket.quant_indicators import get_quant_feed
 from utils.position_tracker import PositionTracker
 from utils.risk_manager import FLOOR_BALANCE, RiskManager, RiskPlan, get_bankroll_tier
 from utils.logger import get_telegram_notifier
@@ -48,7 +49,6 @@ class PolymarketTrader:
         self.settings = settings or get_settings()
         self.client = PolymarketClient()
         self.gamma = GammaFetcher()
-        self.orchestrator = PolyTradeOrchestrator(settings=self.settings)
         self.order_manager = PolymarketOrderManager(
             account_balance=self.settings.account_balance,
             max_risk_per_trade=self.settings.max_risk_per_trade,
@@ -60,7 +60,6 @@ class PolymarketTrader:
         self._connected = False
         # Tracking to ensure exactly 1 bet per asset per 5-min window
         self._placed_epochs: dict[str, int] = {}
-        self.last_ai_layers: dict[str, AILayerBreakdown] = {}
         # Last cycle signal per ticker — read by main.py for CSV logging
         self.last_signals: dict[str, SignalResult] = {}
         # Loss cluster pause tracker
@@ -68,6 +67,13 @@ class PolymarketTrader:
         # Real CLOB token IDs per ticker: ticker → (yes_token_id, no_token_id)
         # Refreshed each cycle in _select_markets(); empty = use synthetic fallback
         self._real_token_ids: dict[str, tuple[str, str]] = {}
+        # v3.1: Balance guard pause flag
+        self._paused_insufficient_funds = False
+        self._last_verified_balance: float = 0.0
+        # v3.1: Panic sell cooldown (epoch_ts → skip next round)
+        self._panic_sold_epochs: dict[str, int] = {}
+        # v3.1: Partial TP tracking (position_id → already took partial)
+        self._partial_tp_taken: set[str] = set()
 
     # ------------------------------------------------------------------
     # Connection
@@ -189,16 +195,9 @@ class PolymarketTrader:
     # ------------------------------------------------------------------
 
     def _analyze_market(self, market: GammaMarket) -> TradeOutcome:
-        # Extract Coinbase symbol embedded in the question field
-        try:
-            coinbase_symbol = market.question.split("coinbase:")[1].strip()
-        except IndexError:
-            coinbase_symbol = "BTC/USD"
-
-        ticker = market.market_id.replace("pm-5m-", "").upper()
+        ticker   = market.market_id.replace("pm-5m-", "").upper()
         ptb_info = self.ptb_tracker.get_market_ptb(ticker)
 
-        # Structured Polymarket-aligned log line
         direction = "ABOVE" if ptb_info.is_above_ptb else "BELOW"
         LOGGER.info(
             "Polymarket Price To Beat: $%.4f | Oracle Price: $%.4f (%s %.4f%%) | "
@@ -211,15 +210,6 @@ class PolymarketTrader:
             market.market_id,
         )
 
-        objective = (
-            f"Evaluate Polymarket 5M prediction market: '{market.question}'. "
-            f"Market ID={market.market_id} | "
-            f"[POLYMARKET ORACLE] Price To Beat: ${ptb_info.price_to_beat:,.4f} | "
-            f"Current Oracle Price: ${ptb_info.current_price:,.4f} ({direction} by {abs(ptb_info.price_diff_pct):.4f}%) | "
-            f"Seconds Remaining in Round: {ptb_info.seconds_remaining}s. "
-            "Decide whether to take a YES position (price will be ABOVE PTB at close)."
-        )
-
         current_balance = self.settings.account_balance
         tier = get_bankroll_tier(current_balance)
 
@@ -230,6 +220,27 @@ class PolymarketTrader:
                 market_id=market.market_id, question=market.question, decision="skip",
                 confidence=0.0, risk_plan=None, receipt=None, skipped=True,
                 skip_reason=f"Max 1 trade per window (already placed for epoch {ptb_info.epoch_start_ts})"
+            )
+
+        # v3.2: Entry Timing Gate — don't enter if too close to market close (high invert risk)
+        if ptb_info.seconds_remaining < self.settings.entry_min_seconds_remaining:
+            LOGGER.info(
+                "[ENTRY_TIMING] %s SKIP — only %ds remaining < %ds minimum",
+                ticker, ptb_info.seconds_remaining, self.settings.entry_min_seconds_remaining,
+            )
+            return TradeOutcome(
+                market_id=market.market_id, question=market.question, decision="skip",
+                confidence=0.0, risk_plan=None, receipt=None, skipped=True,
+                skip_reason=f"Entry timing: {ptb_info.seconds_remaining}s < {self.settings.entry_min_seconds_remaining}s min",
+            )
+
+        # v3.2: Panic Sell Cooldown — skip if we panic-sold this epoch
+        if self._panic_sold_epochs.get(ticker) == ptb_info.epoch_start_ts:
+            LOGGER.info("[PANIC_COOLDOWN] %s SKIP — panic sold in this epoch", ticker)
+            return TradeOutcome(
+                market_id=market.market_id, question=market.question, decision="skip",
+                confidence=0.0, risk_plan=None, receipt=None, skipped=True,
+                skip_reason=f"Panic sell cooldown (epoch {ptb_info.epoch_start_ts})",
             )
 
         # Floor guard — skip AI cycle entirely if balance is below floor
@@ -245,15 +256,55 @@ class PolymarketTrader:
                 skip_reason=f"Floor breach: balance ${current_balance:.2f} < floor ${FLOOR_BALANCE:.2f}",
             )
 
+        # ── Orderbook snapshot (entry price + imbalance for signal) ──────────────
+        entry_price = 0.50
+        imbalance   = 0.0
+        ob_spread   = 0.0
+        try:
+            ob = self.client.get_orderbook(market.market_id)
+            if ob.best_bid > 0 and ob.best_ask > 0:
+                total_size = ob.bid_size + ob.ask_size
+                if total_size > 0:
+                    imbalance = (ob.bid_size - ob.ask_size) / total_size
+                ob_spread = ob.best_ask + (1.0 - ob.best_bid) - 1.0  # YES_ask + NO_ask - 1
+                if ob_spread > 0.10:
+                    LOGGER.info("[OB] %s spread=%.3f > 10c — skip (wide market)", ticker, ob_spread)
+                    return TradeOutcome(
+                        market_id=market.market_id, question=market.question,
+                        decision="skip", confidence=0.0,
+                        risk_plan=None, receipt=None, skipped=True,
+                        skip_reason=f"ob_spread={ob_spread:.3f}>0.10",
+                    )
+                snipe = self._snipe_score(ob.best_ask, BACKTEST_WIN_RATE)
+                if snipe >= self.settings.snipe_min_edge:
+                    entry_price = round(ob.best_ask + 0.01, 4)
+                    LOGGER.info(
+                        "SNIPE entry | market=%s snipe_score=%.4f ask=%.4f entry=%.4f",
+                        market.market_id, snipe, ob.best_ask, entry_price,
+                    )
+                else:
+                    entry_price = (ob.best_bid + ob.best_ask) / 2.0
+        except Exception:
+            LOGGER.warning("[OB] Unavailable for %s — using default entry_price=0.50", market.market_id)
+
         # ── Counter-momentum signal (validated strategy — mirrors backtester_5m exactly) ──
-        signal: SignalResult = compute_realtime_signal(ticker)
+        signal: SignalResult = compute_realtime_signal(ticker, imbalance=imbalance)
         self.last_signals[ticker] = signal
         window_delta = ptb_info.current_price - ptb_info.price_to_beat
 
         LOGGER.info(
-            "[Signal] %s side=%s score=%.2f mom=%.3f%% rsi=%.1f vol=%.2f | WinDelta=$%.4f",
-            ticker, signal.side, signal.score, signal.momentum_pct,
-            signal.rsi, signal.vol_ratio, window_delta,
+            "[Signal] %s side=%s score=%.2f strategy=%s mom=%.3f%% rsi=%.1f vol=%.2f imb=%.3f | WinDelta=$%.4f",
+            ticker, signal.side, signal.score, signal.strategy.upper(), signal.momentum_pct,
+            signal.rsi, signal.vol_ratio, imbalance, window_delta,
+        )
+        
+        quant_data = get_quant_feed().get_quant_data(ticker)
+        LOGGER.info(
+            "[Quant] %s OI=%.2f L/S=%.2f (L:%.1f%% S:%.1f%%)", 
+            ticker, quant_data.get("open_interest", 0.0), 
+            quant_data.get("long_short_ratio", 0.0),
+            quant_data.get("ls_long_pct", 0.0) * 100,
+            quant_data.get("ls_short_pct", 0.0) * 100
         )
 
         if signal.side == "SKIP":
@@ -264,81 +315,26 @@ class PolymarketTrader:
                 skip_reason=f"no_signal: {signal.skip_reason}",
             )
 
-        decision   = "buy" if signal.side == "YES" else "sell"
-        confidence = BACKTEST_WIN_RATE   # validated win rate for Kelly sizing
-        quant_edge = BACKTEST_EDGE
+        decision = "buy" if signal.side == "YES" else "sell"
 
-        # ── AI secondary confirmation (marginal signals only) ──────────────────
-        # High-confidence signals (score >= 0.65) trade immediately without AI.
-        # Marginal signals (0.50–0.65) get a single fast AI call for confirmation.
-        if signal.score < 0.65 and self.orchestrator.claude.available:
-            try:
-                ai_prompt = (
-                    f"Counter-momentum signal fired for {ticker}.\n"
-                    f"Side={signal.side} | Score={signal.score:.2f} | "
-                    f"Momentum={signal.momentum_pct:+.3f}% | RSI={signal.rsi:.1f} | "
-                    f"VolRatio={signal.vol_ratio:.2f}\n"
-                    f"This is a marginal signal (score 0.50–0.65). "
-                    f"Is this a STRONG, MODERATE, or WEAK setup?\n"
-                    f"STRONG: score += 0.08 | MODERATE: unchanged | WEAK: score -= 0.10\n"
-                    f"Output exactly one word: STRONG, MODERATE, or WEAK."
-                )
-                import threading
-                ai_result: list[str] = []
-                def _ai_call() -> None:
-                    try:
-                        resp = self.orchestrator.claude.call(
-                            "You are a quant analyst for Polymarket 5-min binary markets. "
-                            "The validated strategy is counter-momentum mean reversion with 55.9% win rate. "
-                            "Assess marginal signals honestly.",
-                            ai_prompt,
-                        )
-                        ai_result.append(resp.strip().split()[0].upper())
-                    except Exception:
-                        pass
-                t = threading.Thread(target=_ai_call, daemon=True)
-                t.start()
-                t.join(timeout=5.0)   # max 5s — never block the cycle
-                verdict = ai_result[0] if ai_result else "MODERATE"
-                if verdict == "STRONG":
-                    signal = SignalResult(
-                        asset=signal.asset, side=signal.side,
-                        score=min(signal.score + 0.08, 0.95),
-                        momentum_pct=signal.momentum_pct, rsi=signal.rsi,
-                        vol_ratio=signal.vol_ratio, skip_reason="",
-                    )
-                    self.last_signals[ticker] = signal
-                    LOGGER.info("[AI] %s signal STRENGTHENED → score=%.2f", ticker, signal.score)
-                elif verdict == "WEAK":
-                    # Weak AI verdict on marginal signal → skip
-                    LOGGER.info("[AI] %s signal WEAKENED → skip", ticker)
-                    return TradeOutcome(
-                        market_id=market.market_id, question=market.question,
-                        decision="skip", confidence=signal.score,
-                        risk_plan=None, receipt=None, skipped=True,
-                        skip_reason="AI secondary: WEAK — marginal signal rejected",
-                    )
-                else:
-                    LOGGER.info("[AI] %s MODERATE — proceeding with deterministic score=%.2f", ticker, signal.score)
-            except Exception:
-                LOGGER.debug("[AI] Secondary confirmation skipped (error) — using deterministic signal")
+        # ── v3.4: Sniper Strategy Max Price Guard ─────────────────────────────
+        if signal.strategy == "sniper" and entry_price > self.settings.sniper_max_entry_price:
+            return TradeOutcome(
+                market_id=market.market_id, question=market.question,
+                decision="skip", confidence=signal.score,
+                risk_plan=None, receipt=None, skipped=True,
+                skip_reason=f"Sniper max entry price exceeded: {entry_price:.4f} > {self.settings.sniper_max_entry_price}",
+            )
 
-        # Determine entry price (tries orderbook in all modes)
-        entry_price = 0.50
-        try:
-            ob = self.client.get_orderbook(market.market_id)
-            if ob.best_bid > 0 and ob.best_ask > 0:
-                snipe = self._snipe_score(ob.best_ask, confidence)
-                if snipe >= self.settings.snipe_min_edge:
-                    entry_price = round(ob.best_ask + 0.01, 4)
-                    LOGGER.info(
-                        "SNIPE entry | market=%s snipe_score=%.4f ask=%.4f entry=%.4f",
-                        market.market_id, snipe, ob.best_ask, entry_price,
-                    )
-                else:
-                    entry_price = (ob.best_bid + ob.best_ask) / 2.0
-        except Exception:
-            LOGGER.warning("Orderbook unavailable for %s — using default entry_price=0.50", market.market_id)
+        # ── Win probability via microstructure formula ────────────────────────
+        # WinProb = 0.50 + (0.45×imbalance + 0.30×momentum_norm + 0.25×price_anchor) × 0.35
+        momentum_norm = min(abs(signal.momentum_pct) / self.settings.strategy_mom_upper, 1.0)
+        price_anchor  = max(0.0, 1.0 - abs(entry_price - 0.50) / 0.50)
+        micro_prob = 0.50 + (
+            0.45 * abs(imbalance) + 0.30 * momentum_norm + 0.25 * price_anchor
+        ) * 0.35
+        confidence = max(BACKTEST_WIN_RATE, min(micro_prob, 0.75))
+        quant_edge = confidence - 0.50
 
         request = OrderRequest(
             market_id=market.market_id,
@@ -377,6 +373,29 @@ class PolymarketTrader:
                 skip_reason=f"Position tracker blocked: {gate_reason}",
             )
 
+        # v3.2: Minimum Shares Guard — Polymarket requires ≥5 shares to sell
+        if risk_plan.position_size < self.settings.min_shares_per_order:
+            LOGGER.info(
+                "[MIN_SHARES] %s SKIP — size=%.1f < min=%d shares",
+                ticker, risk_plan.position_size, self.settings.min_shares_per_order,
+            )
+            return TradeOutcome(
+                market_id=market.market_id, question=market.question,
+                decision=decision, confidence=confidence,
+                risk_plan=risk_plan, receipt=None, skipped=True,
+                skip_reason=f"Min shares: {risk_plan.position_size:.1f} < {self.settings.min_shares_per_order}",
+            )
+
+        # v3.2: Enhanced Decision Summary Log
+        LOGGER.info(
+            "[DECISION] %s %s | score=%.2f mom=%.3f%% delta=$%.2f entry=%.4f "
+            "shares=%.1f cost=$%.4f tp=%.1f%%/%.1f%% | reason=counter_momentum",
+            ticker, signal.side, signal.score, signal.momentum_pct,
+            window_delta, entry_price,
+            risk_plan.position_size, risk_plan.notional_size,
+            self.settings.tp_partial_pct * 100, self.settings.tp_full_pct * 100,
+        )
+
         # Resolve real CLOB token ID for live orders (YES/NO token changes every 5 min)
         clob_token_id = market.market_id  # synthetic fallback (safe for paper)
         if not self.settings.paper_trading:
@@ -386,6 +405,15 @@ class PolymarketTrader:
                 LOGGER.info("[LiveOrder] %s using real token_id=%s...", ticker, clob_token_id[:16])
             else:
                 LOGGER.warning("[LiveOrder] %s — no real token_id cached, using synthetic (will fail)", ticker)
+
+        # v3.1: Balance Guard — verify funds before every order
+        if not self._verify_balance_for_order(risk_plan.notional_size, ticker):
+            return TradeOutcome(
+                market_id=market.market_id, question=market.question,
+                decision=decision, confidence=confidence,
+                risk_plan=risk_plan, receipt=None, skipped=True,
+                skip_reason="BALANCE_GUARD: insufficient funds for order",
+            )
 
         receipt = self._submit_order(
             market_id=clob_token_id,
@@ -405,6 +433,7 @@ class PolymarketTrader:
                 stop_loss=risk_plan.stop_loss_price,
                 take_profit=entry_price * (1 + self.settings.default_take_profit_pct),
                 order_id=receipt.order_id,
+                metadata={"strategy": signal.strategy},
             )
             self._placed_epochs[ticker] = ptb_info.epoch_start_ts
 
@@ -443,6 +472,294 @@ class PolymarketTrader:
             skipped=False,
             skip_reason="",
         )
+
+    # ------------------------------------------------------------------
+    # v3.1: Pre-Trade Balance Guard
+    # ------------------------------------------------------------------
+
+    def _verify_balance_for_order(self, cost_needed: float, ticker: str) -> bool:
+        """Check that we have sufficient funds before placing an order.
+        Polymarket has auto-claim — balance can change mid-cycle.
+        Returns True if balance is sufficient.
+        """
+        if self.settings.paper_trading:
+            return True  # Paper mode: always allow
+
+        try:
+            live_balance = self.client.get_usdc_balance()
+            self._last_verified_balance = live_balance
+            self._apply_balance(live_balance)
+        except Exception as e:
+            LOGGER.warning("[BALANCE_GUARD] Failed to fetch live balance: %s — using cached", e)
+            live_balance = self._last_verified_balance or self.settings.account_balance
+
+        if live_balance < cost_needed:
+            self._paused_insufficient_funds = True
+            LOGGER.warning(
+                "[BALANCE_GUARD] %s BLOCKED — balance $%.2f < cost $%.2f | AUTO PAUSE",
+                ticker, live_balance, cost_needed,
+            )
+            tg = get_telegram_notifier()
+            if tg:
+                tg.send_message(
+                    f"⚠️ *BALANCE GUARD*\n"
+                    f"Blocked order for {ticker}\n"
+                    f"Balance: ${live_balance:.2f}\n"
+                    f"Required: ${cost_needed:.2f}\n"
+                    f"Bot PAUSED until balance is sufficient"
+                )
+            return False
+
+        self._paused_insufficient_funds = False
+        LOGGER.info("[BALANCE_GUARD] %s OK — balance $%.2f >= cost $%.2f", ticker, live_balance, cost_needed)
+        return True
+
+    # ------------------------------------------------------------------
+    # v3.1: Dynamic Panic Sell
+    # ------------------------------------------------------------------
+
+    def panic_sell_check(self, countdown: int) -> None:
+        """Called every second from main.py realtime loop.
+
+        Trigger window: countdown <= 20s AND position is LOSING.
+
+        v3.3 Slippage Guard:
+          Before executing a market sell we measure the cost of hitting the bid:
+            slippage = fair_value - best_bid   (fair_value = mid of bid+ask)
+          If slippage > panic_sell_max_slippage → skip the sell and hold to settlement.
+          Rationale: thin Polymarket orderbooks can have 10–20c spreads near expiry.
+          Selling into that spread guarantees a worse outcome than letting the binary expire.
+        """
+        if countdown > 20:
+            return
+
+        open_pos = self.tracker.open_positions()
+        if not open_pos:
+            return
+
+        delta_threshold = self.settings.panic_sell_delta_threshold
+        max_slippage    = self.settings.panic_sell_max_slippage
+
+        for pos in open_pos:
+            ticker = pos.symbol.replace("pm-5m-", "").upper()
+            try:
+                state = self.ptb_tracker.get_state(ticker)
+            except Exception:
+                continue
+
+            is_winning = (
+                (pos.side == "BUY" and state.is_above_ptb) or
+                (pos.side == "SELL" and not state.is_above_ptb)
+            )
+
+            if is_winning:
+                LOGGER.debug("[PANIC_SELL] %s winning — hold for settlement", ticker)
+                continue
+
+            window_delta = abs(state.current_price - state.price_to_beat)
+            delta_weak   = window_delta < delta_threshold
+
+            if not (delta_weak or countdown <= 10):
+                continue
+
+            # ── Slippage Guard ────────────────────────────────────────────────
+            # Fetch the orderbook to measure the real cost of an immediate sell.
+            exit_price = 0.01
+            fair_value = 0.01
+            ob_ok      = False
+            try:
+                ob = self.client.get_orderbook(pos.symbol)
+                if ob.best_bid > 0 and ob.best_ask > 0:
+                    exit_price = ob.best_bid
+                    fair_value = (ob.best_bid + ob.best_ask) / 2.0
+                    ob_ok      = True
+                elif ob.best_bid > 0:
+                    exit_price = ob.best_bid
+                    fair_value = ob.best_bid
+                    ob_ok      = True
+            except Exception as exc:
+                LOGGER.debug("[PANIC_SELL] %s orderbook unavailable: %s", ticker, exc)
+
+            slippage = fair_value - exit_price  # cost of selling at bid vs mid
+
+            if ob_ok and slippage > max_slippage:
+                # Spread is too wide — selling now is worse than a losing settlement.
+                # Hold to expiry and accept the binary outcome.
+                LOGGER.warning(
+                    "[PANIC_SELL] %s HOLD for settlement — slippage=%.3f > tolerance=%.3f "
+                    "(bid=%.4f fair=%.4f countdown=%ds delta=$%.2f)",
+                    ticker, slippage, max_slippage, exit_price, fair_value, countdown, window_delta,
+                )
+                tg = get_telegram_notifier()
+                if tg:
+                    tg.send_message(
+                        f"⏳ *PANIC SELL BLOCKED — slippage too high*\n"
+                        f"Asset: {ticker} | Countdown: {countdown}s\n"
+                        f"Slippage: {slippage:.3f} > max {max_slippage:.3f}\n"
+                        f"Holding to settlement (binary outcome)"
+                    )
+                continue  # do NOT sell — hold to expiry
+
+            # Slippage is acceptable — proceed with exit
+            LOGGER.warning(
+                "[PANIC_SELL] %s %s EXITING | countdown=%ds delta=$%.2f "
+                "bid=%.4f fair=%.4f slippage=%.3f",
+                pos.side, ticker, countdown, window_delta, exit_price, fair_value, slippage,
+            )
+
+            self._submit_order(
+                market_id=pos.symbol,
+                side="SELL" if pos.side == "BUY" else "BUY",
+                price=exit_price,
+                size=pos.size,
+            )
+            self.tracker.close_position(pos.position_id, exit_price, reason="panic_sell")
+
+            pnl = pos.size * abs(pos.entry_price - exit_price)
+            self._risk_mgr.record_result(won=False, pnl=pnl)
+
+            epoch_ts = int(time.time())
+            epoch_ts = epoch_ts - (epoch_ts % 300)
+            self._panic_sold_epochs[ticker] = epoch_ts
+
+            tg = get_telegram_notifier()
+            if tg:
+                tg.send_message(
+                    f"🚨 *PANIC SELL*\n"
+                    f"Asset: {ticker} ({pos.side})\n"
+                    f"Countdown: {countdown}s | Delta: ${window_delta:.2f}\n"
+                    f"Exit: {exit_price:.4f} | Slippage: {slippage:.4f} (OK)\n"
+                    f"Auto-pause: next round skipped"
+                )
+
+    # ------------------------------------------------------------------
+    # v3.1: Take Profit + Let Profit Run
+    # ------------------------------------------------------------------
+
+    def check_take_profit(self, countdown: int) -> None:
+        """Called every second from main.py realtime loop.
+        Checks open positions for TP conditions:
+        - Partial TP (50% of position) at tp_partial_pct (default 5%)
+        - Full TP at tp_full_pct (default 10%)
+        - Let Profit Run: if profit > partial but delta strong + time > 60s, hold
+        """
+        open_pos = self.tracker.open_positions()
+        if not open_pos:
+            return
+
+        tp_partial = self.settings.tp_partial_pct
+        tp_full = self.settings.tp_full_pct
+
+        for pos in open_pos:
+            ticker = pos.symbol.replace("pm-5m-", "").upper()
+            try:
+                state = self.ptb_tracker.get_state(ticker)
+            except Exception:
+                continue
+
+            # v3.2: Dynamic TP Adjust — boost TP when entry price was better than expected
+            pos_tp_partial = tp_partial
+            pos_tp_full = tp_full
+            if self.settings.dynamic_tp_enabled and pos.entry_price < 0.50:
+                # Price advantage: how much cheaper than fair value (0.50) we bought
+                price_advantage = (0.50 - pos.entry_price) / 0.50
+                boost = price_advantage * self.settings.dynamic_tp_boost_factor
+                pos_tp_partial = tp_partial * (1.0 + boost)
+                pos_tp_full = tp_full * (1.0 + boost)
+                LOGGER.debug(
+                    "[DYNAMIC_TP] %s entry=%.4f advantage=%.1f%% → partial=%.1f%% full=%.1f%%",
+                    ticker, pos.entry_price, price_advantage * 100,
+                    pos_tp_partial * 100, pos_tp_full * 100,
+                )
+
+            # Calculate unrealized profit percentage
+            is_winning = (
+                (pos.side == "BUY" and state.is_above_ptb) or
+                (pos.side == "SELL" and not state.is_above_ptb)
+            )
+            if not is_winning:
+                continue
+
+            # Estimate current value: winning position trends toward 1.0
+            # Use midpoint between entry and 1.0 based on delta strength
+            window_delta = abs(state.current_price - state.price_to_beat)
+            # Approximate current price from orderbook or estimate
+            try:
+                ob = self.client.get_orderbook(pos.symbol)
+                current_price = ob.best_bid if ob.best_bid > 0 else pos.entry_price
+            except Exception:
+                current_price = pos.entry_price
+
+            unrealized_pct = (current_price - pos.entry_price) / max(pos.entry_price, 1e-8)
+
+            # v3.4: Sniper Strategy bias -> no partial TP, always let profit run
+            if pos.metadata and pos.metadata.get("strategy") == "sniper":
+                pos_tp_full = max(pos_tp_full, 0.85) # Aim for 85 cents
+                pos_tp_partial = 1.0 # Disable partial TP
+
+            # ── Full TP ──────────────────────────────────────────────
+            if unrealized_pct >= pos_tp_full:
+                # Let Profit Run check: strong delta + enough time?
+                if (self.settings.let_profit_run
+                        and countdown > self.settings.let_profit_run_min_seconds
+                        and window_delta > 10.0):
+                    LOGGER.info(
+                        "[LET_PROFIT_RUN] %s unrealized=%.1f%% delta=$%.2f time=%ds — holding",
+                        ticker, unrealized_pct * 100, window_delta, countdown,
+                    )
+                    continue
+
+                LOGGER.info(
+                    "[TAKE_PROFIT] %s FULL TP — unrealized=%.1f%% >= %.1f%% | selling 100%%",
+                    ticker, unrealized_pct * 100, pos_tp_full * 100,
+                )
+                self._submit_order(
+                    market_id=pos.symbol,
+                    side="SELL" if pos.side == "BUY" else "BUY",
+                    price=current_price,
+                    size=pos.size,
+                )
+                pnl = pos.size * (current_price - pos.entry_price)
+                self.tracker.close_position(pos.position_id, current_price, reason="take_profit_full")
+                self._risk_mgr.record_result(won=True, pnl=pnl)
+                self._partial_tp_taken.discard(pos.position_id)
+
+                tg = get_telegram_notifier()
+                if tg:
+                    tg.send_message(
+                        f"💰 *TAKE PROFIT (FULL)*\n"
+                        f"Asset: {ticker}\n"
+                        f"Profit: {unrealized_pct*100:.1f}%\n"
+                        f"P&L: +${pnl:.4f}"
+                    )
+                continue
+
+            # ── Partial TP (sell 50%) ─────────────────────────────────
+            if unrealized_pct >= pos_tp_partial and pos.position_id not in self._partial_tp_taken:
+                half_size = pos.size / 2.0
+                if half_size < 1.0:
+                    continue  # Too small to split
+
+                LOGGER.info(
+                    "[TAKE_PROFIT] %s PARTIAL TP — unrealized=%.1f%% >= %.1f%% | selling 50%%",
+                    ticker, unrealized_pct * 100, pos_tp_partial * 100,
+                )
+                self._submit_order(
+                    market_id=pos.symbol,
+                    side="SELL" if pos.side == "BUY" else "BUY",
+                    price=current_price,
+                    size=half_size,
+                )
+                self._partial_tp_taken.add(pos.position_id)
+
+                tg = get_telegram_notifier()
+                if tg:
+                    tg.send_message(
+                        f"💵 *TAKE PROFIT (PARTIAL 50%)*\n"
+                        f"Asset: {ticker}\n"
+                        f"Profit: {unrealized_pct*100:.1f}%\n"
+                        f"Sold: {half_size:.2f} shares (holding rest)"
+                    )
 
     # ------------------------------------------------------------------
     # Order submission
@@ -502,8 +819,8 @@ class PolymarketTrader:
                     ob = self.client.get_orderbook(pos.symbol)
                     if ob.best_bid > 0:
                         current_prices[pos.symbol] = ob.best_bid
-                except Exception:
-                    pass
+                except Exception as exc:
+                    LOGGER.debug("[Stall] Orderbook fetch failed for %s: %s", pos.symbol, exc)
         stalled = self.tracker.get_stalled_positions(
             stall_seconds=self.settings.stall_exit_seconds,
             current_prices=current_prices,
@@ -537,12 +854,39 @@ class PolymarketTrader:
                 "[SETTLEMENT] %s %s | won=%s pnl=%.4f | is_above_ptb=%s",
                 pos.side, symbol, won, pnl, is_above_ptb,
             )
+            
+            # Send Telegram settlement alert
+            tg = get_telegram_notifier()
+            if tg:
+                from utils.telegram_reporter import build_settlement_alert
+                tg.send_message(build_settlement_alert(
+                    asset=symbol,
+                    won=won,
+                    pnl=pnl,
+                    bankroll=self._risk_mgr._balance,
+                    paper=self.settings.paper_trading,
+                ))
 
     def run_single_cycle(self, top_n: int = 3) -> list[TradeOutcome]:
         """Run one complete analysis-and-execution cycle.
 
         Returns one TradeOutcome per selected market.
         """
+        # v3.1/3.2: Balance guard — auto pause and resume
+        if self._paused_insufficient_funds:
+            # Check if funds have been deposited/claimed to auto-resume
+            try:
+                live_balance = self.client.get_usdc_balance()
+                if live_balance >= self.settings.bankroll_floor:
+                    self._paused_insufficient_funds = False
+                    LOGGER.info("[AUTO_RESUME] Balance recovered to $%.2f. Resuming trading.", live_balance)
+                else:
+                    LOGGER.warning("[CYCLE SKIP] BALANCE_GUARD: insufficient funds ($%.2f) — waiting for deposit/claim", live_balance)
+                    return []
+            except Exception:
+                LOGGER.warning("[CYCLE SKIP] BALANCE_GUARD: insufficient funds — waiting for deposit/claim")
+                return []
+
         ok, pause_reason = self._risk_mgr.can_trade()
         if not ok:
             LOGGER.warning("[CYCLE SKIP] %s", pause_reason)

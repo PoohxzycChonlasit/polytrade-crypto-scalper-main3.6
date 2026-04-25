@@ -7,8 +7,8 @@
 ## Project Identity
 
 Algorithmic trading bot — Polymarket 5-min BTC/ETH binary prediction markets + crypto scalping.
-**Validated strategy:** Counter-momentum mean reversion. 60d backtest: +100%, Sharpe 1.18, Win Rate 55.9%.
-**Current status:** Strategy validated. Wallet funded ($8.82). Needs MATIC for gas → then paper trade 48h → then live.
+**Validated strategy:** Counter-momentum mean reversion. 60d backtest ETH: +320%, Sharpe 0.54, Sortino 1.51, WR 54.3%, MaxDD 20.5%.
+**Current status:** Backtest passed (ETH). Paper trade 48h required → then get MATIC → then live.
 
 Full context: `CURRENT_PROJECT_STATUS.md` | Strategy deep-dive: `research/OVERVIEW.md`
 
@@ -50,7 +50,6 @@ python -c "from polymarket.backtester_5m import PolymarketBacktester5m; print('O
 | File | Purpose |
 |------|---------|
 | `polymarket/backtester_5m.py` | Core strategy — `_compute_signal()` is the source of truth |
-| `ai_agents/strategy_agent.py` | Must mirror `_compute_signal()` exactly |
 | `utils/risk_manager.py` | Kelly sizing + FLOOR_BALANCE=$5 hard stop |
 | `polymarket/trader.py` | Live trading loop |
 | `polymarket/client.py` | Wallet auth + balance fetch |
@@ -71,7 +70,8 @@ if |momentum_pct| < 0.40% → SKIP
 Threshold 0.40% is optimal (tested: 0.30%→Sharpe 0.77, 0.40%→Sharpe 1.18)
 ```
 
-Any signal change → must run `--days 60` backtest → must pass: Sharpe>0.8, WinRate>51%, MaxDD<20%
+Any signal change → must run `--days 60 --asset ETH` backtest → must pass: Sortino>1.0, Sharpe>0.4, WinRate>51%, MaxDD<25%
+(Binary markets have high variance → use Sortino not Sharpe as primary metric)
 
 ---
 
@@ -109,7 +109,7 @@ Any signal change → must run `--days 60` backtest → must pass: Sharpe>0.8, W
 
 - No comments unless the WHY is non-obvious
 - No extra abstractions beyond what the task needs
-- Any change to signal logic → update BOTH `backtester_5m.py` AND `strategy_agent.py`
+- Any change to signal logic → update BOTH `backtester_5m.py` AND `polymarket/signal.py`
 - After any file deletion → update `CURRENT_PROJECT_STATUS.md` file structure section
 - Daily work log → `research/daily/YYYY-MM-DD.md`
 

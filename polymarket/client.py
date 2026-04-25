@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 from typing import Any
 
@@ -66,6 +67,9 @@ class PolymarketClient:
     def __init__(self) -> None:
         self.settings = get_settings()
         self._client: Any | None = None
+        # v3.2: Circuit breaker state
+        self._consecutive_failures = 0
+        self._circuit_open_until = 0.0
 
     # ------------------------------------------------------------------
     # Auth helpers
@@ -81,6 +85,45 @@ class PolymarketClient:
                 "PolymarketClient not connected. Call connect() first."
             )
         return self._client
+
+    def _api_call_with_retry(self, func, *args, operation: str = "api_call", **kwargs) -> Any:
+        """v3.2: Retry API calls with exponential backoff + circuit breaker."""
+        # Circuit breaker check
+        if time.time() < self._circuit_open_until:
+            remaining = int(self._circuit_open_until - time.time())
+            LOGGER.warning("[CIRCUIT_BREAKER] %s blocked — circuit open for %ds", operation, remaining)
+            raise RuntimeError(f"Circuit breaker open for {operation} ({remaining}s remaining)")
+
+        max_attempts = self.settings.api_retry_attempts
+        backoff_base = self.settings.api_retry_backoff_base
+
+        for attempt in range(1, max_attempts + 1):
+            try:
+                result = func(*args, **kwargs)
+                # Success — reset circuit breaker
+                if self._consecutive_failures > 0:
+                    LOGGER.info("[API_RETRY] %s recovered after %d failures", operation, self._consecutive_failures)
+                self._consecutive_failures = 0
+                return result
+            except Exception as e:
+                self._consecutive_failures += 1
+                if attempt < max_attempts:
+                    wait = backoff_base * (2 ** (attempt - 1))
+                    LOGGER.warning(
+                        "[API_RETRY] %s attempt %d/%d failed: %s — retrying in %.1fs",
+                        operation, attempt, max_attempts, e, wait,
+                    )
+                    time.sleep(wait)
+                else:
+                    # All retries exhausted
+                    if self._consecutive_failures >= self.settings.api_circuit_breaker_threshold:
+                        self._circuit_open_until = time.time() + self.settings.api_circuit_breaker_cooldown
+                        LOGGER.error(
+                            "[CIRCUIT_BREAKER] %s OPEN — %d consecutive failures, pausing %ds",
+                            operation, self._consecutive_failures,
+                            self.settings.api_circuit_breaker_cooldown,
+                        )
+                    raise
 
     def connect(self) -> None:
         """Create the ClobClient and derive/set L2 API credentials."""
@@ -146,7 +189,11 @@ class PolymarketClient:
     def get_orderbook(self, token_id: str) -> OrderbookSnapshot:
         """Return a normalized orderbook snapshot for a binary outcome token."""
         client = self._require_clob()
-        raw = client.get_order_book(token_id)
+
+        def _fetch():
+            return client.get_order_book(token_id)
+
+        raw = self._api_call_with_retry(_fetch, operation=f"get_orderbook({token_id[:12]}...)")
 
         bids: list[dict[str, Any]] = raw.bids or []
         asks: list[dict[str, Any]] = raw.asks or []
@@ -260,7 +307,11 @@ class PolymarketClient:
 
         order_args = OrderArgs(token_id=token_id, price=price, size=size, side=side)
         signed_order = client.create_order(order_args)
-        resp: dict[str, Any] = client.post_order(signed_order, OrderType.GTC)
+
+        def _post():
+            return client.post_order(signed_order, OrderType.GTC)
+
+        resp: dict[str, Any] = self._api_call_with_retry(_post, operation=f"post_order({token_id[:12]}...)")
 
         order_id: str = resp.get("orderID", resp.get("order_id", "unknown"))
         status: str = resp.get("status", "unknown")
