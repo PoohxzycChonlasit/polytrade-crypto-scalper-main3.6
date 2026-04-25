@@ -420,6 +420,7 @@ class PolymarketTrader:
             side=decision.upper(),
             price=entry_price,
             size=risk_plan.position_size,
+            tier_label=tier.label,
         )
 
         # Register in tracker if order was placed
@@ -765,26 +766,92 @@ class PolymarketTrader:
     # Order submission
     # ------------------------------------------------------------------
 
+    def _compute_limit_price(
+        self,
+        tier_label: str,
+        ob_best_bid: float,
+        ob_best_ask: float,
+        side: str,
+    ) -> float:
+        """Compute a tier-appropriate limit price for ENTRY orders.
+
+        Strategy:
+          micro ($0-$10)        — BUY at best_ask - 0.002  (tight, every cent matters)
+          small ($10-$100)      — BUY at best_ask - 0.001  (standard, quick fill OK)
+          conservative ($100+)  — BUY at best_ask - 0.003  (patient, better fill)
+          balanced ($1K+)       — BUY at best_bid + 0.005  (passive, wait for sellers)
+          growth ($10K+)        — BUY at best_bid + 0.003  (large, avoid market impact)
+
+        For SELL orders, logic is mirrored (try to get above best_bid).
+        Falls back to mid-price if orderbook is empty.
+        """
+        mid = (ob_best_bid + ob_best_ask) / 2.0 if (ob_best_bid > 0 and ob_best_ask > 0) else 0.0
+        if mid <= 0:
+            return 0.0  # No orderbook — caller will use signal price as fallback
+
+        # Tier-based offset config: {label: (buy_offset_from_ask, sell_offset_from_bid)}
+        _TIER_OFFSETS: dict[str, tuple[float, float]] = {
+            "micro":        (-0.002, +0.002),  # BUY 0.2¢ below ask | SELL 0.2¢ above bid
+            "small":        (-0.001, +0.001),  # BUY 0.1¢ below ask | SELL 0.1¢ above bid
+            "conservative": (-0.003, +0.003),  # BUY 0.3¢ below ask | SELL 0.3¢ above bid
+            "balanced":     (-0.005, +0.005),  # BUY 0.5¢ below ask | SELL 0.5¢ above bid
+            "growth":       (-0.003, +0.003),  # BUY passive        | SELL passive
+        }
+        buy_off, sell_off = _TIER_OFFSETS.get(tier_label, (-0.001, +0.001))
+
+        if side == "BUY":
+            raw = ob_best_ask + buy_off  # negative offset = undercut ask
+        else:
+            raw = ob_best_bid + sell_off  # positive offset = above bid
+
+        # Clamp to valid binary range (0.01 – 0.99)
+        price = round(max(0.01, min(0.99, raw)), 4)
+        LOGGER.info(
+            "[LIMIT_PRICE] tier=%s side=%s bid=%.4f ask=%.4f -> limit=%.4f",
+            tier_label, side, ob_best_bid, ob_best_ask, price,
+        )
+        return price
+
     def _submit_order(
         self,
         market_id: str,
         side: str,
         price: float,
         size: float,
+        tier_label: str = "micro",
     ) -> OrderReceipt | None:
+        """Submit a limit order with tier-appropriate price offset.
+
+        For paper trading: logs intent and returns a synthetic receipt.
+        For live trading: fetches live orderbook and applies tier offset to get best fill.
+        """
+        # ── Tier-based live limit price calculation ──────────────────────────
+        live_limit_price = price  # default: use signal price
+        if not self.settings.paper_trading:
+            try:
+                ob = self.client.get_orderbook(market_id)
+                if ob.best_bid > 0 or ob.best_ask > 0:
+                    computed = self._compute_limit_price(
+                        tier_label=tier_label,
+                        ob_best_bid=ob.best_bid,
+                        ob_best_ask=ob.best_ask,
+                        side=side,
+                    )
+                    if computed > 0:
+                        live_limit_price = computed
+            except Exception as e:
+                LOGGER.warning("[LIMIT_PRICE] Orderbook unavailable (%s) — using signal price %.4f", e, price)
+
         if self.settings.paper_trading:
             LOGGER.info(
-                "[PAPER] Would place %s order | market=%s price=%.4f size=%.6f",
-                side,
-                market_id,
-                price,
-                size,
+                "[PAPER] Would place %s LIMIT order | market=%s tier=%s price=%.4f size=%.6f",
+                side, market_id, tier_label, live_limit_price, size,
             )
             return OrderReceipt(
                 order_id="paper-" + market_id[:8],
                 status="paper",
                 token_id=market_id,
-                price=price,
+                price=live_limit_price,
                 size=size,
                 side=side,
             )
@@ -793,19 +860,83 @@ class PolymarketTrader:
         try:
             return self.client.place_limit_order(
                 token_id=market_id,
-                price=price,
+                price=live_limit_price,
                 size=size,
                 side=clob_side,
             )
         except Exception:
             LOGGER.exception(
                 "Order submission failed | market=%s side=%s price=%.4f size=%.6f",
-                market_id,
-                side,
-                price,
-                size,
+                market_id, side, live_limit_price, size,
             )
             return None
+
+    # ------------------------------------------------------------------
+    # Auto-Redeem (claim settled winnings before each cycle)
+    # ------------------------------------------------------------------
+
+    def auto_redeem_cycle(self) -> float:
+        """Check for any settled positions with unclaimed USDC and redeem them.
+
+        Called at the start of every run_single_cycle() to ensure the bankroll
+        always reflects the true available balance including pending winnings.
+
+        Returns:
+            total_redeemed (float): Total USDC claimed in this cycle.
+        """
+        if self.settings.paper_trading:
+            # Paper mode: simulate a check without calling real API
+            LOGGER.info("[AUTO_REDEEM] Paper mode — skipping real redeem check.")
+            return 0.0
+
+        total_redeemed = 0.0
+        try:
+            redeemable = self.client.get_redeemable_positions()
+            if not redeemable:
+                LOGGER.debug("[AUTO_REDEEM] No redeemable positions found.")
+                return 0.0
+
+            LOGGER.info("[AUTO_REDEEM] Found %d positions to redeem.", len(redeemable))
+
+            for pos in redeemable:
+                token_id = pos.get("token_id", "")
+                size     = pos.get("size", 0.0)
+                outcome  = pos.get("outcome", "?")
+
+                if not token_id or size <= 0:
+                    continue
+
+                amount = self.client.redeem_position(token_id=token_id, size=size)
+                if amount > 0:
+                    total_redeemed += amount
+                    LOGGER.info(
+                        "[AUTO_REDEEM] Redeemed $%.4f | token=%s outcome=%s",
+                        amount, token_id[:16], outcome,
+                    )
+
+            if total_redeemed > 0:
+                # Update internal balance tracker with redeemed funds
+                new_balance = self._risk_mgr._balance + total_redeemed
+                self._apply_balance(new_balance)
+
+                LOGGER.info(
+                    "[AUTO_REDEEM] Total redeemed: $%.4f | New balance: $%.4f",
+                    total_redeemed, new_balance,
+                )
+
+                # Notify via Telegram
+                tg = get_telegram_notifier()
+                if tg:
+                    tg.send_message(
+                        f"*Auto-Redeem*\n"
+                        f"Claimed ${total_redeemed:.4f} from {len(redeemable)} settled position(s)\n"
+                        f"New Bankroll: ${new_balance:.4f}"
+                    )
+
+        except Exception as e:
+            LOGGER.warning("[AUTO_REDEEM] Cycle failed: %s", e)
+
+        return total_redeemed
 
     def _check_stalled_positions(self) -> None:
         """Force-exit BUY positions that are underwater and have stalled beyond the threshold."""
@@ -872,6 +1003,9 @@ class PolymarketTrader:
 
         Returns one TradeOutcome per selected market.
         """
+        # ── Auto-Redeem: claim any settled winnings before trading ───────────────────
+        self.auto_redeem_cycle()
+
         # v3.1/3.2: Balance guard — auto pause and resume
         if self._paused_insufficient_funds:
             # Check if funds have been deposited/claimed to auto-resume

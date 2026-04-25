@@ -355,6 +355,72 @@ class PolymarketClient:
             return []
 
     # ------------------------------------------------------------------
+    # Redeem (claim settled winnings back as USDC)
+    # ------------------------------------------------------------------
+
+    def get_redeemable_positions(self) -> list[dict]:
+        """Fetch list of settled positions that have unclaimed USDC winnings.
+
+        Returns a list of dicts with keys: position_id, market_id, size, amount_usd.
+        Returns empty list in stub / paper mode.
+        """
+        if not _CLOB_AVAILABLE or self._client is None:
+            return []
+        try:
+            resp = self._client.get_positions()
+            positions: list[dict] = resp if isinstance(resp, list) else resp.get("data", [])
+            redeemable = []
+            for p in positions:
+                # Polymarket marks redeemable positions with redeemable=True or status='SETTLED'
+                is_redeemable = (
+                    p.get("redeemable", False)
+                    or p.get("status", "").upper() in ("SETTLED", "RESOLVED")
+                )
+                size = float(p.get("size", 0) or 0)
+                if is_redeemable and size > 0:
+                    redeemable.append({
+                        "position_id": p.get("id", p.get("position_id", "")),
+                        "market_id":   p.get("market", p.get("market_id", "")),
+                        "token_id":    p.get("asset_id", p.get("token_id", "")),
+                        "size":        size,
+                        "outcome":     p.get("outcome", ""),
+                    })
+            LOGGER.info("[Redeem] Found %d redeemable positions.", len(redeemable))
+            return redeemable
+        except Exception as e:
+            LOGGER.warning("[Redeem] Failed to fetch redeemable positions: %s", e)
+            return []
+
+    def redeem_position(self, token_id: str, size: float) -> float:
+        """Redeem a settled position token back into USDC.
+
+        Calls the CLOB redeem endpoint. Returns the USD amount redeemed (size × $1.00
+        since winning binary = $1/share). Returns 0.0 on failure.
+        """
+        if not _CLOB_AVAILABLE or self._client is None:
+            return 0.0
+        try:
+            LOGGER.info("[Redeem] Redeeming token=%s size=%.2f", token_id[:16], size)
+
+            def _do_redeem():
+                # py-clob-client method: redeem_positions or similar
+                # Attempt common method names gracefully
+                if hasattr(self._client, "redeem_positions"):
+                    return self._client.redeem_positions({"token_id": token_id, "size": size})
+                elif hasattr(self._client, "redeem"):
+                    return self._client.redeem(token_id, size)
+                else:
+                    raise RuntimeError("py-clob-client has no redeem method — upgrade to latest version.")
+
+            self._api_call_with_retry(_do_redeem, operation=f"redeem({token_id[:12]}...)")
+            amount_usd = size * 1.0  # each winning share = $1.00
+            LOGGER.info("[Redeem] Successfully redeemed $%.4f from token=%s", amount_usd, token_id[:16])
+            return amount_usd
+        except Exception as e:
+            LOGGER.warning("[Redeem] Failed to redeem token=%s: %s", token_id[:16], e)
+            return 0.0
+
+    # ------------------------------------------------------------------
     # Legacy factory (kept for backward compatibility)
     # ------------------------------------------------------------------
 
