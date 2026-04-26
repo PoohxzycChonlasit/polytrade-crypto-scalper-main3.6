@@ -162,11 +162,11 @@ class Settings(BaseSettings):
 
     bankroll_tiers: list[dict[str, Any]] = Field(default_factory=lambda: [
         # risk scales aggressively as bankroll grows — micro is protected, growth bets near HARD_CAP
-        {"min_balance": 0.0,     "max_balance": 10.0,          "label": "micro",        "description": "Micro Bankroll",  "max_risk_pct": 0.005,  "kelly_fraction": 0.10, "min_bet": 0.05},
-        {"min_balance": 10.0,    "max_balance": 100.0,         "label": "small",        "description": "Small Bankroll",  "max_risk_pct": 0.010,  "kelly_fraction": 0.15, "min_bet": 0.10},
-        {"min_balance": 100.0,   "max_balance": 1000.0,        "label": "conservative", "description": "Conservative",   "max_risk_pct": 0.015,  "kelly_fraction": 0.20, "min_bet": 0.50},
-        {"min_balance": 1000.0,  "max_balance": 10000.0,       "label": "balanced",     "description": "Balanced",       "max_risk_pct": 0.020,  "kelly_fraction": 0.25, "min_bet": 2.00},
-        {"min_balance": 10000.0, "max_balance": float("inf"),  "label": "growth",       "description": "Growth",         "max_risk_pct": 0.025,  "kelly_fraction": 0.30, "min_bet": 5.00},
+        {"min_balance": 0.0,     "max_balance": 10.0,          "label": "micro",        "description": "Micro Bankroll",  "max_risk_pct": 0.005,  "kelly_fraction": 0.10, "min_bet": 0.05, "stop_loss_pct": 0.90},
+        {"min_balance": 10.0,    "max_balance": 100.0,         "label": "small",        "description": "Small Bankroll",  "max_risk_pct": 0.010,  "kelly_fraction": 0.15, "min_bet": 0.10, "stop_loss_pct": 0.85},
+        {"min_balance": 100.0,   "max_balance": 1000.0,        "label": "conservative", "description": "Conservative",   "max_risk_pct": 0.015,  "kelly_fraction": 0.20, "min_bet": 0.50, "stop_loss_pct": 0.80},
+        {"min_balance": 1000.0,  "max_balance": 10000.0,       "label": "balanced",     "description": "Balanced",       "max_risk_pct": 0.020,  "kelly_fraction": 0.25, "min_bet": 2.00, "stop_loss_pct": 0.75},
+        {"min_balance": 10000.0, "max_balance": float("inf"),  "label": "growth",       "description": "Growth",         "max_risk_pct": 0.025,  "kelly_fraction": 0.30, "min_bet": 5.00, "stop_loss_pct": 0.70},
     ])
 
     @field_validator("log_level")

@@ -1,6 +1,7 @@
 # PolyTrade Crypto Scalper
 
-Algorithmic trading bot combining **Polymarket 5-minute binary prediction markets** and **crypto 5m scalping**, orchestrated by a five-agent Claude AI pipeline.
+Algorithmic trading bot powered by a **Pure Quant Engine (v3.6)** specializing in **Polymarket 5-minute binary prediction markets**. 
+Designed for sub-second execution, zero-latency signal processing, and smart tiered capital protection.
 
 **Current validated strategy:** Counter-momentum mean reversion on Polymarket BTC 5-min markets.
 - 60-day backtest: **+100% return**, Sharpe **1.18**, Win Rate **55.9%**, Max Drawdown **10%**
@@ -12,8 +13,8 @@ Algorithmic trading bot combining **Polymarket 5-minute binary prediction market
 | Domain | Description |
 |--------|-------------|
 | **Polymarket** | Trades BTC/ETH/SOL 5-minute Up/Down binary markets on Polygon L2 |
-| **Crypto Scalper** | EMA9/21 + RSI14 scalping on Binance/Bybit/Coinbase via Freqtrade |
-| **AI Orchestration** | 5-agent Claude pipeline: Data → Quant → Strategy → Risk → Orchestrator |
+| **Quant Engine** | Sub-second mathematical signal processing (Z-Score, ATR, Momentum) |
+| **Smart Stop Loss** | Tiered (70-90%) & Quant-adjusted exit logic to salvage capital |
 | **Dashboard** | Streamlit backtest visualization and live monitoring |
 
 ---
@@ -27,17 +28,11 @@ polytrade-crypto-scalper/
 ├── requirements.txt
 ├── .env.example                 # All required keys (copy to .env)
 │
-├── ai_agents/
-│   ├── orchestrator.py          # Coordinates agents, makes final decision
-│   ├── data_agent.py            # Market data collection & normalization
-│   ├── quant_agent.py           # EV, edge, Kelly position sizing
-│   ├── strategy_agent.py        # Counter-momentum signal logic
-│   ├── risk_execution_agent.py  # Final trade gatekeeper
-│   └── prompts/                 # Claude system prompts (5 .md files)
-│
 ├── polymarket/
 │   ├── backtester_5m.py         # ★ 5m backtest engine (counter-momentum)
 │   ├── trader.py                # Full trading cycle (fetch → analyze → order)
+│   ├── signal.py                # Core Pure Quant signal logic (v3.5+)
+│   ├── quant_indicators.py      # Mathematical indicators (ATR, EMA, RSI)
 │   ├── client.py                # py-clob-client wrapper (L2 auth, orders)
 │   ├── gamma_fetcher.py         # Gamma API market data
 │   ├── order_manager.py         # Kelly-based risk plan builder
@@ -108,8 +103,6 @@ All variables are documented in `.env.example`. Key ones:
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `PAPER_TRADING` | Simulate orders, never send to chain | `true` |
-| `DRY_RUN` | Freqtrade dry-run mode | `true` |
-| `CLAUDE_API_KEY` | Anthropic API key for AI agents | required |
 | `POLYMARKET_PRIVATE_KEY` | Polygon wallet private key | required |
 | `POLYMARKET_FUNDER` | Funding wallet address | required |
 | `CRYPTO_EXCHANGE` | `binance`, `bybit`, or `coinbase` | `binance` |
@@ -160,14 +153,12 @@ python main.py --mode polymarket-5m-dashboard
 python main.py --mode dashboard
 ```
 
-### AI Analysis
+### Offline AI Analysis
+The bot is a Pure Quant Engine. AI is only used **offline** for log analysis and parameter tuning via the `scripts/` directory.
 
 ```bash
-# One-shot AI market analysis
-python main.py --mode ai-orchestrator --objective "Analyse BTC 5m Polymarket edge"
-
-# Realtime crypto feed with AI every 60 seconds
-python main.py --mode realtime --symbol BTC/USDT --ai-cycle 60
+# Analyze daily logs and get parameter tuning suggestions
+python scripts/ai_analyst.py
 ```
 
 ### Crypto Scalper
@@ -215,11 +206,11 @@ Hard limits enforced in code — cannot be overridden at runtime:
 
 | Limit | Value |
 |-------|-------|
-| Max risk per trade | 3% of bankroll |
+| Max risk per trade | 0.5% - 2.5% (Tiered) |
 | Floor balance (stop trading) | $5.00 |
 | Max daily drawdown | 10% |
 | Kelly fraction cap | 25% |
-| Default stop-loss | 1.5% |
+| Smart Stop-Loss | 70% - 90% (Dynamic) |
 
 All orders require approval from `RiskExecutionAgent` before placement.
 
@@ -278,4 +269,5 @@ Do not enable live trading until all of these are confirmed:
 | Dashboard | `streamlit` |
 | Data | `pandas`, `numpy` |
 #   p o l y t r a d e - c r y p t o - s c a l p e r v . 2 - . 1  
+ #   p o l y t r a d e - c r y p t o - s c a l p e r - m a i n 3 . 6  
  

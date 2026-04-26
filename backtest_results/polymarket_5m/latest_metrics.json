@@ -1,12 +1,12 @@
 {
-  "win_rate": 0.542834686926906,
-  "edge": 0.042835,
-  "n_trades": 3817,
-  "n_wins": 2072,
-  "n_losses": 1745,
-  "sharpe_ratio": 0.36407644573281467,
-  "asset": "ETH",
+  "win_rate": 0.5130303682963601,
+  "edge": 0.01303,
+  "n_trades": 4643,
+  "n_wins": 2382,
+  "n_losses": 2261,
+  "sharpe_ratio": -0.05873682040711683,
+  "asset": "BTC",
   "days": 60,
   "sides": "YES+NO",
-  "timestamp": "2026-04-25T14:40:22.668025+00:00"
+  "timestamp": "2026-04-25T16:55:47.700325+00:00"
 }

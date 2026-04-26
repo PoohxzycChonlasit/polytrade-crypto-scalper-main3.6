@@ -49,6 +49,7 @@ class TierInfo(NamedTuple):
     max_risk_pct: float  # e.g. 0.005 for 0.5%
     kelly_fraction: float
     min_bet: float       # minimum bet in USD
+    stop_loss_pct: float
 
 
 def get_bankroll_tier(bankroll: float) -> TierInfo:
@@ -59,11 +60,13 @@ def get_bankroll_tier(bankroll: float) -> TierInfo:
             return TierInfo(
                 label=tier["label"], description=tier["description"],
                 max_risk_pct=tier["max_risk_pct"], kelly_fraction=tier["kelly_fraction"], min_bet=tier["min_bet"],
+                stop_loss_pct=tier.get("stop_loss_pct", 0.80)
             )
     # Fallback (bankroll <= 0)
     return TierInfo(
         label="micro", description="Micro Bankroll",
         max_risk_pct=0.005, kelly_fraction=0.10, min_bet=0.05,
+        stop_loss_pct=0.90
     )
 
 

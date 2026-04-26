@@ -1,6 +1,6 @@
 # PolyTrade Crypto Scalper — Current Project Status
 
-> **Updated:** 2026-04-25 | **Version:** v3.5 (Quant Engine)
+> **Updated:** 2026-04-26 | **Version:** v3.6 (Smart Stop-Loss)
 > **For:** Internal tracking + sharing with external AI assistants
 > **Safe to copy-paste into any AI assistant for context.**
 
@@ -15,9 +15,10 @@ Targeting high-frequency micro-grinding with a focus on deep value and counter-t
 
 | Subsystem | Status |
 |-----------|--------|
-| Polymarket 5m Bot — Quant Engine | ✅ Strategy validated, v3.5 complete |
+| Polymarket 5m Bot — Quant Engine | ✅ Strategy validated, v3.6 complete |
 | Binance WebSocket feed | ✅ Live (<1ms latency) |
-| Claude / AI Agents | 🗑️ Removed (too slow, overcomplicated) |
+| Web Dashboard (Next.js) | ✅ Integrated & Live (Port 3000) |
+| Backend API (FastAPI) | ✅ Integrated & Live (Port 8000) |
 | Infinite Paper Trading | ✅ Active ($50 Bankroll) |
 | Telegram Alerts (Entry, Settlement) | ✅ Active |
 | Midnight Daily Report | ✅ Active |
@@ -25,10 +26,19 @@ Targeting high-frequency micro-grinding with a focus on deep value and counter-t
 
 ---
 
-## 2. Recent Updates (April 25, 2026)
+## 2. Recent Updates (April 25-26, 2026)
+ 
+### Web Dashboard & API Integration
+Finalized the real-time data pipeline between the trading bot and the web dashboard.
+- **Backend API:** Built a FastAPI server to serve `bot_status.json` and `trades.csv` data.
+- **Real-time Pipeline:** Updated `signal.py` to expose Z-Score and ADX indicators for UI visualization.
+- **Frontend Integration:** Refactored React components to use live data instead of mocks. Dashboard now shows real balance, open positions, and live indicator signals.
+
+### v3.6 — Smart Stop-Loss Recovery
+Implemented a tiered (70-90%) and Quant-adjusted stop loss system to salvage capital. If the Binance Long/Short ratio contradicts the trade, the SL tightens by 10% to exit earlier and protect equity.
 
 ### v3.5 — Pure Quant Engine Transition
-We completely removed the AI orchestration layer (Data Agent, Quant Agent, Strategy Agent, etc.). This architecture was too slow and verbose for 5-minute binary markets. The system now operates 100% on **Mathematical Indicators and Statistical Edge**, allowing sub-second decision making.
+We completely removed the AI orchestration layer (Data Agent, Quant Agent, Strategy Agent, etc.). The system now operates 100% on **Mathematical Indicators and Statistical Edge**, allowing sub-second decision making.
 
 ### Adjusted Thresholds (High Frequency)
 To prevent missing opportunities, we tuned the system to be more aggressive:
@@ -87,6 +97,13 @@ config/
 utils/
   risk_manager.py                Kelly + Tiered sizing + $5 Floor protection
   telegram_reporter.py           Trade, Settlement, and Daily Alerts
+
+api/
+  server.py                      ★ FastAPI backend (Bridge for Dashboard)
+
+web-dashboard/
+  src/app/page.tsx               Main UI shell
+  src/lib/shared.tsx             API hooks & state management
 ```
 
 ---

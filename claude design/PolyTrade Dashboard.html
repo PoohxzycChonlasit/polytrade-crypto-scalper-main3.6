@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>PolyTrade Pro · Quant Engine v3.6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #03060e;
+    --blue: oklch(0.62 0.22 253);
+    --blue-dim: oklch(0.62 0.22 253 / 0.15);
+    --blue-glow: oklch(0.62 0.22 253 / 0.25);
+    --emerald: oklch(0.62 0.18 155);
+    --emerald-dim: oklch(0.62 0.18 155 / 0.12);
+    --amber: oklch(0.74 0.17 83);
+    --amber-dim: oklch(0.74 0.17 83 / 0.12);
+    --rose: oklch(0.62 0.2 15);
+    --rose-dim: oklch(0.62 0.2 15 / 0.12);
+    --indigo: oklch(0.62 0.2 280);
+    --glass: rgba(255,255,255,0.030);
+    --glass-border: rgba(255,255,255,0.072);
+    --glass-hover: rgba(255,255,255,0.052);
+    --text-primary: rgba(255,255,255,0.93);
+    --text-secondary: rgba(255,255,255,0.45);
+    --text-tertiary: rgba(255,255,255,0.22);
+  }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+  #root { height: 100%; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  ::-webkit-scrollbar { width: 0; }
+
+  /* Glassmorphism base */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(40px) saturate(200%);
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
+  }
+
+  /* Animations */
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+  @keyframes ticker-scan { 0%{transform:translateX(-100%)} 100%{transform:translateX(100vw)} }
+  @keyframes glow-pulse { 0%,100%{opacity:0.5} 50%{opacity:0.9} }
+  @keyframes fade-up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes slide-in { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
+  @keyframes count-up { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+  .fade-up { animation: fade-up 0.4s ease forwards; }
+  .slide-in { animation: slide-in 0.3s ease forwards; }
+
+  /* Scrollable content area */
+  .scroll-area { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+  /* Chart SVG path animation */
+  .chart-line { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: draw 1.8s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* Bottom nav safe area */
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useMemo, useCallback } = React;
+
+// ─── MOCK DATA ENGINE ───────────────────────────────────────────────────────
+
+function generateEquityCurve(points = 80) {
+  const curve = [];
+  let val = 50.0;
+  for (let i = 0; i < points; i++) {
+    const noise = (Math.random() - 0.46) * 0.8;
+    val = Math.max(44, val + noise);
+    curve.push(parseFloat(val.toFixed(3)));
+  }
+  return curve;
+}
+
+const INITIAL_EQUITY = generateEquityCurve();
+
+const MOCK_TRADES = [
+  { id:1, symbol:"BTC", side:"BUY",  strategy:"Sniper",  pnl: 0.0842, entry_price: 0.3812, cost: 5.00, bankroll_after: 50.84, timestamp:"2026-04-26T14:32:11", settled:true },
+  { id:2, symbol:"ETH", side:"SELL", strategy:"Reversion",pnl:-0.0500, entry_price: 0.6201, cost: 5.00, bankroll_after: 50.79, timestamp:"2026-04-26T14:28:44", settled:true },
+  { id:3, symbol:"SOL", side:"BUY",  strategy:"Trend",   pnl: 0.1103, entry_price: 0.2940, cost: 5.00, bankroll_after: 50.90, timestamp:"2026-04-26T14:24:17", settled:true },
+  { id:4, symbol:"BTC", side:"BUY",  strategy:"Sniper",  pnl: 0.0721, entry_price: 0.4100, cost: 5.00, bankroll_after: 50.97, timestamp:"2026-04-26T14:19:05", settled:true },
+  { id:5, symbol:"ETH", side:"BUY",  strategy:"Trend",   pnl:-0.0500, entry_price: 0.5502, cost: 5.00, bankroll_after: 50.92, timestamp:"2026-04-26T14:14:22", settled:true },
+  { id:6, symbol:"SOL", side:"SELL", strategy:"Reversion",pnl: 0.0634, entry_price: 0.3301, cost: 5.00, bankroll_after: 50.98, timestamp:"2026-04-26T14:09:58", settled:true },
+  { id:7, symbol:"BTC", side:"BUY",  strategy:"Sniper",  pnl: 0.0910, entry_price: 0.3710, cost: 5.00, bankroll_after: 51.07, timestamp:"2026-04-26T14:05:31", settled:true },
+  { id:8, symbol:"ETH", side:"SELL", strategy:"Reversion",pnl:-0.0500, entry_price: 0.6800, cost: 5.00, bankroll_after: 51.02, timestamp:"2026-04-26T14:01:04", settled:true },
+];
+
+// ─── UTILITY ────────────────────────────────────────────────────────────────
+
+function fmt(n, d=2) { return Number(n||0).toFixed(d); }
+function pct(n) { return (Number(n||0)*100).toFixed(1); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+// Micro SVG chart (sparkline)
+function Sparkline({ data, color = "var(--blue)", height = 40, width = 120 }) {
+  if (!data || data.length < 2) return null;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * width;
+    const y = height - ((v - min) / range) * (height - 4) - 2;
+    return `${x},${y}`;
+  });
+  const pathD = "M" + pts.join(" L");
+  const areaD = `${pathD} L${width},${height} L0,${height} Z`;
+  const id = `spark-${color.replace(/[^a-z]/gi,'')}-${Math.random().toString(36).slice(2,6)}`;
+  return (
+    <svg width={width} height={height} style={{overflow:'visible'}}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.3"/>
+          <stop offset="100%" stopColor={color} stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d={areaD} fill={`url(#${id})`}/>
+      <path d={pathD} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" className="chart-line"/>
+    </svg>
+  );
+}
+
+// Full area chart
+function EquityChart({ data, color = "var(--blue)" }) {
+  if (!data || data.length < 2) return null;
+  const W = 600, H = 140;
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+  const pts = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * W;
+    const y = H - ((v - min) / range) * (H - 16) - 8;
+    return [x, y];
+  });
+  const pathD = "M" + pts.map(p => p.join(",")).join(" L");
+  const areaD = `${pathD} L${W},${H} L0,${H} Z`;
+  const gid = "eq-grad";
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{width:'100%',height:'100%',overflow:'visible'}}>
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.25"/>
+          <stop offset="90%" stopColor={color} stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d={areaD} fill={`url(#${gid})`}/>
+      <path d={pathD} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" className="chart-line"/>
+      {/* Current price dot */}
+      <circle cx={pts[pts.length-1][0]} cy={pts[pts.length-1][1]} r="4" fill={color} style={{filter:`drop-shadow(0 0 6px ${color})`}}/>
+    </svg>
+  );
+}
+
+// ─── ICONS (inline SVG) ─────────────────────────────────────────────────────
+
+const Icon = {
+  Activity: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+  Wallet:   () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3h-2a2 2 0 0 0-2 2v2h6V5a2 2 0 0 0-2-2z"/><circle cx="17" cy="13" r="1" fill="currentColor"/></svg>,
+  Zap:      () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+  BarChart: () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
+  Shield:   () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+  List:     () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>,
+  TrendUp:  () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>,
+  TrendDn:  () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>,
+  Cpu:      () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+  Clock:    () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+  ChevronR: () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>,
+  Refresh:  () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>,
+  Target:   () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>,
+  Layers:   () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>,
+  Wave:     () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12 C4 6 8 6 10 12 S16 18 18 12 S22 6 22 12"/></svg>,
+  Flash:    () => <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+};
+
+// ─── SHARED COMPONENTS ───────────────────────────────────────────────────────
+
+function GlassCard({ children, style, className, onClick, glow }) {
+  return (
+    <div
+      onClick={onClick}
+      className={`glass${className ? ' '+className : ''}`}
+      style={{
+        borderRadius: 20,
+        padding: 18,
+        position: 'relative',
+        overflow: 'hidden',
+        transition: 'background 0.2s',
+        ...(glow ? { boxShadow: `0 0 40px ${glow}` } : {}),
+        ...style
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Badge({ children, color = 'var(--blue)', bg }) {
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: 4,
+      padding: '3px 8px', borderRadius: 8,
+      fontSize: 10, fontWeight: 700, letterSpacing: '0.06em',
+      color, background: bg || color.replace(')', ' / 0.12)').replace('oklch(', 'oklch('),
+      border: `1px solid ${color.replace(')', ' / 0.2)').replace('oklch(', 'oklch(')}`,
+      fontFamily: "'Space Grotesk', sans-serif",
+    }}>
+      {children}
+    </span>
+  );
+}
+
+function LiveDot({ color = 'var(--emerald)' }) {
+  return (
+    <span style={{
+      display:'inline-block', width:6, height:6, borderRadius:'50%',
+      background: color,
+      animation: 'pulse-dot 2s ease-in-out infinite',
+      boxShadow: `0 0 6px ${color}`,
+    }}/>
+  );
+}
+
+function SectionLabel({ children }) {
+  return (
+    <p style={{
+      fontSize: 10, fontWeight: 700, letterSpacing: '0.12em',
+      color: 'var(--text-tertiary)', textTransform: 'uppercase',
+      marginBottom: 10,
+    }}>
+      {children}
+    </p>
+  );
+}
+
+function StatRow({ label, value, sub, accent, icon: Ico }) {
+  return (
+    <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'10px 0', borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
+      <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+        {Ico && <span style={{ color: accent || 'var(--text-secondary)', opacity:0.8 }}><Ico/></span>}
+        <span style={{ fontSize:12, color:'var(--text-secondary)', fontWeight:500 }}>{label}</span>
+      </div>
+      <div style={{ textAlign:'right' }}>
+        <span className="mono" style={{ fontSize:14, fontWeight:700, color: accent || 'var(--text-primary)' }}>{value}</span>
+        {sub && <div style={{ fontSize:10, color:'var(--text-tertiary)', fontFamily:"'Space Grotesk',sans-serif" }}>{sub}</div>}
+      </div>
+    </div>
+  );
+}
+
+// ─── SCREENS ─────────────────────────────────────────────────────────────────
+
+function OverviewScreen({ state }) {
+  const { balance, pnl, winRate, totalTrades, equity, scanData, openPositions, time } = state;
+  const pnlColor = pnl >= 0 ? 'var(--emerald)' : 'var(--rose)';
+  const sharpe = 1.82;
+
+  return (
+    <div className="scroll-area fade-up" style={{ height:'100%', padding:'0 16px 100px' }}>
+
+      {/* HERO BALANCE CARD */}
+      <GlassCard
+        glow="oklch(0.62 0.22 253 / 0.12)"
+        style={{ marginBottom:14, padding:22, background:'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)' }}
+      >
+        {/* Decorative glow orb */}
+        <div style={{ position:'absolute', top:-30, right:-30, width:120, height:120, borderRadius:'50%', background:'var(--blue-glow)', filter:'blur(40px)', pointerEvents:'none' }}/>
+
+        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:16 }}>
+          <div>
+            <p style={{ fontSize:11, fontWeight:600, color:'var(--text-secondary)', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:4 }}>Paper Balance</p>
+            <div className="mono" style={{ fontSize:38, fontWeight:700, color:'var(--text-primary)', letterSpacing:'-0.02em', lineHeight:1 }}>
+              ${fmt(balance, 2)}
+            </div>
+            <div style={{ display:'flex', alignItems:'center', gap:6, marginTop:6 }}>
+              <span style={{ color: pnlColor, fontSize:13, fontWeight:700, fontFamily:"'JetBrains Mono',monospace" }}>
+                {pnl >= 0 ? '+' : ''}{fmt(pnl, 4)}
+              </span>
+              <Badge color={pnl >= 0 ? 'var(--emerald)' : 'var(--rose)'}>
+                {pnl >= 0 ? '▲' : '▼'} Total PnL
+              </Badge>
+            </div>
+          </div>
+          <div style={{ display:'flex', flexDirection:'column', alignItems:'flex-end', gap:6 }}>
+            <div style={{ display:'flex', alignItems:'center', gap:6, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:10, padding:'5px 10px' }}>
+              <LiveDot/>
+              <span style={{ fontSize:10, fontWeight:700, color:'var(--text-secondary)', letterSpacing:'0.06em' }}>LIVE</span>
+            </div>
+            <span style={{ fontSize:10, color:'var(--text-tertiary)', fontFamily:"'JetBrains Mono',monospace" }}>{time}</span>
+          </div>
+        </div>
+
+        {/* Equity curve */}
+        <div style={{ height:80, width:'100%', marginBottom:8 }}>
+          <EquityChart data={equity} color="var(--blue)"/>
+        </div>
+
+        {/* Quick stats row */}
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8, marginTop:4 }}>
+          {[
+            { label:'Win Rate', value: pct(winRate)+'%', color:'var(--emerald)' },
+            { label:'Sharpe', value: fmt(sharpe,2), color:'var(--amber)' },
+            { label:'Trades', value: totalTrades, color:'var(--blue)' },
+          ].map(s => (
+            <div key={s.label} style={{ background:'rgba(0,0,0,0.25)', borderRadius:12, padding:'10px 12px' }}>
+              <p style={{ fontSize:9, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:3 }}>{s.label}</p>
+              <p className="mono" style={{ fontSize:17, fontWeight:700, color: s.color }}>{s.value}</p>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* LIVE SIGNALS */}
+      <SectionLabel>Quant Signals · Live</SectionLabel>
+      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10, marginBottom:14 }}>
+        {[
+          { name:'RSI (14)', value: fmt(scanData.rsi, 1), color:'var(--amber)', bar: clamp((scanData.rsi/100),0,1) },
+          { name:'Z-Score', value: fmt(scanData.zscore, 2), color:'var(--indigo)', bar: clamp(Math.abs(scanData.zscore)/4,0,1) },
+          { name:'Momentum', value: fmt(scanData.momentum_pct, 3)+'%', color:'var(--blue)', bar: clamp(Math.abs(scanData.momentum_pct)/2,0,1) },
+          { name:'ADX', value: fmt(scanData.adx, 1), color:'var(--emerald)', bar: clamp(scanData.adx/60,0,1) },
+        ].map(sig => (
+          <GlassCard key={sig.name} style={{ padding:'14px 16px' }}>
+            <p style={{ fontSize:10, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:6 }}>{sig.name}</p>
+            <p className="mono" style={{ fontSize:20, fontWeight:700, color: sig.color, marginBottom:8 }}>{sig.value}</p>
+            <div style={{ height:3, background:'rgba(255,255,255,0.06)', borderRadius:2, overflow:'hidden' }}>
+              <div style={{ height:'100%', width: `${sig.bar*100}%`, background: sig.color, borderRadius:2, transition:'width 0.8s ease', opacity:0.8 }}/>
+            </div>
+          </GlassCard>
+        ))}
+      </div>
+
+      {/* ACTIVE STRATEGY BEING EVALUATED */}
+      <SectionLabel>Engine Status</SectionLabel>
+      <GlassCard style={{ padding:16, marginBottom:14 }}>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+            <div style={{ width:36, height:36, borderRadius:10, background:'var(--blue-dim)', display:'flex', alignItems:'center', justifyContent:'center', color:'var(--blue)' }}>
+              <Icon.Cpu/>
+            </div>
+            <div>
+              <p style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)' }}>Quant Engine v3.6</p>
+              <p style={{ fontSize:11, color:'var(--text-secondary)', marginTop:1 }}>Smart Stop-Loss · Tiered Kelly</p>
+            </div>
+          </div>
+          <Badge color="var(--emerald)"><LiveDot color="var(--emerald)"/> Running</Badge>
+        </div>
+        <div style={{ marginTop:12, display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
+          {[
+            { k:'Strategy Score', v: fmt(scanData.score, 3) },
+            { k:'Entry Min Sec', v: '30s' },
+            { k:'ATR Mult', v: '0.60×' },
+          ].map(r => (
+            <div key={r.k} style={{ background:'rgba(0,0,0,0.2)', borderRadius:10, padding:'8px 10px' }}>
+              <p style={{ fontSize:9, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:2 }}>{r.k}</p>
+              <p className="mono" style={{ fontSize:14, fontWeight:700, color:'var(--text-primary)' }}>{r.v}</p>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* SMART STOP LOSS BANNER */}
+      <GlassCard style={{ padding:'13px 16px', background:'oklch(0.62 0.18 155 / 0.05)', borderColor:'oklch(0.62 0.18 155 / 0.2)', display:'flex', gap:12, alignItems:'flex-start' }}>
+        <div style={{ color:'var(--emerald)', marginTop:1, flexShrink:0 }}><Icon.Shield/></div>
+        <div>
+          <p style={{ fontSize:11, fontWeight:700, color:'var(--emerald)', letterSpacing:'0.06em', textTransform:'uppercase' }}>Smart Stop-Loss Active</p>
+          <p style={{ fontSize:11, color:'var(--text-secondary)', marginTop:3, lineHeight:1.5 }}>Tiered 70–90% protection + contradictory Quant tightening on L/S ratio conflict.</p>
+        </div>
+      </GlassCard>
+
+    </div>
+  );
+}
+
+function PositionsScreen({ state }) {
+  const { openPositions, countdown } = state;
+
+  return (
+    <div className="scroll-area fade-up" style={{ height:'100%', padding:'0 16px 100px' }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
+        <div>
+          <p style={{ fontSize:18, fontWeight:700, color:'var(--text-primary)' }}>Active Positions</p>
+          <p style={{ fontSize:12, color:'var(--text-secondary)', marginTop:2 }}>Market Exposure · Real-time</p>
+        </div>
+        <Badge color="var(--emerald)">{openPositions.length} Open</Badge>
+      </div>
+
+      {openPositions.length === 0 ? (
+        <GlassCard style={{ padding:48, textAlign:'center' }}>
+          <div style={{ width:48, height:48, borderRadius:16, background:'rgba(255,255,255,0.04)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 12px', color:'var(--text-tertiary)' }}>
+            <Icon.Activity/>
+          </div>
+          <p style={{ fontSize:14, color:'var(--text-secondary)', fontWeight:600 }}>Scanning for Edge</p>
+          <p style={{ fontSize:12, color:'var(--text-tertiary)', marginTop:4 }}>Quant Engine evaluating markets...</p>
+          <div style={{ display:'flex', justifyContent:'center', gap:6, marginTop:16 }}>
+            {['Sniper','Trend','Reversion'].map(s => <Badge key={s} color="var(--blue)">{s}</Badge>)}
+          </div>
+        </GlassCard>
+      ) : (
+        <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
+          {openPositions.map((pos, i) => (
+            <GlassCard key={pos.position_id} style={{ padding:18, borderLeft: `3px solid ${pos.side==='BUY'?'var(--emerald)':'var(--rose)'}` }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:14 }}>
+                <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                  <div style={{
+                    width:42, height:42, borderRadius:12,
+                    background: pos.side==='BUY' ? 'var(--emerald-dim)' : 'var(--rose-dim)',
+                    border: `1px solid ${pos.side==='BUY' ? 'oklch(0.62 0.18 155 / 0.25)' : 'oklch(0.62 0.2 15 / 0.25)'}`,
+                    display:'flex', alignItems:'center', justifyContent:'center',
+                    fontSize:11, fontWeight:800, color: pos.side==='BUY' ? 'var(--emerald)' : 'var(--rose)',
+                    fontFamily:"'Space Grotesk',sans-serif",
+                  }}>
+                    {pos.side === 'BUY' ? 'YES' : 'NO'}
+                  </div>
+                  <div>
+                    <p style={{ fontSize:15, fontWeight:700, color:'var(--text-primary)' }}>{pos.symbol?.replace('pm-5m-','')?.toUpperCase()}</p>
+                    <p style={{ fontSize:11, color:'var(--text-secondary)', marginTop:1 }}>{pos.strategy || 'Auto'} · {pos.side==='BUY'?'Long':'Short'}</p>
+                  </div>
+                </div>
+                <div style={{ textAlign:'right' }}>
+                  <div style={{ display:'flex', alignItems:'center', gap:5, justifyContent:'flex-end' }}>
+                    <Icon.Clock/>
+                    <span className="mono" style={{ fontSize:15, fontWeight:700, color:'var(--amber)' }}>{countdown}s</span>
+                  </div>
+                  <p style={{ fontSize:10, color:'var(--text-tertiary)', marginTop:2 }}>remaining</p>
+                </div>
+              </div>
+              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
+                {[
+                  { l:'Entry', v:'$'+fmt(pos.entry_price,4) },
+                  { l:'Exposure', v:'$'+fmt(pos.cost,2) },
+                  { l:'Stop-Loss', v: fmt((pos.stop_loss||0.80)*100,0)+'%' },
+                ].map(r => (
+                  <div key={r.l} style={{ background:'rgba(0,0,0,0.25)', borderRadius:10, padding:'9px 11px' }}>
+                    <p style={{ fontSize:9, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:3 }}>{r.l}</p>
+                    <p className="mono" style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)' }}>{r.v}</p>
+                  </div>
+                ))}
+              </div>
+              {/* Progress bar for time remaining */}
+              <div style={{ marginTop:12, height:3, background:'rgba(255,255,255,0.06)', borderRadius:2, overflow:'hidden' }}>
+                <div style={{
+                  height:'100%', borderRadius:2,
+                  width: `${(countdown/300)*100}%`,
+                  background: countdown > 60 ? 'var(--emerald)' : 'var(--amber)',
+                  transition:'width 1s linear'
+                }}/>
+              </div>
+            </GlassCard>
+          ))}
+        </div>
+      )}
+
+      {/* Kelly Tier Info */}
+      <div style={{ marginTop:16 }}>
+        <SectionLabel>Kelly Tier · Small ($10–$100)</SectionLabel>
+        <GlassCard style={{ padding:14 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:8 }}>
+            {[
+              { l:'Max Risk/Trade', v:'1.0%' },
+              { l:'Kelly %', v:'15%' },
+              { l:'Min Bet', v:'$1.00' },
+              { l:'Hard Cap', v:'3% DD' },
+            ].map(r => (
+              <StatRow key={r.l} label={r.l} value={r.v} accent="var(--blue)"/>
+            ))}
+          </div>
+        </GlassCard>
+      </div>
+    </div>
+  );
+}
+
+function QuantScreen({ state }) {
+  const { pnl, winRate, totalTrades, trades } = state;
+  const wins = trades.filter(t => t.pnl >= 0).length;
+  const losses = trades.length - wins;
+  const avgWin = wins > 0 ? trades.filter(t => t.pnl > 0).reduce((a,b)=>a+b.pnl,0)/wins : 0;
+  const avgLoss = losses > 0 ? Math.abs(trades.filter(t => t.pnl < 0).reduce((a,b)=>a+b.pnl,0)/losses) : 0;
+  const rrRatio = avgLoss > 0 ? (avgWin/avgLoss).toFixed(2) : '—';
+
+  const strategies = [
+    { name:'Sniper', icon:Icon.Target, color:'var(--indigo)', desc:'Z-Score > 2.0 · Deep Value', trades: trades.filter(t=>t.strategy==='Sniper').length, winPct: 0.71 },
+    { name:'Trend', icon:Icon.Wave, color:'var(--blue)', desc:'ADX > 20 · EMA 9/21 Cross', trades: trades.filter(t=>t.strategy==='Trend').length, winPct: 0.58 },
+    { name:'Reversion', icon:Icon.BarChart, color:'var(--amber)', desc:'ATR Dynamic · RSI 35–78', trades: trades.filter(t=>t.strategy==='Reversion').length, winPct: 0.63 },
+  ];
+
+  return (
+    <div className="scroll-area fade-up" style={{ height:'100%', padding:'0 16px 100px' }}>
+      <div style={{ marginBottom:16 }}>
+        <p style={{ fontSize:18, fontWeight:700, color:'var(--text-primary)' }}>Quant Analytics</p>
+        <p style={{ fontSize:12, color:'var(--text-secondary)', marginTop:2 }}>Performance · Strategy Breakdown</p>
+      </div>
+
+      {/* Performance Ring */}
+      <GlassCard style={{ padding:20, marginBottom:14, textAlign:'center', position:'relative', overflow:'hidden' }}>
+        <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:200, height:200, borderRadius:'50%', background:'var(--blue-glow)', filter:'blur(60px)', opacity:0.4, pointerEvents:'none' }}/>
+        <p style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>Overall Performance</p>
+        {/* SVG donut */}
+        <div style={{ position:'relative', display:'inline-block', marginBottom:12 }}>
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--emerald)" strokeWidth="10"
+              strokeDasharray={`${2*Math.PI*50*winRate} ${2*Math.PI*50*(1-winRate)}`}
+              strokeLinecap="round"
+              transform="rotate(-90 60 60)"
+              style={{ filter:'drop-shadow(0 0 8px var(--emerald))' }}
+            />
+          </svg>
+          <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', textAlign:'center' }}>
+            <p className="mono" style={{ fontSize:22, fontWeight:700, color:'var(--emerald)', lineHeight:1 }}>{pct(winRate)}%</p>
+            <p style={{ fontSize:10, color:'var(--text-tertiary)', fontWeight:600, marginTop:2 }}>Win Rate</p>
+          </div>
+        </div>
+        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8 }}>
+          {[
+            { l:'Total Trades', v: totalTrades, c:'var(--text-primary)' },
+            { l:'W / L', v:`${wins} / ${losses}`, c:'var(--emerald)' },
+            { l:'Risk:Reward', v: rrRatio, c:'var(--amber)' },
+          ].map(s => (
+            <div key={s.l} style={{ background:'rgba(0,0,0,0.2)', borderRadius:10, padding:'9px 10px' }}>
+              <p style={{ fontSize:9, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:2 }}>{s.l}</p>
+              <p className="mono" style={{ fontSize:15, fontWeight:700, color: s.c }}>{s.v}</p>
+            </div>
+          ))}
+        </div>
+      </GlassCard>
+
+      {/* Strategy Cards */}
+      <SectionLabel>Strategy Performance</SectionLabel>
+      <div style={{ display:'flex', flexDirection:'column', gap:10, marginBottom:14 }}>
+        {strategies.map(strat => (
+          <GlassCard key={strat.name} style={{ padding:16 }}>
+            <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:10 }}>
+              <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                <div style={{ width:34, height:34, borderRadius:10, background:`${strat.color}1a`, display:'flex', alignItems:'center', justifyContent:'center', color: strat.color }}>
+                  <strat.icon/>
+                </div>
+                <div>
+                  <p style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)' }}>{strat.name}</p>
+                  <p style={{ fontSize:10, color:'var(--text-secondary)', marginTop:1 }}>{strat.desc}</p>
+                </div>
+              </div>
+              <div style={{ textAlign:'right' }}>
+                <p className="mono" style={{ fontSize:15, fontWeight:700, color: strat.color }}>{(strat.winPct*100).toFixed(0)}%</p>
+                <p style={{ fontSize:10, color:'var(--text-tertiary)' }}>{strat.trades} trades</p>
+              </div>
+            </div>
+            <div style={{ height:4, background:'rgba(255,255,255,0.06)', borderRadius:2, overflow:'hidden' }}>
+              <div style={{ height:'100%', width:`${strat.winPct*100}%`, background: strat.color, borderRadius:2, opacity:0.8 }}/>
+            </div>
+          </GlassCard>
+        ))}
+      </div>
+
+      {/* Thresholds */}
+      <SectionLabel>Tuned Thresholds v3.6</SectionLabel>
+      <GlassCard style={{ padding:14 }}>
+        {[
+          { l:'Sniper Z-Score Threshold', v:'≥ 2.0' },
+          { l:'Strategy Score Threshold', v:'≥ 0.55' },
+          { l:'Trend ADX Threshold', v:'> 20.0' },
+          { l:'ATR Multiplier', v:'0.60×' },
+          { l:'Entry Min Seconds', v:'30s' },
+          { l:'Max Entry Price (Sniper)', v:'≤ $0.45' },
+        ].map((r,i,a) => (
+          <div key={r.l} style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'9px 0', borderBottom: i<a.length-1 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
+            <span style={{ fontSize:12, color:'var(--text-secondary)' }}>{r.l}</span>
+            <span className="mono" style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)' }}>{r.v}</span>
+          </div>
+        ))}
+      </GlassCard>
+    </div>
+  );
+}
+
+function LogScreen({ state }) {
+  const { trades } = state;
+  const all = [...trades].reverse();
+
+  return (
+    <div className="scroll-area fade-up" style={{ height:'100%', padding:'0 16px 100px' }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
+        <div>
+          <p style={{ fontSize:18, fontWeight:700, color:'var(--text-primary)' }}>Settlement Log</p>
+          <p style={{ fontSize:12, color:'var(--text-secondary)', marginTop:2 }}>Trade History · Resolved Positions</p>
+        </div>
+        <Badge color="var(--blue)">{all.length} entries</Badge>
+      </div>
+
+      <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
+        {all.map((t, i) => {
+          const win = t.pnl >= 0;
+          return (
+            <GlassCard key={t.id} className="slide-in" style={{ padding:'13px 16px', animationDelay:`${i*0.04}s`, animationFillMode:'both' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+                {/* Color bar */}
+                <div style={{ width:3, height:44, borderRadius:2, background: win ? 'var(--emerald)' : 'var(--rose)', flexShrink:0 }}/>
+                {/* Asset badge */}
+                <div style={{
+                  width:36, height:36, borderRadius:10, flexShrink:0,
+                  background: win ? 'var(--emerald-dim)' : 'var(--rose-dim)',
+                  display:'flex', alignItems:'center', justifyContent:'center',
+                  fontSize:10, fontWeight:800, color: win ? 'var(--emerald)' : 'var(--rose)',
+                }}>
+                  {t.symbol}
+                </div>
+                <div style={{ flex:1, minWidth:0 }}>
+                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
+                    <div>
+                      <p style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)' }}>
+                        {t.strategy} · {t.side === 'BUY' ? 'YES' : 'NO'}
+                      </p>
+                      <p className="mono" style={{ fontSize:10, color:'var(--text-tertiary)', marginTop:2 }}>
+                        {t.timestamp?.split('T')[1]?.slice(0,8)} · @{fmt(t.entry_price,4)}
+                      </p>
+                    </div>
+                    <div style={{ textAlign:'right' }}>
+                      <p className="mono" style={{ fontSize:14, fontWeight:700, color: win ? 'var(--emerald)' : 'var(--rose)' }}>
+                        {win ? '+' : ''}{fmt(t.pnl, 4)}
+                      </p>
+                      <p className="mono" style={{ fontSize:10, color:'var(--text-tertiary)', marginTop:2 }}>${fmt(t.bankroll_after,2)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </GlassCard>
+          );
+        })}
+      </div>
+
+      {/* Running total */}
+      <GlassCard style={{ marginTop:14, padding:16 }}>
+        <p style={{ fontSize:11, color:'var(--text-tertiary)', fontWeight:600, textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>Session Summary</p>
+        {[
+          { l:'Gross PnL', v: '+$'+fmt(trades.reduce((a,b)=>a+(b.pnl>0?b.pnl:0),0),4), c:'var(--emerald)' },
+          { l:'Gross Loss', v: '-$'+fmt(Math.abs(trades.reduce((a,b)=>a+(b.pnl<0?b.pnl:0),0)),4), c:'var(--rose)' },
+          { l:'Net PnL', v: (trades.reduce((a,b)=>a+b.pnl,0)>=0?'+':'')+'$'+fmt(trades.reduce((a,b)=>a+b.pnl,0),4), c:'var(--text-primary)' },
+        ].map((r,i,a) => (
+          <div key={r.l} style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderBottom: i<a.length-1 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
+            <span style={{ fontSize:12, color:'var(--text-secondary)' }}>{r.l}</span>
+            <span className="mono" style={{ fontSize:13, fontWeight:700, color: r.c }}>{r.v}</span>
+          </div>
+        ))}
+      </GlassCard>
+    </div>
+  );
+}
+
+// ─── BOTTOM NAV ──────────────────────────────────────────────────────────────
+
+function BottomNav({ active, onTab }) {
+  const tabs = [
+    { id:'overview', label:'Overview', icon: Icon.Activity },
+    { id:'positions', label:'Positions', icon: Icon.Layers },
+    { id:'quant', label:'Quant', icon: Icon.Cpu },
+    { id:'log', label:'Log', icon: Icon.List },
+  ];
+  return (
+    <div className="safe-bottom" style={{
+      position:'absolute', bottom:0, left:0, right:0,
+      padding:'0 20px 12px',
+      zIndex:100,
+    }}>
+      <div className="glass-strong" style={{
+        borderRadius:26,
+        padding:'10px 8px',
+        display:'flex',
+        justifyContent:'space-around',
+        alignItems:'center',
+      }}>
+        {tabs.map(t => {
+          const isActive = active === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => onTab(t.id)}
+              style={{
+                flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:4,
+                background:'none', border:'none', cursor:'pointer',
+                padding:'6px 0', borderRadius:16,
+                transition:'all 0.2s',
+                color: isActive ? 'var(--blue)' : 'var(--text-tertiary)',
+                position:'relative',
+              }}
+            >
+              {isActive && (
+                <div style={{
+                  position:'absolute', inset:0, borderRadius:16,
+                  background:'var(--blue-dim)',
+                  transition:'all 0.2s'
+                }}/>
+              )}
+              <span style={{ position:'relative', zIndex:1, display:'flex', color: isActive ? 'var(--blue)' : 'rgba(255,255,255,0.3)' }}>
+                <t.icon/>
+              </span>
+              <span style={{
+                position:'relative', zIndex:1,
+                fontSize:10, fontWeight:700, letterSpacing:'0.02em',
+                color: isActive ? 'var(--blue)' : 'rgba(255,255,255,0.25)',
+                fontFamily:"'Space Grotesk',sans-serif",
+              }}>
+                {t.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ─── APP ─────────────────────────────────────────────────────────────────────
+
+function App() {
+  const [tab, setTab] = useState('overview');
+  const [equity, setEquity] = useState(INITIAL_EQUITY);
+  const [scanData, setScanData] = useState({ rsi: 52.4, zscore: -1.2, momentum_pct: 0.231, adx: 27.3, score: 0.612 });
+  const [countdown, setCountdown] = useState(187);
+  const [time, setTime] = useState(new Date().toLocaleTimeString('th-TH', { hour12:false }));
+  const [balance] = useState(50.97);
+  const [pnl] = useState(0.97);
+  const [winRate] = useState(0.625);
+  const [totalTrades] = useState(8);
+  const [trades] = useState(MOCK_TRADES);
+  const [openPositions] = useState([
+    { position_id:'pos-001', symbol:'pm-5m-btc', side:'BUY', strategy:'Sniper', entry_price:0.3812, cost:5.00, stop_loss:0.80 }
+  ]);
+  const [prevTab, setPrevTab] = useState(tab);
+
+  // Simulate real-time data updates
+  useEffect(() => {
+    const iv = setInterval(() => {
+      setTime(new Date().toLocaleTimeString('th-TH', { hour12:false }));
+      setScanData(prev => ({
+        rsi: clamp(prev.rsi + (Math.random()-0.5)*2, 20, 80),
+        zscore: clamp(prev.zscore + (Math.random()-0.5)*0.3, -4, 4),
+        momentum_pct: prev.momentum_pct + (Math.random()-0.5)*0.05,
+        adx: clamp(prev.adx + (Math.random()-0.5)*1.5, 10, 50),
+        score: clamp(prev.score + (Math.random()-0.5)*0.02, 0.4, 0.9),
+      }));
+      setEquity(prev => {
+        const next = [...prev];
+        const last = next[next.length-1];
+        const newVal = Math.max(44, last + (Math.random()-0.46)*0.4);
+        return [...next.slice(1), parseFloat(newVal.toFixed(3))];
+      });
+    }, 2000);
+    return () => clearInterval(iv);
+  }, []);
+
+  useEffect(() => {
+    const iv = setInterval(() => {
+      setCountdown(c => c > 0 ? c - 1 : 299);
+    }, 1000);
+    return () => clearInterval(iv);
+  }, []);
+
+  const handleTab = (id) => {
+    setPrevTab(tab);
+    setTab(id);
+  };
+
+  const state = { balance, pnl, winRate, totalTrades, equity, scanData, openPositions, countdown, time, trades };
+
+  const screens = { overview: OverviewScreen, positions: PositionsScreen, quant: QuantScreen, log: LogScreen };
+  const Screen = screens[tab];
+
+  return (
+    <div style={{
+      width:'100%', height:'100%', position:'relative',
+      background: 'var(--bg)',
+      display:'flex', flexDirection:'column',
+    }}>
+      {/* Background glows */}
+      <div style={{ position:'absolute', inset:0, overflow:'hidden', pointerEvents:'none', zIndex:0 }}>
+        <div style={{ position:'absolute', top:'-15%', left:'-10%', width:'55%', height:'50%', borderRadius:'50%', background:'oklch(0.62 0.22 253 / 0.07)', filter:'blur(80px)', animation:'glow-pulse 6s ease-in-out infinite' }}/>
+        <div style={{ position:'absolute', top:'35%', right:'-15%', width:'45%', height:'45%', borderRadius:'50%', background:'oklch(0.62 0.18 155 / 0.04)', filter:'blur(80px)', animation:'glow-pulse 8s ease-in-out infinite 2s' }}/>
+        <div style={{ position:'absolute', bottom:'10%', left:'20%', width:'35%', height:'30%', borderRadius:'50%', background:'oklch(0.62 0.2 280 / 0.04)', filter:'blur(60px)' }}/>
+        {/* Subtle grid */}
+        <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', opacity:0.03 }}>
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)"/>
+        </svg>
+      </div>
+
+      {/* STATUS BAR */}
+      <div style={{
+        position:'relative', zIndex:10,
+        padding:'14px 20px 0',
+        paddingTop: 'max(14px, env(safe-area-inset-top, 14px))',
+        display:'flex', justifyContent:'space-between', alignItems:'center',
+        flexShrink:0,
+      }}>
+        <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+          <div style={{
+            width:30, height:30, borderRadius:9,
+            background:'linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%)',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            color:'white', boxShadow:'0 4px 16px var(--blue-glow)',
+          }}>
+            <Icon.Flash/>
+          </div>
+          <div>
+            <p style={{ fontSize:15, fontWeight:700, color:'var(--text-primary)', letterSpacing:'-0.01em', lineHeight:1 }}>PolyTrade</p>
+            <p style={{ fontSize:9, color:'var(--text-tertiary)', fontWeight:600, letterSpacing:'0.1em', textTransform:'uppercase', lineHeight:1, marginTop:2 }}>Quant Engine v3.6</p>
+          </div>
+        </div>
+        <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:5, background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:10, padding:'5px 10px' }}>
+            <LiveDot/>
+            <span className="mono" style={{ fontSize:10, fontWeight:700, color:'var(--text-secondary)' }}>{time}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* TAB INDICATOR PILLS */}
+      <div style={{ position:'relative', zIndex:10, padding:'12px 16px 8px', flexShrink:0, display:'flex', gap:6 }}>
+        {['overview','positions','quant','log'].map(t => (
+          <div
+            key={t}
+            onClick={() => handleTab(t)}
+            style={{
+              flex:1, height:2, borderRadius:2,
+              background: tab === t ? 'var(--blue)' : 'rgba(255,255,255,0.08)',
+              cursor:'pointer', transition:'background 0.25s',
+              boxShadow: tab === t ? '0 0 8px var(--blue)' : 'none',
+            }}
+          />
+        ))}
+      </div>
+
+      {/* MAIN SCREEN */}
+      <div style={{ flex:1, position:'relative', zIndex:1, overflow:'hidden', minHeight:0 }}>
+        <Screen key={tab} state={state}/>
+      </div>
+
+      {/* BOTTOM NAV */}
+      <div style={{ position:'relative', zIndex:10, flexShrink:0 }}>
+        <BottomNav active={tab} onTab={handleTab}/>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

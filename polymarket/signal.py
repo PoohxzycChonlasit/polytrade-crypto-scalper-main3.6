@@ -88,6 +88,8 @@ class SignalResult:
     vol_ratio:           float
     skip_reason:         str
     strategy:            str = field(default="")         # "sniper" | "reversion" | "trend"
+    zscore:              float = field(default=0.0)
+    adx:                 float = field(default=0.0)
     orderbook_imbalance: float = field(default=0.0)  # [-1,+1]: positive = more bids (bullish)
     log_volatility:      float = field(default=0.0)
     cvd_60s_norm:        float = field(default=0.0)
@@ -238,6 +240,10 @@ def compute_realtime_signal(asset: str, imbalance: float = 0.0) -> SignalResult:
 
     s = get_settings()
     
+    # Extract zscore and adx from the latest row for UI reporting
+    zscore_val = float(df.iloc[idx].get("z_score", 0.0))
+    adx_val = float(df.iloc[idx].get("adx", 0.0))
+
     # Check 1m invert rule
     last_1m_bullish = None
     if not df_1m.empty and len(df_1m) >= 2:
@@ -268,6 +274,7 @@ def compute_realtime_signal(asset: str, imbalance: float = 0.0) -> SignalResult:
         asset=asset, side="SKIP", score=0.0, momentum_pct=0.0,
         rsi=50.0, vol_ratio=0.0, skip_reason="no_strategy_met_threshold",
         orderbook_imbalance=imbalance,
+        zscore=zscore_val, adx=adx_val,
     )
     
     for name, sig in strategies.items():
@@ -408,6 +415,7 @@ def _compute_reversion_signal(
             momentum_pct=momentum_pct, rsi=rsi_val, vol_ratio=vol_ratio,
             skip_reason="", orderbook_imbalance=imbalance,
             log_volatility=log_volatility, cvd_60s_norm=cvd_60s_norm, vpin_score=vpin_score,
+            zscore=float(row.get("z_score", 0.0)), adx=float(row.get("adx", 0.0)),
         )
     elif no_score >= _THRESHOLD and no_score > yes_score:
         return SignalResult(
@@ -415,6 +423,7 @@ def _compute_reversion_signal(
             momentum_pct=momentum_pct, rsi=rsi_val, vol_ratio=vol_ratio,
             skip_reason="", orderbook_imbalance=imbalance,
             log_volatility=log_volatility, cvd_60s_norm=cvd_60s_norm, vpin_score=vpin_score,
+            zscore=float(row.get("z_score", 0.0)), adx=float(row.get("adx", 0.0)),
         )
 
     return SignalResult(
@@ -426,6 +435,7 @@ def _compute_reversion_signal(
         ),
         orderbook_imbalance=imbalance,
         log_volatility=log_volatility, cvd_60s_norm=cvd_60s_norm, vpin_score=vpin_score,
+        zscore=float(row.get("z_score", 0.0)), adx=float(row.get("adx", 0.0)),
     )
 
 # ── Window Delta ──────────────────────────────────────────────────────────────

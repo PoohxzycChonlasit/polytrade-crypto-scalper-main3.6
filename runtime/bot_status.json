@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-04-26T03:14:27.384752",
+  "account_balance": 50.0,
+  "open_positions": [],
+  "is_paper_trading": true,
+  "current_countdown": 0,
+  "last_signals": {
+    "HYPE": {
+      "asset": "HYPE",
+      "side": "SKIP",
+      "score": 0.0,
+      "momentum_pct": 0.0,
+      "rsi": 50.0,
+      "vol_ratio": 0.0,
+      "skip_reason": "feed_not_ready",
+      "strategy": "",
+      "zscore": 0.0,
+      "adx": 0.0,
+      "orderbook_imbalance": 0.0,
+      "log_volatility": 0.0,
+      "cvd_60s_norm": 0.0,
+      "vpin_score": 0.0
+    }
+  },
+  "last_update": "03:14:27"
+}

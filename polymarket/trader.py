@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, asdict
+from datetime import datetime
+from pathlib import Path
 
 from config.settings import Settings, get_settings
 from polymarket.client import BUY, SELL, OrderReceipt, PolymarketClient
@@ -89,14 +92,11 @@ class PolymarketTrader:
         )
         try:
             self.client.connect()
-            real_balance = self.client.get_usdc_balance()
-
-            # Proxy wallet fallback: EOA may show $0 even when proxy wallet holds funds
-            if real_balance == 0.0 and self.settings.paper_trading:
-                LOGGER.info(
-                    "API returned $0.00 for EOA. Using known Proxy Wallet balance for simulation."
-                )
-                real_balance = self.settings.account_balance or 8.89
+            if self.settings.paper_trading:
+                LOGGER.info("Paper trading mode: using configured balance for simulation.")
+                real_balance = self.settings.account_balance or 50.0
+            else:
+                real_balance = self.client.get_usdc_balance()
 
             self._apply_balance(real_balance)
             LOGGER.info("Bankroll fetched: $%.2f", real_balance)
@@ -634,6 +634,104 @@ class PolymarketTrader:
                 )
 
     # ------------------------------------------------------------------
+    # v3.5: Dynamic Tiered & Quant-Adjusted Stop Loss
+    # ------------------------------------------------------------------
+
+    def check_stop_loss(self, countdown: int) -> None:
+        """Called every second from main.py realtime loop.
+        Checks open positions for SL conditions:
+        - Base SL is set by Bankroll Tier (e.g. 70% to 90% unrealized loss).
+        - If the live Quant L/S Ratio strongly contradicts the position, SL tightens by 10%.
+        - Exits the position to prevent a 100% loss (salvage capital).
+        """
+        open_pos = self.tracker.open_positions()
+        if not open_pos:
+            return
+
+        current_balance = self.settings.account_balance
+        tier = get_bankroll_tier(current_balance)
+        base_sl_pct = tier.stop_loss_pct if hasattr(tier, 'stop_loss_pct') else 0.80
+
+        for pos in open_pos:
+            ticker = pos.symbol.replace("pm-5m-", "").upper()
+            try:
+                state = self.ptb_tracker.get_state(ticker)
+            except Exception:
+                continue
+
+            # Calculate unrealized loss
+            is_winning = (
+                (pos.side == "BUY" and state.is_above_ptb) or
+                (pos.side == "SELL" and not state.is_above_ptb)
+            )
+            if is_winning:
+                continue
+
+            # Quant-adjusted SL
+            active_sl_pct = base_sl_pct
+            try:
+                quant_data = get_quant_feed().get_quant_data(ticker)
+                ls_ratio = quant_data.get("long_short_ratio", 1.0)
+                if ls_ratio > 0.0:
+                    if pos.side == "BUY" and ls_ratio < 0.85:
+                        active_sl_pct -= 0.10
+                        LOGGER.debug("[STOP_LOSS] %s Quant adjustment (LS=%.2f < 0.85). SL tightened to %.0f%%", ticker, ls_ratio, active_sl_pct * 100)
+                    elif pos.side == "SELL" and ls_ratio > 1.15:
+                        active_sl_pct -= 0.10
+                        LOGGER.debug("[STOP_LOSS] %s Quant adjustment (LS=%.2f > 1.15). SL tightened to %.0f%%", ticker, ls_ratio, active_sl_pct * 100)
+            except Exception as e:
+                LOGGER.debug("[STOP_LOSS] Failed to get Quant feed for %s: %s", ticker, e)
+
+            # Measure current liquidation price against orderbook
+            try:
+                ob = self.client.get_orderbook(pos.symbol)
+                current_price = ob.best_bid if ob.best_bid > 0 else pos.entry_price
+            except Exception:
+                current_price = pos.entry_price
+
+            if current_price <= 0.01:
+                continue
+
+            unrealized_loss_pct = (pos.entry_price - current_price) / max(pos.entry_price, 1e-8)
+
+            if unrealized_loss_pct >= active_sl_pct:
+                fair_value = (ob.best_bid + ob.best_ask) / 2.0 if (ob.best_bid > 0 and ob.best_ask > 0) else current_price
+                slippage = fair_value - current_price
+                max_slippage = self.settings.panic_sell_max_slippage
+
+                if slippage > max_slippage:
+                    LOGGER.debug(
+                        "[STOP_LOSS] %s BLOCKED — slippage %.3f > %.3f (bid=%.4f, fair=%.4f)",
+                        ticker, slippage, max_slippage, current_price, fair_value
+                    )
+                    continue
+
+                LOGGER.warning(
+                    "[STOP_LOSS] %s %s STOPPED OUT | loss=%.1f%% >= %.1f%% | exit=%.4f (entry=%.4f) | Tier=%s",
+                    pos.side, ticker, unrealized_loss_pct * 100, active_sl_pct * 100, current_price, pos.entry_price, tier.label.upper()
+                )
+
+                self._submit_order(
+                    market_id=pos.symbol,
+                    side="SELL" if pos.side == "BUY" else "BUY",
+                    price=current_price,
+                    size=pos.size,
+                )
+                pnl = pos.size * (current_price - pos.entry_price)
+                self.tracker.close_position(pos.position_id, current_price, reason="stop_loss")
+                self._risk_mgr.record_result(won=False, pnl=abs(pnl))
+
+                tg = get_telegram_notifier()
+                if tg:
+                    tg.send_message(
+                        f"🛑 *STOP LOSS HIT*\n"
+                        f"Asset: {ticker} ({pos.side})\n"
+                        f"Loss: {unrealized_loss_pct*100:.1f}% (Limit: {active_sl_pct*100:.0f}%)\n"
+                        f"Exit: {current_price:.4f} (Entry: {pos.entry_price:.4f})\n"
+                        f"P&L: -${abs(pnl):.4f}"
+                    )
+
+    # ------------------------------------------------------------------
     # v3.1: Take Profit + Let Profit Run
     # ------------------------------------------------------------------
 
@@ -1078,4 +1176,23 @@ class PolymarketTrader:
             except Exception:
                 LOGGER.exception("Unexpected error analyzing market_id=%s", market.market_id)
 
+        self.update_dashboard_status(0)
         return outcomes
+
+    def update_dashboard_status(self, countdown: int) -> None:
+        """Write current bot state to runtime/bot_status.json for the API to consume."""
+        try:
+            status = {
+                "timestamp": datetime.now().isoformat(),
+                "account_balance": float(self.settings.account_balance),
+                "open_positions": [asdict(p) for p in self.tracker.open_positions()],
+                "is_paper_trading": self.settings.paper_trading,
+                "current_countdown": countdown,
+                "last_signals": {k: asdict(v) for k, v in self.last_signals.items()},
+                "last_update": datetime.now().strftime("%H:%M:%S")
+            }
+            status_path = Path("runtime/bot_status.json")
+            with open(status_path, "w") as f:
+                json.dump(status, f, indent=2)
+        except Exception as e:
+            LOGGER.debug("[DASHBOARD] Failed to update status: %s", e)

@@ -11,18 +11,17 @@
 - **Python version:** `3.11+`
 - **Primary domains:**
   - `Polymarket Bot` — binary prediction markets via `py-clob-client` on Polygon L2
-  - `Crypto 5m Scalping Bot` — EMA/RSI/volume scalping via `Freqtrade`
-  - `AI Orchestration` — 5-agent Claude pipeline for autonomous market analysis
+  - `Pure Quant Engine` — Sub-second mathematical signal processing (Z-Score, ATR, Momentum)
+  - `Smart Stop Loss` — Dynamic recovery system (v3.6)
 
 ---
 
 ## 2. Architecture Rules
 
-- Keep `polymarket/` and `crypto_scalper/` fully separated — no cross-imports.
-- Place shared logic only inside `config/` and `utils/`.
+- Keep shared logic inside `config/` and `utils/`.
 - `main.py` is the only top-level CLI entrypoint — all modes go through it.
-- AI orchestration code stays in `ai_agents/`; system prompts in `ai_agents/prompts/`.
-- Do not restructure folders without explicit approval and a migration plan.
+- **Strict Rule:** No AI/LLM API calls in the real-time execution loop.
+- All code must be deterministic and unit-testable.
 
 ---
 
@@ -100,12 +99,10 @@ These are hard limits — enforced in code, never overridden at runtime.
 
 | Parameter | Value | Location |
 |-----------|-------|----------|
-| Max risk per trade | 1% of account balance | `settings.py` |
-| Max daily drawdown | 3% | `settings.py` |
-| Max concurrent positions | 3 | `settings.py` |
-| Max total portfolio exposure | 30% | `settings.py` |
+| Max risk per trade | 0.5% - 2.5% (Tiered) | `settings.py` |
+| Max daily drawdown | 10% | `settings.py` |
 | Kelly fraction cap | 25% | `risk_manager.py` |
-| Default stop-loss | 1.5% | `settings.py` |
+| Smart Stop-Loss | 70% - 90% (Dynamic) | `trader.py` |
 
 - Every trade **must have a stop-loss** — trades without one are automatically rejected.
 - Reject trades where spread > 2% of mid price (liquidity too low).
@@ -118,9 +115,9 @@ These are hard limits — enforced in code, never overridden at runtime.
 ## 6. AI Guidelines (Offline Only)
 
 ### 6.1 Role of AI
-- **Strict Rule:** AI (LLMs, API calls to Claude/OpenAI) is **strictly forbidden** in the real-time execution loop (`signal.py`, `trader.py`). The 5-minute binary markets are too fast, and API latency/hallucinations cause missed opportunities.
+- **Strict Rule:** AI (LLMs, API calls to Claude/OpenAI) is **strictly forbidden** in the real-time execution loop (`signal.py`, `trader.py`).
 - The system operates on a **Pure Quant Engine** (math/statistics).
-- AI is only permitted for **Offline Analysis**, running asynchronously (e.g., via `scripts/ai_analyst.py`) to read logs, evaluate the Quant Engine's performance, and suggest parameter optimizations.
+- AI is only permitted for **Offline Analysis**, running asynchronously to read logs and suggest optimizations.
 
 ### 6.2 Offline AI Analyst Protocol
 - The AI Analyst reads `scan_log.csv` and `backtest_summary.json`.

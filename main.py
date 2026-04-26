@@ -258,6 +258,9 @@ def run_polymarket_realtime(interval: int) -> int:
                 # v3.1: Take Profit check (every second — catch profits early)
                 trader.check_take_profit(countdown)
 
+                # v3.5: Stop Loss check (every second)
+                trader.check_stop_loss(countdown)
+
                 # Push WebSocket sync status
                 ws_status = trader.ptb_tracker._feed.get_ws_sync_status()
                 display.update_ws_status(ws_status)
