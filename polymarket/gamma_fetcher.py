@@ -253,7 +253,7 @@ class GammaFetcher:
                         no_token_id=no_token,
                     )
                     LOGGER.info(
-                        "[GammaFetcher] ✅ Exact PTB for %s: $%.4f | slug=%s | %ds remaining",
+                        "[GammaFetcher] Exact PTB for %s: $%.4f | slug=%s | %ds remaining",
                         asset_upper, ptb, slug, seconds_remaining,
                     )
                     return market

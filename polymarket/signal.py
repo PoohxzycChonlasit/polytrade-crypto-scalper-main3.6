@@ -438,6 +438,127 @@ def _compute_reversion_signal(
         zscore=float(row.get("z_score", 0.0)), adx=float(row.get("adx", 0.0)),
     )
 
+def _compute_sniper_signal(
+    asset: str, df: pd.DataFrame, idx: int, imbalance: float, last_1m_bullish: bool | None
+) -> SignalResult:
+    """Sniper (Deep Value) Strategy — enters on extreme z-score deviations."""
+    s = get_settings()
+    row = df.iloc[idx]
+
+    rsi_val   = float(row["rsi"])
+    vol_ratio = float(row["volume"] / row["volume_mean"]) if row["volume_mean"] > 0 else 0.0
+    zscore    = float(row.get("z_score", 0.0))
+
+    yes_score = 0.0
+    no_score  = 0.0
+
+    if zscore <= -s.sniper_zscore_threshold:
+        # Price far below 50-bar mean → deep value → bet YES (bounce)
+        yes_score += 0.50
+        if zscore <= -(s.sniper_zscore_threshold + 0.5): yes_score += 0.10
+        if rsi_val < 40:                                  yes_score += 0.10
+        if vol_ratio >= 0.60:                             yes_score += 0.08
+        if imbalance > s.sniper_imbalance_threshold - 1:  yes_score += 0.05
+        if last_1m_bullish:                               yes_score += 0.05
+
+    elif zscore >= s.sniper_zscore_threshold:
+        # Price far above 50-bar mean → overextended → bet NO (fade)
+        no_score += 0.50
+        if zscore >= (s.sniper_zscore_threshold + 0.5):    no_score += 0.10
+        if rsi_val > 60:                                    no_score += 0.10
+        if vol_ratio >= 0.60:                               no_score += 0.08
+        if imbalance < -(s.sniper_imbalance_threshold - 1): no_score += 0.05
+        if last_1m_bullish is False:                        no_score += 0.05
+
+    threshold = get_settings().strategy_score_threshold
+
+    if yes_score >= threshold and yes_score >= no_score:
+        return SignalResult(
+            asset=asset, side="YES", score=yes_score,
+            momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+            skip_reason="", orderbook_imbalance=imbalance,
+            zscore=zscore, adx=float(row.get("adx", 0.0)),
+            strategy="sniper",
+        )
+    if no_score >= threshold and no_score > yes_score:
+        return SignalResult(
+            asset=asset, side="NO", score=no_score,
+            momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+            skip_reason="", orderbook_imbalance=imbalance,
+            zscore=zscore, adx=float(row.get("adx", 0.0)),
+            strategy="sniper",
+        )
+    return SignalResult(
+        asset=asset, side="SKIP", score=max(yes_score, no_score),
+        momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+        skip_reason=f"sniper: zscore={zscore:.2f} yes={yes_score:.2f} no={no_score:.2f}",
+        orderbook_imbalance=imbalance,
+        zscore=zscore, adx=float(row.get("adx", 0.0)),
+    )
+
+
+def _compute_trend_signal(
+    asset: str, df: pd.DataFrame, idx: int, imbalance: float, htf_trend: str
+) -> SignalResult:
+    """Trend Following Strategy — enters when ADX confirms a strong directional move."""
+    s = get_settings()
+    row = df.iloc[idx]
+
+    rsi_val   = float(row["rsi"])
+    vol_ratio = float(row["volume"] / row["volume_mean"]) if row["volume_mean"] > 0 else 0.0
+    adx_val   = float(row.get("adx", 0.0))
+    ema_fast  = float(row.get("ema_fast", 0.0))
+    ema_slow  = float(row.get("ema_slow", 0.0))
+    macd_hist = float(row.get("macd_hist", 0.0))
+
+    yes_score = 0.0
+    no_score  = 0.0
+
+    if adx_val >= s.trend_adx_threshold:
+        if ema_fast > ema_slow:
+            # Uptrend confirmed → bet YES
+            yes_score += 0.45
+            if adx_val >= s.trend_adx_threshold + 10:  yes_score += 0.10
+            if macd_hist > 0:                           yes_score += 0.07
+            if htf_trend == "bullish":                  yes_score += 0.08
+            if rsi_val > 50:                            yes_score += 0.05
+            if imbalance > 0.10:                        yes_score += 0.05
+        elif ema_fast < ema_slow:
+            # Downtrend confirmed → bet NO
+            no_score += 0.45
+            if adx_val >= s.trend_adx_threshold + 10:  no_score += 0.10
+            if macd_hist < 0:                           no_score += 0.07
+            if htf_trend == "bearish":                  no_score += 0.08
+            if rsi_val < 50:                            no_score += 0.05
+            if imbalance < -0.10:                       no_score += 0.05
+
+    threshold = get_settings().strategy_score_threshold
+
+    if yes_score >= threshold and yes_score >= no_score:
+        return SignalResult(
+            asset=asset, side="YES", score=yes_score,
+            momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+            skip_reason="", orderbook_imbalance=imbalance,
+            zscore=float(row.get("z_score", 0.0)), adx=adx_val,
+            strategy="trend",
+        )
+    if no_score >= threshold and no_score > yes_score:
+        return SignalResult(
+            asset=asset, side="NO", score=no_score,
+            momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+            skip_reason="", orderbook_imbalance=imbalance,
+            zscore=float(row.get("z_score", 0.0)), adx=adx_val,
+            strategy="trend",
+        )
+    return SignalResult(
+        asset=asset, side="SKIP", score=max(yes_score, no_score),
+        momentum_pct=0.0, rsi=rsi_val, vol_ratio=vol_ratio,
+        skip_reason=f"trend: adx={adx_val:.1f} ema_fast={ema_fast:.2f} ema_slow={ema_slow:.2f}",
+        orderbook_imbalance=imbalance,
+        zscore=float(row.get("z_score", 0.0)), adx=adx_val,
+    )
+
+
 # ── Window Delta ──────────────────────────────────────────────────────────────
 # Window Delta thresholds — loaded from settings
 WD_STRONG_UP   =  get_settings().strategy_wd_strong_up

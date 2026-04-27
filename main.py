@@ -20,7 +20,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="PolyTrade Crypto Scalper.")
     parser.add_argument(
         "--mode",
-        choices=["polymarket", "scalper", "dashboard", "realtime", "polymarket-backtest", "polymarket-5m-dashboard", "polymarket-realtime"],
+        choices=["polymarket", "scalper", "dashboard", "realtime", "polymarket-backtest", "polymarket-5m-dashboard", "polymarket-realtime", "hft"],
         required=True,
         help="Which subsystem to run.",
     )
@@ -489,6 +489,12 @@ def main() -> int:
         return run_dashboard_mode()
     if args.mode == "realtime":
         return run_realtime_mode(args.symbol)
+    if args.mode == "hft":
+        from hft.main import run_hft
+        import asyncio
+        paper = settings.paper_trading
+        asyncio.run(run_hft(bankroll=args.balance, paper=paper))
+        return 0
     return 0
 
 

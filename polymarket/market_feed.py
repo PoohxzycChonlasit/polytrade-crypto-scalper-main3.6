@@ -32,6 +32,9 @@ _SYMBOL_MAP: dict[str, str] = {
     "HYPE": "HYPEUSDT",
 }
 
+# Only these assets are fetched/subscribed — others in _SYMBOL_MAP kept for future use
+_ACTIVE_ASSETS: set[str] = {"BTC"}
+
 _MAX_CANDLES = 120  # ~10 hours of 5-min bars
 _READY_MIN   = 30   # minimum closed candles before feed is "ready" for signal
 
@@ -47,8 +50,8 @@ class BinanceFeed:
     """
 
     def __init__(self) -> None:
-        self._candles_5m: dict[str, deque] = {a: deque(maxlen=_MAX_CANDLES) for a in _SYMBOL_MAP}
-        self._candles_1m: dict[str, deque] = {a: deque(maxlen=_MAX_CANDLES) for a in _SYMBOL_MAP}
+        self._candles_5m: dict[str, deque] = {a: deque(maxlen=_MAX_CANDLES) for a in _ACTIVE_ASSETS}
+        self._candles_1m: dict[str, deque] = {a: deque(maxlen=_MAX_CANDLES) for a in _ACTIVE_ASSETS}
         self._live: dict[str, float]    = {}
         self._lock    = threading.RLock()
         self._running = False
@@ -64,11 +67,11 @@ class BinanceFeed:
         self._running = True
         self._thread  = threading.Thread(target=self._run_loop, daemon=True, name="BinanceFeed")
         self._thread.start()
-        # Wait up to 20 s for REST fill across all symbols
+        # Wait up to 20 s for REST fill across active symbols
         deadline = time.time() + 20
         while time.time() < deadline:
             with self._lock:
-                if len(self._ready) >= len(_SYMBOL_MAP):
+                if len(self._ready) >= len(_ACTIVE_ASSETS):
                     break
             time.sleep(0.25)
         with self._lock:
@@ -87,7 +90,7 @@ class BinanceFeed:
 
     async def _async_main(self) -> None:
         tasks = []
-        for a in _SYMBOL_MAP:
+        for a in _ACTIVE_ASSETS:
             tasks.append(self._rest_fill(a, "5m", self._candles_5m))
             tasks.append(self._rest_fill(a, "1m", self._candles_1m))
         await asyncio.gather(*tasks)
@@ -140,9 +143,10 @@ class BinanceFeed:
         """Subscribe to kline_5m + miniTicker streams for all symbols."""
         import websockets
 
-        kline_5m_streams  = [f"{sym.lower()}@kline_5m"   for sym in _SYMBOL_MAP.values()]
-        kline_1m_streams  = [f"{sym.lower()}@kline_1m"   for sym in _SYMBOL_MAP.values()]
-        ticker_streams    = [f"{sym.lower()}@miniTicker" for sym in _SYMBOL_MAP.values()]
+        active_syms       = [_SYMBOL_MAP[a] for a in _ACTIVE_ASSETS if a in _SYMBOL_MAP]
+        kline_5m_streams  = [f"{sym.lower()}@kline_5m"   for sym in active_syms]
+        kline_1m_streams  = [f"{sym.lower()}@kline_1m"   for sym in active_syms]
+        ticker_streams    = [f"{sym.lower()}@miniTicker" for sym in active_syms]
         url = f"{_BINANCE_WS}?streams={'/'.join(kline_5m_streams + kline_1m_streams + ticker_streams)}"
 
         LOGGER.info("[BinanceFeed] WS connecting (%d streams)…", len(kline_5m_streams) + len(kline_1m_streams) + len(ticker_streams))

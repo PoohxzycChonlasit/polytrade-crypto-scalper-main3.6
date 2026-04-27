@@ -141,18 +141,19 @@ class PolymarketTrader:
     # ------------------------------------------------------------------
 
     def _select_markets(self, top_n: int = 7) -> list[GammaMarket]:
-        """Return all 7 Polymarket Crypto 5M markets (Coinbase price feed).
+        """Return active Polymarket Crypto 5M markets (Coinbase price feed).
 
         Also refreshes self._real_token_ids so live orders use correct CLOB token IDs.
         """
+        # Only BTC is active — other tickers kept here for future re-enabling
         crypto_tickers = {
             "BTC":  "BTC/USD",
-            "ETH":  "ETH/USD",
-            "SOL":  "SOL/USD",
-            "XRP":  "XRP/USD",
-            "DOGE": "DOGE/USD",
-            "HYPE": "HYPE/USD",
-            "BNB":  "BNB/USD",
+            # "ETH":  "ETH/USD",
+            # "SOL":  "SOL/USD",
+            # "XRP":  "XRP/USD",
+            # "DOGE": "DOGE/USD",
+            # "HYPE": "HYPE/USD",
+            # "BNB":  "BNB/USD",
         }
         # Refresh real token IDs from Gamma for live trading
         for ticker in crypto_tickers:
