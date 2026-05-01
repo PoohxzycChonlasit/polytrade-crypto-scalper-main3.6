@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from polymarket.client import OrderReceipt, OrderbookSnapshot, PolymarketClient
@@ -19,23 +20,19 @@ def _make_gamma_market(market_id: str = "mkt-001", liquidity: float = 5000.0) ->
     )
 
 
-def _make_orchestrator_result(decision: str, confidence: float = 0.70) -> MagicMock:
-    result = MagicMock()
-    result.decision = decision
-    result.confidence = confidence
-    return result
-
-
 def _make_risk_plan(position_size: float = 0.05) -> RiskPlan:
     return RiskPlan(
         account_balance=10_000.0,
         entry_price=0.50,
         stop_loss_price=0.49,
+        take_profit_price=0.53,
+        partial_tp_price=0.515,
         risk_amount=100.0,
         kelly_fraction=0.20,
         capped_fraction=0.20,
         position_size=position_size,
         notional_size=position_size * 0.50,
+        stop_loss_pct=0.02,
     )
 
 
@@ -77,73 +74,76 @@ class PolymarketTraderPaperModeTests(unittest.TestCase):
 
     def _make_trader(self) -> PolymarketTrader:
         trader = PolymarketTrader()
-        trader.settings = MagicMock()
-        trader.settings.paper_trading = True
-        trader.settings.account_balance = 10_000.0
-        trader.settings.max_risk_per_trade = 0.01
-        trader.settings.default_stop_loss_pct = 0.02
-        trader.settings.kelly_fraction_cap = 0.25
-        trader.settings.crypto_pairs = ["BTC/USDT"]
+        trader.settings = SimpleNamespace(
+            paper_trading=True,
+            account_balance=10_000.0,
+            max_risk_per_trade=0.01,
+            default_stop_loss_pct=0.02,
+            kelly_fraction_cap=0.25,
+            crypto_pairs=["BTC/USDT"],
+            bankroll_floor=5.0,
+        )
         return trader
 
     def test_run_single_cycle_skips_when_no_markets(self) -> None:
         trader = self._make_trader()
-        with patch.object(trader.gamma, "fetch_markets", return_value=[]):
+        with patch.object(trader, "_select_markets", return_value=[]), \
+             patch.object(trader, "_ensure_connected", return_value=None), \
+             patch.object(trader, "update_dashboard_status", return_value=None):
             outcomes = trader.run_single_cycle()
         self.assertEqual(outcomes, [])
 
-    def test_run_single_cycle_skips_when_decision_is_hold(self) -> None:
+    def test_run_single_cycle_returns_skipped_signal_outcome(self) -> None:
         trader = self._make_trader()
         market = _make_gamma_market()
-        orchestrator_result = _make_orchestrator_result("hold")
+        skipped = TradeOutcome(
+            market_id=market.market_id, question=market.question,
+            decision="skip", confidence=0.0, risk_plan=None, receipt=None,
+            skipped=True, skip_reason="no_signal: no_strategy_met_threshold",
+        )
 
-        with patch.object(trader.gamma, "fetch_markets", return_value=[market]), \
-             patch.object(trader.orchestrator, "run", return_value=orchestrator_result):
+        with patch.object(trader, "_select_markets", return_value=[market]), \
+             patch.object(trader, "_ensure_connected", return_value=None), \
+             patch.object(trader, "_analyze_market", return_value=skipped), \
+             patch.object(trader, "update_dashboard_status", return_value=None):
             outcomes = trader.run_single_cycle()
 
         self.assertEqual(len(outcomes), 1)
         self.assertTrue(outcomes[0].skipped)
-        self.assertIn("hold", outcomes[0].skip_reason)
+        self.assertIn("no_signal", outcomes[0].skip_reason)
 
-    def test_run_single_cycle_paper_order_on_buy_decision(self) -> None:
+    def test_submit_order_returns_paper_buy_receipt(self) -> None:
+        trader = self._make_trader()
+
+        receipt = trader._submit_order("pm-5m-btc", side="BUY", price=0.51, size=2.0)
+
+        self.assertIsNotNone(receipt)
+        self.assertEqual(receipt.status, "paper")
+        self.assertEqual(receipt.side, "BUY")
+        self.assertTrue(receipt.order_id.startswith("paper-"))
+
+    def test_submit_order_returns_paper_sell_receipt(self) -> None:
+        trader = self._make_trader()
+
+        receipt = trader._submit_order("pm-5m-btc", side="SELL", price=0.49, size=2.0)
+
+        self.assertIsNotNone(receipt)
+        self.assertEqual(receipt.side, "SELL")
+
+    def test_run_single_cycle_skips_on_zero_position_size_outcome(self) -> None:
         trader = self._make_trader()
         market = _make_gamma_market()
-        orchestrator_result = _make_orchestrator_result("buy", confidence=0.75)
-
-        with patch.object(trader.gamma, "fetch_markets", return_value=[market]), \
-             patch.object(trader.orchestrator, "run", return_value=orchestrator_result):
-            outcomes = trader.run_single_cycle()
-
-        self.assertEqual(len(outcomes), 1)
-        outcome = outcomes[0]
-        self.assertFalse(outcome.skipped)
-        self.assertIsNotNone(outcome.receipt)
-        self.assertEqual(outcome.receipt.status, "paper")
-        self.assertTrue(outcome.receipt.order_id.startswith("paper-"))
-
-    def test_run_single_cycle_paper_order_on_sell_decision(self) -> None:
-        trader = self._make_trader()
-        market = _make_gamma_market()
-        orchestrator_result = _make_orchestrator_result("sell", confidence=0.65)
-
-        with patch.object(trader.gamma, "fetch_markets", return_value=[market]), \
-             patch.object(trader.orchestrator, "run", return_value=orchestrator_result):
-            outcomes = trader.run_single_cycle()
-
-        self.assertEqual(len(outcomes), 1)
-        outcome = outcomes[0]
-        self.assertFalse(outcome.skipped)
-        self.assertEqual(outcome.receipt.side, "SELL")
-
-    def test_run_single_cycle_skips_on_zero_position_size(self) -> None:
-        trader = self._make_trader()
-        market = _make_gamma_market()
-        orchestrator_result = _make_orchestrator_result("buy", confidence=0.50)
         zero_plan = _make_risk_plan(position_size=0.0)
+        skipped = TradeOutcome(
+            market_id=market.market_id, question=market.question,
+            decision="buy", confidence=0.50, risk_plan=zero_plan, receipt=None,
+            skipped=True, skip_reason="Risk plan returned zero position size -- skipping.",
+        )
 
-        with patch.object(trader.gamma, "fetch_markets", return_value=[market]), \
-             patch.object(trader.orchestrator, "run", return_value=orchestrator_result), \
-             patch.object(trader.order_manager, "build_order_plan", return_value=zero_plan):
+        with patch.object(trader, "_select_markets", return_value=[market]), \
+             patch.object(trader, "_ensure_connected", return_value=None), \
+             patch.object(trader, "_analyze_market", return_value=skipped), \
+             patch.object(trader, "update_dashboard_status", return_value=None):
             outcomes = trader.run_single_cycle()
 
         self.assertEqual(len(outcomes), 1)
@@ -154,31 +154,33 @@ class PolymarketTraderPaperModeTests(unittest.TestCase):
         trader = self._make_trader()
         market = _make_gamma_market()
 
-        with patch.object(trader.gamma, "fetch_markets", return_value=[market]), \
-             patch.object(trader.orchestrator, "run", side_effect=RuntimeError("AI failure")):
+        with patch.object(trader, "_select_markets", return_value=[market]), \
+             patch.object(trader, "_ensure_connected", return_value=None), \
+             patch.object(trader, "_analyze_market", side_effect=RuntimeError("signal failure")), \
+             patch.object(trader, "update_dashboard_status", return_value=None):
             outcomes = trader.run_single_cycle()
 
         # Exception is caught internally — cycle returns empty list, not a crash.
         self.assertEqual(outcomes, [])
 
-    def test_select_markets_sorts_by_liquidity(self) -> None:
+    def test_select_markets_returns_active_btc_market(self) -> None:
         trader = self._make_trader()
-        low = _make_gamma_market("low", liquidity=100.0)
-        high = _make_gamma_market("high", liquidity=9000.0)
-        mid = _make_gamma_market("mid", liquidity=3000.0)
 
-        with patch.object(trader.gamma, "fetch_markets", return_value=[low, high, mid]):
+        with patch.object(trader.gamma, "get_current_5min_market", return_value=None):
             selected = trader._select_markets(top_n=2)
 
-        self.assertEqual(len(selected), 2)
-        self.assertEqual(selected[0].market_id, "high")
-        self.assertEqual(selected[1].market_id, "mid")
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0].market_id, "pm-5m-btc")
 
-    def test_select_markets_returns_empty_on_fetch_failure(self) -> None:
+    def test_select_markets_caches_real_token_ids(self) -> None:
         trader = self._make_trader()
-        with patch.object(trader.gamma, "fetch_markets", side_effect=Exception("timeout")):
+        market = SimpleNamespace(yes_token_id="yes-token", no_token_id="no-token")
+
+        with patch.object(trader.gamma, "get_current_5min_market", return_value=market):
             selected = trader._select_markets()
-        self.assertEqual(selected, [])
+
+        self.assertEqual(selected[0].market_id, "pm-5m-btc")
+        self.assertEqual(trader._real_token_ids["BTC"], ("yes-token", "no-token"))
 
 
 class TradeOutcomeTests(unittest.TestCase):

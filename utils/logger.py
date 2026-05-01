@@ -66,12 +66,45 @@ _TELEGRAM_NOTIFIER: TelegramNotifier | None = None
 def get_telegram_notifier() -> TelegramNotifier | None:
     return _TELEGRAM_NOTIFIER
 
+class ColoredEmojiFormatter(logging.Formatter):
+    """Custom formatter to add emojis and colors to terminal output."""
+    COLORS = {
+        'DEBUG': '\033[90m',       # Gray
+        'INFO': '\033[92m',        # Green
+        'WARNING': '\033[93m',     # Yellow
+        'ERROR': '\033[91m',       # Red
+        'CRITICAL': '\033[1;91m',  # Bold Red
+    }
+    EMOJIS = {
+        'DEBUG': '🐛',
+        'INFO': '✅',
+        'WARNING': '⚠️',
+        'ERROR': '❌',
+        'CRITICAL': '🚨',
+    }
+    RESET = '\033[0m'
+
+    def format(self, record):
+        # Make a copy so we don't modify the original record meant for the file handler
+        record_copy = logging.makeLogRecord(record.__dict__)
+        color = self.COLORS.get(record_copy.levelname, self.RESET)
+        emoji = self.EMOJIS.get(record_copy.levelname, 'ℹ️')
+        
+        record_copy.levelname = f"{color}{emoji} {record_copy.levelname:<8}{self.RESET}"
+        
+        # Check if msg is a string before formatting to avoid issues with exceptions
+        if isinstance(record_copy.msg, str):
+            record_copy.msg = f"{color}{record_copy.msg}{self.RESET}"
+            
+        record_copy.name = f"\033[36m{record_copy.name}\033[0m" # Cyan for module name
+        return super().format(record_copy)
+
 def setup_logger(log_level: str = "INFO", log_dir: str = "logs") -> logging.Logger:
     resolved_dir = Path(log_dir)
     resolved_dir.mkdir(parents=True, exist_ok=True)
 
     log_file = resolved_dir / "polytrade_bot.log"
-    formatter = logging.Formatter(
+    file_formatter = logging.Formatter(
         fmt="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
@@ -82,21 +115,17 @@ def setup_logger(log_level: str = "INFO", log_dir: str = "logs") -> logging.Logg
         backupCount=5,
         encoding="utf-8",
     )
-    file_handler.setFormatter(formatter)
+    file_handler.setFormatter(file_formatter)
 
-    handlers: list[logging.Handler] = [file_handler]
-    if RichHandler is not None and Console is not None:
-        rich_handler = RichHandler(
-            console=Console(),
-            rich_tracebacks=True,
-            show_path=False,
-            markup=True,
-        )
-        rich_handler.setFormatter(logging.Formatter("%(message)s"))
-        handlers.insert(0, rich_handler)
-        stream_handler = logging.StreamHandler()
-        stream_handler.setFormatter(formatter)
-        handlers.insert(0, stream_handler)
+    # Console Handler with Color and Emojis
+    console_formatter = ColoredEmojiFormatter(
+        fmt="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(console_formatter)
+
+    handlers: list[logging.Handler] = [file_handler, console_handler]
 
     # Attach telegram handler if settings are present
     from config.settings import get_settings

@@ -1,0 +1,16 @@
+timestamp_utc,date_th,time_th,asset,feed,decision,confidence,edge,momentum_pct,score,signal,position_size,order_id,order_status,skip_reason,daily_pnl_pct,bankroll
+2026-04-26T15:12:02.640148+00:00,26/04/2026,15:12:02,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:13:23.207759+00:00,26/04/2026,15:13:23,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:14:14.793635+00:00,26/04/2026,15:14:14,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:15:23.623293+00:00,26/04/2026,15:15:23,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:16:09.867434+00:00,26/04/2026,15:16:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:17:09.441456+00:00,26/04/2026,15:17:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:18:09.372052+00:00,26/04/2026,15:18:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:19:11.012538+00:00,26/04/2026,15:19:11,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:20:09.920968+00:00,26/04/2026,15:20:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:21:09.844248+00:00,26/04/2026,15:21:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:22:09.884428+00:00,26/04/2026,15:22:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:23:09.790824+00:00,26/04/2026,15:23:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:24:09.823128+00:00,26/04/2026,15:24:09,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:47:52.719030+00:00,26/04/2026,15:47:52,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000
+2026-04-26T15:48:42.985211+00:00,26/04/2026,15:48:42,HYPE,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: feed_not_ready,0.0000,50.0000

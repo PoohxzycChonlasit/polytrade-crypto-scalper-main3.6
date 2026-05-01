@@ -1,26 +1,26 @@
 {
-  "timestamp": "2026-04-26T22:48:42.978588",
+  "timestamp": "2026-05-01T19:03:39.622728",
   "account_balance": 50.0,
   "open_positions": [],
   "is_paper_trading": true,
   "current_countdown": 0,
   "last_signals": {
-    "HYPE": {
-      "asset": "HYPE",
-      "side": "SKIP",
-      "score": 0.0,
+    "BTC": {
+      "asset": "BTC",
+      "side": "YES",
+      "score": 0.65,
       "momentum_pct": 0.0,
-      "rsi": 50.0,
-      "vol_ratio": 0.0,
-      "skip_reason": "feed_not_ready",
-      "strategy": "",
-      "zscore": 0.0,
-      "adx": 0.0,
+      "rsi": 62.16971926581665,
+      "vol_ratio": 0.8821305512370451,
+      "skip_reason": "",
+      "strategy": "trend",
+      "zscore": 1.6197601376323618,
+      "adx": 23.374364835928375,
       "orderbook_imbalance": 0.0,
       "log_volatility": 0.0,
       "cvd_60s_norm": 0.0,
       "vpin_score": 0.0
     }
   },
-  "last_update": "22:48:42"
+  "last_update": "19:03:39"
 }

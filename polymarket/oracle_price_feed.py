@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import asyncio
+import atexit
 import json
 import logging
 import threading
@@ -132,6 +133,8 @@ class PolymarketOracleFeed:
 
     def start(self) -> None:
         """Start background threads: price polling, epoch/PTB loop, WebSocket."""
+        if self._thread and self._thread.is_alive():
+            return
         self._stop_event.clear()
         self._thread = threading.Thread(target=self._run_loop, daemon=True, name="OracleFeed")
         self._thread.start()
@@ -139,6 +142,7 @@ class PolymarketOracleFeed:
         self._price_thread.start()
         self._ws_thread = threading.Thread(target=self._ws_run, daemon=True, name="OracleWSFeed")
         self._ws_thread.start()
+        atexit.register(self.stop)
         LOGGER.info("[OracleFeed] Started (price=1s, epoch=parallel, WebSocket)")
 
     def stop(self) -> None:
@@ -147,6 +151,8 @@ class PolymarketOracleFeed:
             self._thread.join(timeout=5)
         if self._price_thread:
             self._price_thread.join(timeout=3)
+        if self._ws_thread:
+            self._ws_thread.join(timeout=3)
         self._http.close()
         LOGGER.info("[OracleFeed] Stopped.")
 
@@ -246,9 +252,19 @@ class PolymarketOracleFeed:
         def _fetch_one(asset: str) -> tuple[str, float]:
             return asset, self._fetch_pm_crypto_ptb(asset, epoch_ts)
 
+        if self._stop_event.is_set():
+            return
+
         with ThreadPoolExecutor(max_workers=len(ASSET_CONFIG)) as pool:
-            futures = {pool.submit(_fetch_one, a): a for a in ASSET_CONFIG}
+            try:
+                futures = {pool.submit(_fetch_one, a): a for a in ASSET_CONFIG}
+            except RuntimeError as exc:
+                if self._stop_event.is_set() or "interpreter shutdown" in str(exc):
+                    return
+                raise
             for fut in as_completed(futures):
+                if self._stop_event.is_set():
+                    return
                 asset, new_ptb = fut.result()
                 if new_ptb <= 0:
                     continue
@@ -286,9 +302,19 @@ class PolymarketOracleFeed:
             ptb_fallback = self._fetch_epoch_price(cfg["coinbase_pair"], epoch_ts)
             return asset, ptb_fallback, market, "coinbase"
 
+        if self._stop_event.is_set():
+            return
+
         with ThreadPoolExecutor(max_workers=len(ASSET_CONFIG)) as pool:
-            futures = {pool.submit(_fetch_one, a, c): a for a, c in ASSET_CONFIG.items()}
+            try:
+                futures = {pool.submit(_fetch_one, a, c): a for a, c in ASSET_CONFIG.items()}
+            except RuntimeError as exc:
+                if self._stop_event.is_set() or "interpreter shutdown" in str(exc):
+                    return
+                raise
             for fut in as_completed(futures):
+                if self._stop_event.is_set():
+                    return
                 asset, ptb, market, source = fut.result()
                 with self._lock:
                     if market:

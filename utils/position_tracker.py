@@ -127,6 +127,8 @@ class PositionTracker:
     ) -> Position:
         """Register a new open position and return it."""
         self._reset_day_if_needed()
+        if source == "crypto" and side == "SELL" and stop_loss < entry_price < take_profit:
+            stop_loss, take_profit = take_profit, stop_loss
         notional = size * entry_price
         position = Position(
             position_id=str(uuid.uuid4())[:8],
@@ -230,7 +232,10 @@ class PositionTracker:
 
         # Auto-close triggered positions
         for position in triggered:
-            reason = "stopped_out" if current_price <= position.stop_loss else "take_profit_hit"
+            if position.side == "BUY":
+                reason = "stopped_out" if current_price <= position.stop_loss else "take_profit_hit"
+            else:
+                reason = "stopped_out" if current_price >= position.stop_loss else "take_profit_hit"
             self.close_position(position.position_id, current_price, reason=reason)
 
         return triggered

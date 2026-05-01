@@ -1,0 +1,20 @@
+timestamp_utc,date_th,time_th,asset,feed,decision,confidence,edge,momentum_pct,score,signal,position_size,order_id,order_status,skip_reason,daily_pnl_pct,bankroll
+2026-04-28T07:49:42.453082+00:00,28/04/2026,07:49:42,BTC,polymarket-5m,rejected,0.0000,0.6000,0.1930,0.6000,NO,0.000000,,skipped,Entry timing: 22s < 30s min,0.0000,50.0000
+2026-04-28T09:10:50.376950+00:00,28/04/2026,09:10:50,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:11:44.093716+00:00,28/04/2026,09:11:44,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:12:44.471525+00:00,28/04/2026,09:12:44,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:13:44.449843+00:00,28/04/2026,09:13:44,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:14:45.429665+00:00,28/04/2026,09:14:45,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 19s < 30s min,0.0000,50.0000
+2026-04-28T09:15:45.632888+00:00,28/04/2026,09:15:45,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:16:46.165025+00:00,28/04/2026,09:16:46,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:17:45.591780+00:00,28/04/2026,09:17:45,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:18:46.981009+00:00,28/04/2026,09:18:46,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:19:45.932729+00:00,28/04/2026,09:19:45,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 19s < 30s min,0.0000,50.0000
+2026-04-28T09:20:45.694092+00:00,28/04/2026,09:20:45,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:21:47.320422+00:00,28/04/2026,09:21:47,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:22:46.165999+00:00,28/04/2026,09:22:46,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:23:46.663983+00:00,28/04/2026,09:23:46,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:26:26.657280+00:00,28/04/2026,09:26:26,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,Entry timing: 18s < 30s min,0.0000,50.0000
+2026-04-28T09:26:27.409896+00:00,28/04/2026,09:26:27,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:27:31.623150+00:00,28/04/2026,09:27:31,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000
+2026-04-28T09:28:31.884963+00:00,28/04/2026,09:28:31,BTC,polymarket-5m,rejected,0.0000,0.0000,0.0000,0.0000,SKIP,0.000000,,skipped,no_signal: no_strategy_met_threshold,0.0000,50.0000

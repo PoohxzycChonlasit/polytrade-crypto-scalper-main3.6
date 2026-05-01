@@ -18,7 +18,7 @@ Max window exposure: 3×$1.50 + 2×$0.75 + 2×$0.30 = $6.60 = 6.6% → safe
 Settlement: binary จริง (spot > PTB → YES wins → $1/share)
 """
 from __future__ import annotations
-import asyncio, csv, io, logging, sys, time, uuid
+import argparse, asyncio, csv, io, logging, sys, time, uuid
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -58,13 +58,29 @@ _CSV_HEADER = [
     "secs_at_entry","exit_price","pnl_usd","outcome","bankroll_after",
 ]
 
-def _log_trade(row: dict) -> None:
+def _ensure_trade_log_schema() -> None:
     TRADES_CSV.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not TRADES_CSV.exists() or TRADES_CSV.stat().st_size == 0
+    if not TRADES_CSV.exists() or TRADES_CSV.stat().st_size == 0:
+        with TRADES_CSV.open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(_CSV_HEADER)
+        return
+    with TRADES_CSV.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        existing_header = next(reader, [])
+    if existing_header != _CSV_HEADER:
+        backup = TRADES_CSV.with_name(
+            f"{TRADES_CSV.stem}.legacy_{datetime.now().strftime('%Y%m%d_%H%M%S')}{TRADES_CSV.suffix}"
+        )
+        TRADES_CSV.replace(backup)
+        print(f"  [LOG] Existing trade CSV schema changed; archived old log to {backup}", flush=True)
+        with TRADES_CSV.open("w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(_CSV_HEADER)
+
+
+def _log_trade(row: dict) -> None:
+    _ensure_trade_log_schema()
     with TRADES_CSV.open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=_CSV_HEADER, extrasaction="ignore")
-        if write_header:
-            w.writeheader()
         w.writerow(row)
 
 
@@ -278,14 +294,44 @@ def settle_positions(positions, spot, ptb, bankroll, closed):
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 
-async def main():
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run the HFT Polymarket paper trading loop.")
+    parser.add_argument("--duration-hours", type=float, default=0.0, help="Stop after N hours; 0 means run forever.")
+    parser.add_argument("--duration-minutes", type=float, default=0.0, help="Additional stop duration in minutes.")
+    parser.add_argument("--balance", type=float, default=BALANCE, help=f"Starting paper bankroll, default ${BALANCE:.2f}.")
+    parser.add_argument("--loop-sec", type=float, default=LOOP_SEC, help=f"Loop interval seconds, default {LOOP_SEC}.")
+    parser.add_argument("--no-summary", action="store_true", help="Skip writing a summary when the run exits.")
+    return parser.parse_args()
+
+
+def _duration_seconds(hours: float, minutes: float) -> float | None:
+    seconds = max(0.0, hours) * 3600.0 + max(0.0, minutes) * 60.0
+    return seconds if seconds > 0 else None
+
+
+def _write_summary() -> None:
+    try:
+        from scripts.hft_paper_summary import write_summary
+        summary = write_summary(TRADES_CSV)
+        print(f"\n  [SUMMARY] {summary['trades']} trades | WR={summary['win_rate_pct']:.1f}% "
+              f"PnL=${summary['total_pnl_usd']:+.4f} | report={summary['markdown_path']}", flush=True)
+    except Exception as exc:
+        print(f"\n  [SUMMARY] Failed to write summary: {exc}", flush=True)
+
+
+async def main(duration_seconds: float | None = None, balance: float = BALANCE, loop_sec: float = LOOP_SEC, write_final_summary: bool = True):
     print("=" * 68, flush=True)
-    print(f"  HFT PAPER TRADE — Tiered Signal | Balance=${BALANCE:.2f}", flush=True)
+    deadline = time.time() + duration_seconds if duration_seconds else None
+    _ensure_trade_log_schema()
+
+    print(f"  HFT PAPER TRADE — Tiered Signal | Balance=${balance:.2f}", flush=True)
     print(f"  STRONG(EV>{STRONG_EV*100:.1f}%,bet=${STRONG_BET}) "
           f"MEDIUM(EV>{MEDIUM_EV*100:.1f}%,bet=${MEDIUM_BET}) "
           f"WEAK(EV>{WEAK_EV*100:.1f}%,bet=${WEAK_BET})", flush=True)
     print(f"  Max window exp={MAX_WINDOW_EXP*100:.0f}%  "
-          f"TP={TP_PCT*100:.0f}%  SL={SL_PCT*100:.0f}%  Loop={LOOP_SEC}s", flush=True)
+          f"TP={TP_PCT*100:.0f}%  SL={SL_PCT*100:.0f}%  Loop={loop_sec:g}s", flush=True)
+    if duration_seconds:
+        print(f"  Run duration={duration_seconds/3600:.2f}h | will finish after open window settles", flush=True)
     print("=" * 68, flush=True)
 
     print("\n  Starting Binance feed...", flush=True)
@@ -296,7 +342,7 @@ async def main():
         await asyncio.sleep(0.5)
     print("  Feed ready.\n", flush=True)
 
-    bankroll        = BALANCE
+    bankroll        = balance
     positions       = []
     closed          = []
     cycle           = 0
@@ -351,10 +397,12 @@ async def main():
 
         # ── Signal computation ─────────────────────────────────────────────────
         entered_this_cycle = []
+        stopping = bool(deadline and time.time() >= deadline)
         can_enter = (
             ENTRY_MIN_SECS <= sl <= ENTRY_MAX_SECS
             and bankroll > FLOOR_USD
             and window_cost < window_cap
+            and not stopping
         )
 
         if can_enter:
@@ -448,16 +496,37 @@ async def main():
             print(f"  SIGNAL: too late ({sl}s < {ENTRY_MIN_SECS}s)", flush=True)
         elif sl > ENTRY_MAX_SECS:
             print(f"  SIGNAL: too early ({sl}s > {ENTRY_MAX_SECS}s)", flush=True)
+        elif stopping:
+            print("  SIGNAL: stopping; no new entries", flush=True)
         else:
             print(f"  SIGNAL: floor/cap reached", flush=True)
 
         sep("-")
         print(flush=True)
-        await asyncio.sleep(LOOP_SEC)
+
+        if stopping:
+            if positions:
+                print("  [STOP] Duration reached; waiting for open positions to settle.", flush=True)
+            else:
+                print("  [STOP] Duration reached; no open positions remain.", flush=True)
+                break
+
+        await asyncio.sleep(loop_sec)
+
+    if write_final_summary:
+        _write_summary()
 
 
 if __name__ == "__main__":
+    args = _parse_args()
     try:
-        asyncio.run(main())
+        asyncio.run(main(
+            duration_seconds=_duration_seconds(args.duration_hours, args.duration_minutes),
+            balance=args.balance,
+            loop_sec=args.loop_sec,
+            write_final_summary=not args.no_summary,
+        ))
     except KeyboardInterrupt:
         print("\n  Stopped.", flush=True)
+        if not args.no_summary:
+            _write_summary()

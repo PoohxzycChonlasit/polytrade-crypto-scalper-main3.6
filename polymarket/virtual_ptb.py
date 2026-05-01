@@ -36,13 +36,21 @@ class VirtualPriceToBeatTracker:
 
     def __init__(self, timeout: float = 8.0) -> None:
         self._feed = PolymarketOracleFeed(refresh_interval=5.0, timeout=timeout)
-        self._feed.start()
+        self._started = False
+
+    def _ensure_started(self) -> None:
+        if not self._started:
+            self._feed.start()
+            self._started = True
 
     def close(self) -> None:
-        self._feed.stop()
+        if self._started:
+            self._feed.stop()
+            self._started = False
 
     def get_market_ptb(self, asset: str) -> VirtualPTB:
         """Return a VirtualPTB snapshot for the given asset (logs to INFO)."""
+        self._ensure_started()
         state = self._feed.get_state(asset.upper())
 
         # Log the Polymarket-aligned line for every call (INFO level so it appears in realtime log)
@@ -61,9 +69,11 @@ class VirtualPriceToBeatTracker:
 
     def get_state(self, asset: str) -> OraclePriceState:
         """Return OraclePriceState for the given asset without logging (for fast 1s polling)."""
+        self._ensure_started()
         return self._feed.get_state(asset.upper())
 
     def __enter__(self) -> "VirtualPriceToBeatTracker":
+        self._ensure_started()
         return self
 
     def __exit__(self, *_: object) -> None:

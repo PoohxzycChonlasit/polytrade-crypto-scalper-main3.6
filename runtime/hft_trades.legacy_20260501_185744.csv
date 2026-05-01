@@ -1,0 +1,6 @@
+trade_id,timestamp,asset,window_epoch,window_label,side,entry_price,shares,cost_usd,p_model,edge,ev,momentum_pct,window_delta_pct,rsi,seconds_remaining,exit_price,pnl_usd,outcome,paper,strategy,bankroll_after,brier_score
+ecc94e215b,2026-04-27T13:45:01,BTC,1777272000,2026-04-27 06:40 UTC,NO,0.295,5.084746,1.5,0.4571,0.1621,0.1601,-0.0299,0.0104,25.21,32,0.0,-1.5,loss,True,hft_paper,98.5,0.208916
+4b76ea749c,2026-04-27T16:15:01,BTC,1777281000,2026-04-27 09:10 UTC,YES,0.475,3.157895,1.5,0.5,0.025,0.023,0.0276,0.0,56.18,108,1.0,1.6579,win,True,hft_paper,98.6579,0.25
+ffa064c1ad,2026-04-27T16:15:01,BTC,1777281000,2026-04-27 09:10 UTC,YES,0.475,3.157895,1.5,0.5018,0.0268,0.0248,0.0276,0.0027,56.18,96,1.0,1.6579,win,True,hft_paper,101.8158,0.248156
+71a2a40512,2026-04-27T16:15:01,BTC,1777281000,2026-04-27 09:10 UTC,YES,0.475,3.157895,1.5,0.4877,0.0127,0.0107,0.0276,-0.0173,56.18,64,1.0,1.6579,win,True,hft_paper,104.9737,0.262481
+edb318b41f,2026-05-01T17:15:06,BTC,1777630200,YES,0.525,1.428571,0.75,MEDIUM,0.54,0.015,0.013,0.01,0.0,6.96,28,0.0,-0.75,loss,99.25
