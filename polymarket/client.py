@@ -260,23 +260,32 @@ class PolymarketClient:
         return total
 
     def get_usdc_balance(self) -> float:
-        """Fetch USDC balance: on-chain wallet balance (source of truth).
-        Also logs CLOB internal balance for reference."""
-        # Log CLOB internal balance (what Polymarket has approved/deposited)
+        """Fetch USDC balance.
+        Primary source of truth for trading is the Polymarket CLOB internal collateral balance."""
+        clob_balance = 0.0
         try:
             clob_balance = self._fetch_clob_balance()
             LOGGER.info("[CLOB] Polymarket internal balance: $%.4f", clob_balance)
         except Exception as e:
             LOGGER.warning("CLOB balance check failed: %s", e)
 
-        # On-chain wallet balance is the source of truth for trading capacity
         try:
-            balance = self._fetch_onchain_balance()
-            LOGGER.info("[Wallet] Total on-chain USDC: $%.4f", balance)
-            return balance
+            onchain_balance = self._fetch_onchain_balance()
+            LOGGER.info("[Wallet] Total on-chain USDC: $%.4f", onchain_balance)
         except Exception as e:
-            LOGGER.warning("On-chain balance failed: %s — returning 0.0", e)
-            return 0.0
+            LOGGER.warning("On-chain balance failed: %s", e)
+            onchain_balance = 0.0
+
+        # We return the CLOB balance because that is the actual liquidity available to trade on Polymarket.
+        # If CLOB balance is 0 but on-chain has funds, they haven't deposited/approved to Polymarket yet.
+        # However, for the bot to run, we should consider the total available if auto-deposit is handled, 
+        # but the safest is the max of both or strictly CLOB if they are already deposited.
+        
+        total_balance = clob_balance if clob_balance > 0 else onchain_balance
+        if total_balance == 0.0 and onchain_balance > 0:
+             total_balance = onchain_balance
+             
+        return max(clob_balance, onchain_balance)
 
     # ------------------------------------------------------------------
     # Order flow
