@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from typing import Any
 
 try:
-    from py_clob_client.client import ClobClient
-    from py_clob_client.clob_types import ApiCreds, OrderArgs, OrderType, BalanceAllowanceParams, AssetType
+    from py_clob_client_v2.client import ClobClient
+    from py_clob_client_v2.clob_types import ApiCreds, OrderArgs, OrderType, BalanceAllowanceParams, AssetType
     _CLOB_AVAILABLE = True
 except ImportError:  # pragma: no cover
     ClobClient = None  # type: ignore[assignment,misc]
@@ -141,13 +141,23 @@ class PolymarketClient:
             self.settings.polymarket_chain_id,
         )
 
-        client = ClobClient(
-            host=self.settings.polymarket_host,
-            chain_id=self.settings.polymarket_chain_id,
-            key=private_key,
-            signature_type=self.settings.polymarket_signature_type,
-            funder=self.settings.polymarket_funder or None,
-        )
+        proxy_wallet = self.settings.polymarket_proxy_wallet
+        if proxy_wallet:
+            client = ClobClient(
+                host=self.settings.polymarket_host,
+                key=private_key,
+                chain_id=self.settings.polymarket_chain_id,
+                funder=proxy_wallet,
+                signature_type=2,
+            )
+        else:
+            client = ClobClient(
+                host=self.settings.polymarket_host,
+                key=private_key,
+                chain_id=self.settings.polymarket_chain_id,
+                signature_type=self.settings.polymarket_signature_type,
+                funder=self.settings.polymarket_funder or None,
+            )
 
         try:
             # If API keys are explicitly provided, use them instead of deriving

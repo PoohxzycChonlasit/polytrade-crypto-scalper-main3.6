@@ -1,8 +1,7 @@
 import os
-import cloudscraper
 from dotenv import load_dotenv
-from py_clob_client.client import ClobClient
-from py_clob_client.clob_types import ApiCreds
+from py_clob_client_v2.client import ClobClient
+from py_clob_client_v2.clob_types import ApiCreds
 
 load_dotenv()
 
@@ -12,35 +11,28 @@ def register():
         print("❌ ERROR: ไม่พบ POLYMARKET_PRIVATE_KEY ใน .env")
         return
 
-    print("⏳ กำลังใช้เทคนิคพิเศษ (Cloudscraper) เพื่อข้ามการบล็อกของ Polymarket...")
+    proxy_wallet = os.getenv("POLYMARKET_PROXY_WALLET")
+    funder = proxy_wallet if proxy_wallet else os.getenv("POLYMARKET_FUNDER")
+    sig_type = 2 if proxy_wallet else 0
     
-    # Create a scraper instance
-    scraper = cloudscraper.create_scraper()
-    
-    # Initialize client
-    client = ClobClient(
-        host="https://clob.polymarket.com",
-        chain_id=137,
-        key=pk,
-        signature_type=0
-    )
-
-    # Monkey-patch the client's internal request session
-    # This is the "Magic" part that bypasses 403
-    client.session = scraper
+    print(f"⏳ กำลังขอดึง API Key สำหรับกระเป๋า: {funder}")
+    print(f"   (Signature Type: {sig_type})")
 
     try:
-        print("🔑 กำลังส่งคำขอสร้าง API Key... (อาจใช้เวลา 5-10 วินาที)")
-        creds = client.create_api_key()
+        client = ClobClient(
+            host="https://clob.polymarket.com",
+            key=pk,
+            chain_id=137,
+            signature_type=sig_type,
+            funder=funder or None
+        )
         
-        print("\n" + "="*50)
-        print("✅ สำเร็จแล้ว!!! คุณได้ API Keys มาแล้วครับ")
-        print("="*50)
-        print(f"POLYMARKET_API_KEY=\"{creds['apiKey']}\"")
-        print(f"POLYMARKET_API_SECRET=\"{creds['secret']}\"")
-        print(f"POLYMARKET_API_PASSPHRASE=\"{creds['passphrase']}\"")
-        print("="*50)
-        print("\n👉 นำ 3 บรรทัดนี้ไปใส่ใน .env แล้วเริ่มรันบอทเทรดจริงได้เลยครับ!")
+        creds = client.create_or_derive_api_key()
+        
+        print("\n✅ ได้รับ API Keys เรียบร้อยแล้ว! นำข้อมูลนี้ไปใส่ใน .env ได้เลย:\n")
+        print(f"POLYMARKET_API_KEY={creds.api_key}")
+        print(f"POLYMARKET_API_SECRET={creds.api_secret}")
+        print(f"POLYMARKET_API_PASSPHRASE={creds.api_passphrase}")
         
     except Exception as e:
         print(f"\n❌ ยังคงเกิดข้อผิดพลาด: {e}")

@@ -68,6 +68,7 @@ class Settings(BaseSettings):
     polymarket_chain_id: int = 137
     polymarket_private_key: SecretStr = Field(default=SecretStr(""))
     polymarket_funder: str = ""
+    polymarket_proxy_wallet: str = ""
     polymarket_signature_type: int = 0
     # API Keys (For Proxy Wallets)
     polymarket_api_key: str = ""
