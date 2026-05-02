@@ -171,6 +171,16 @@ def run_polymarket_realtime(interval: int) -> int:
 
     settings = get_settings()
     trader   = PolymarketTrader()
+
+    # Pre-fetch balance so the display and logger start with correct data
+    LOGGER.info("Fetching initial bankroll...")
+    trader._ensure_connected()
+    
+    if not trader._connected:
+        LOGGER.error("CRITICAL: Failed to connect to Polymarket! Please check your POLYMARKET_PRIVATE_KEY and POLYMARKET_FUNDER in .env.")
+        LOGGER.error("Setting display balance to $0.00 to indicate connection failure.")
+        trader._apply_balance(0.0)
+    
     rl_logger = RealtimeLogger(initial_balance=settings.account_balance)
     display  = PolymarketRealtimeDisplay(
         paper_trading  = settings.paper_trading,

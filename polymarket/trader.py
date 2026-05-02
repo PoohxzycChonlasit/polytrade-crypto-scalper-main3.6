@@ -94,24 +94,25 @@ class PolymarketTrader:
             self.client.connect()
             if self.settings.paper_trading:
                 LOGGER.info("Paper trading mode: using configured balance for simulation.")
-                real_balance = self.settings.account_balance or 50.0
+                real_balance = self.settings.account_balance
             else:
                 real_balance = self.client.get_usdc_balance()
 
             self._apply_balance(real_balance)
-            LOGGER.info("Bankroll fetched: $%.2f", real_balance)
+            LOGGER.info("Bankroll fetched: $%.4f", real_balance)
             if real_balance == 0:
                 LOGGER.warning("Wallet Balance is $0.00. Orders will be skipped.")
+            self._connected = True
         except Exception:
             LOGGER.exception("Failed to connect to Polymarket CLOB. Using Default Bankroll.")
-
-        self._connected = True
+            self._connected = False
 
     def _apply_balance(self, balance: float) -> None:
         """Propagate a fresh balance to all sub-components and log tier info."""
-        self.settings.account_balance    = balance
-        self.tracker.account_balance     = balance
+        self.settings.account_balance = balance
+        self.tracker.account_balance = balance
         self.order_manager.account_balance = balance
+        self._risk_mgr.set_balance(balance)
 
         tier = get_bankroll_tier(balance)
 

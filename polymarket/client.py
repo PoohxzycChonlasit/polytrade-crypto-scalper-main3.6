@@ -150,7 +150,19 @@ class PolymarketClient:
         )
 
         try:
-            creds: Any = client.create_or_derive_api_creds()
+            # If API keys are explicitly provided, use them instead of deriving
+            api_secret = self.settings.polymarket_api_secret.get_secret_value() if self.settings.polymarket_api_secret else ""
+            if self.settings.polymarket_api_key and api_secret and self.settings.polymarket_api_passphrase:
+                LOGGER.info("Using explicitly provided Polymarket API Keys.")
+                creds = ApiCreds(
+                    api_key=self.settings.polymarket_api_key,
+                    api_secret=api_secret,
+                    api_passphrase=self.settings.polymarket_api_passphrase,
+                )
+            else:
+                LOGGER.info("Deriving API credentials using private key...")
+                creds = client.create_or_derive_api_creds()
+                
             client.set_api_creds(creds)
             LOGGER.info("Polymarket L2 API credentials set.")
         except Exception:

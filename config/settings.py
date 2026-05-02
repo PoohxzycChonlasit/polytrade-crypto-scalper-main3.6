@@ -69,6 +69,11 @@ class Settings(BaseSettings):
     polymarket_private_key: SecretStr = Field(default=SecretStr(""))
     polymarket_funder: str = ""
     polymarket_signature_type: int = 0
+    # API Keys (For Proxy Wallets)
+    polymarket_api_key: str = ""
+    polymarket_api_secret: SecretStr | None = None
+    polymarket_api_passphrase: str = ""
+    
     polymarket_ws_url: str = "wss://ws-subscriptions-clob.polymarket.com/ws/"
     alchemy_url: str = ""  # Polygon RPC (Alchemy) for on-chain balance queries
 

@@ -323,6 +323,11 @@ class BankrollTierManager:
         self._consecutive_losses = 0
         self._pause_until_ts     = 0.0
 
+    def set_balance(self, balance: float) -> None:
+        self._balance = round(balance, 6)
+        if self._daily_loss == 0:
+            self._day_start_balance = self._balance
+
     @property
     def balance(self) -> float:
         return self._balance
@@ -427,6 +432,9 @@ class RiskManager:
         return self._tier_mgr.calculate_position_size(
             bankroll=bankroll, edge=edge, entry_price=entry_price, price_to_beat=price_to_beat,
         )
+
+    def set_balance(self, balance: float) -> None:
+        self._tier_mgr.set_balance(balance)
 
     def record_result(self, won: bool, pnl: float) -> float:
         return self._tier_mgr.record_win(pnl) if won else self._tier_mgr.record_loss(abs(pnl))
