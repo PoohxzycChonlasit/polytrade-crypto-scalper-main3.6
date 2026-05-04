@@ -1,0 +1,48 @@
+{
+  "source": "runtime\\hft_trades.csv",
+  "generated_at": "2026-05-03T01:23:23",
+  "first_trade_at": "2026-05-01T18:59:43",
+  "last_trade_at": "2026-05-03T01:23:12",
+  "trades": 281,
+  "wins": 194,
+  "losses": 87,
+  "win_rate_pct": 69.04,
+  "total_pnl_usd": 95.8389,
+  "avg_pnl_usd": 0.3411,
+  "final_bankroll": 99.5645,
+  "max_drawdown_pct": 50.22,
+  "by_tier": {
+    "MEDIUM": {
+      "trades": 94,
+      "wins": 63,
+      "win_rate_pct": 67.02,
+      "pnl_usd": 17.9181
+    },
+    "STRONG": {
+      "trades": 134,
+      "wins": 97,
+      "win_rate_pct": 72.39,
+      "pnl_usd": 75.4277
+    },
+    "WEAK": {
+      "trades": 53,
+      "wins": 34,
+      "win_rate_pct": 64.15,
+      "pnl_usd": 2.4931
+    }
+  },
+  "by_side": {
+    "NO": {
+      "trades": 128,
+      "wins": 93,
+      "win_rate_pct": 72.66,
+      "pnl_usd": 45.9942
+    },
+    "YES": {
+      "trades": 153,
+      "wins": 101,
+      "win_rate_pct": 66.01,
+      "pnl_usd": 49.8447
+    }
+  }
+}

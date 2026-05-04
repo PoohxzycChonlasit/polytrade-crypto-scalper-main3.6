@@ -152,6 +152,15 @@ def setup_logger(log_level: str = "INFO", log_dir: str = "logs") -> logging.Logg
 
     logger = logging.getLogger("polytrade_bot")
     logger.info("Logger initialized | level=%s | dir=%s", log_level.upper(), resolved_dir.as_posix())
+
+    # Mute overly verbose or raw library loggers
+    for noisy_logger in [
+        "py_clob_client_v2",
+        "py_clob_client_v2.http_helpers.helpers",
+        "urllib3.connectionpool"
+    ]:
+        logging.getLogger(noisy_logger).setLevel(logging.CRITICAL)
+
     if RichHandler is None:
         logger.warning("Rich logging is unavailable; falling back to standard stream logging.")
     return logger

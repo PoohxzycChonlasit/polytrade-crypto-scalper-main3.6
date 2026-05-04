@@ -387,6 +387,7 @@ class PolymarketRealtimeDisplay:
         self._recent_trades: Deque[dict] = deque(maxlen=5)
         self._started_at = datetime.now(tz=UTC)
         self._ai_layer: list[dict] = []
+        self._arbitrage: dict[str, dict] = {}
         self._ws_status: str = "⚠️  connecting"
 
         self._live = Live(
@@ -439,6 +440,14 @@ class PolymarketRealtimeDisplay:
         self._ai_layer = layers
         self._live.update(self._render())
 
+    def update_arbitrage(self, ticker: str, **kwargs: object) -> None:
+        self._arbitrage[ticker.upper()] = {
+            "ticker": ticker.upper(),
+            "at": datetime.now(tz=UTC).strftime("%H:%M:%S"),
+            **kwargs,
+        }
+        self._live.update(self._render())
+
     def update_ws_status(self, status: str) -> None:
         self._ws_status = status
 
@@ -464,13 +473,16 @@ class PolymarketRealtimeDisplay:
             Layout(self._header(),         name="header",   size=4),
             Layout(self._market_table(),   name="markets",  size=12),
             Layout(name="middle",                           size=9),
-            Layout(self._ai_layer_panel(), name="ai_layer", size=9),
-            Layout(self._trades_panel(),   name="trades",   size=5),
+            Layout(name="bottom",                           size=7),
             Layout(self._footer(),         name="footer",   size=1),
         )
         layout["middle"].split_row(
             Layout(self._portfolio_panel(), name="portfolio"),
             Layout(self._cycle_panel(),     name="cycle"),
+        )
+        layout["bottom"].split_row(
+            Layout(self._arbitrage_panel(), name="arbitrage"),
+            Layout(self._trades_panel(),    name="trades"),
         )
         return layout
 
@@ -484,9 +496,9 @@ class PolymarketRealtimeDisplay:
             if self.paper_trading
             else Text(" 🔴 LIVE ", style="bold white on red")
         )
-        pm_tag      = Text(" POLYMARKET ", style="bold white on dark_blue")
-        binary_tag  = Text(" 5M BINARY ",  style="bold white on purple4")
-        grinder_tag = Text(" MICRO-GRINDER ", style="bold black on bright_yellow")
+        pm_tag      = Text(" 🌊 POLYMARKET ", style="bold white on dark_blue")
+        binary_tag  = Text(" ⏱ 5M BINARY ",  style="bold white on purple4")
+        grinder_tag = Text(" ⚙️ MICRO-GRINDER ", style="bold black on bright_yellow")
 
         line1 = Text()
         line1.append("🎯  ", style="bold bright_yellow")
@@ -504,11 +516,11 @@ class PolymarketRealtimeDisplay:
         line2.append("  ⚡  ", style="bright_yellow")
         line2.append("Strategy: Counter-Momentum  ", style="grey70")
         line2.append("│  ", style="grey35")
-        line2.append("Markov Bounds 0.40–1.00%  ", style="bright_cyan")
+        line2.append("📊 Markov Bounds 0.40–1.00%  ", style="bright_cyan")
         line2.append("│  ", style="grey35")
-        line2.append("Kelly Sizing  ", style="grey70")
+        line2.append("⚖️ Kelly Sizing  ", style="grey70")
         line2.append("│  ", style="grey35")
-        line2.append("Floor $5.00", style="bright_red")
+        line2.append("🛑 Floor $5.00", style="bright_red")
 
         content = Text.assemble(line1, "\n", line2)
         return Panel(content, border_style="bright_cyan", padding=(0, 1))
@@ -597,6 +609,7 @@ class PolymarketRealtimeDisplay:
             bid    = float(m["bid"])
             ask    = float(m["ask"])
             spread = float(m["spread"])
+            has_orderbook = bid > 0 or ask > 0
             bid_text    = Text(f"{bid:.4f}" if bid    > 0 else "──", style="bright_green")
             ask_text    = Text(f"{ask:.4f}" if ask    > 0 else "──", style="bright_red")
             spread_text = Text(f"{spread:.4f}" if spread > 0 else "──", style="grey62")
@@ -604,6 +617,9 @@ class PolymarketRealtimeDisplay:
             snipe = float(m["snipe_score"])
             if snipe >= self.snipe_min_edge:
                 snipe_text = Text(f"🔥{snipe:.2f}", style="bold bright_yellow on grey11")
+            elif has_orderbook:
+                snipe_style = "bright_green" if snipe > 0 else "bright_red" if snipe < 0 else "grey62"
+                snipe_text = Text(f"{snipe:+.2f}", style=snipe_style)
             elif snipe > 0:
                 snipe_text = Text(f"  {snipe:.2f}", style="bright_yellow")
             else:
@@ -612,8 +628,9 @@ class PolymarketRealtimeDisplay:
             edge = float(m.get("edge_pct", 0.0))
             if edge >= 0.05:
                 edge_text = Text(f"{edge:.1%}", style="bold bright_cyan")
-            elif edge > 0:
-                edge_text = Text(f"{edge:.1%}", style="bright_cyan")
+            elif has_orderbook:
+                edge_style = "bright_cyan" if edge > 0 else "bright_red" if edge < 0 else "grey62"
+                edge_text = Text(f"{edge:+.1%}", style=edge_style)
             else:
                 edge_text = Text("  ──",        style="grey50")
 
@@ -784,7 +801,7 @@ class PolymarketRealtimeDisplay:
         _decision_map: dict[str, tuple[str, str, str]] = {
             "approved": ("bold bright_green", "🟢", "ENTER"),
             "rejected": ("grey50",            "⭕", "SKIP "),
-            "reduced":  ("bright_yellow",     "🛡", "MINI "),
+            "reduced":  ("bright_yellow",     "🛡️", "MINI "),
         }
 
         rows: list[object] = [hdr, "\n"]
@@ -970,6 +987,67 @@ class PolymarketRealtimeDisplay:
     # Recent trades panel
     # ------------------------------------------------------------------
 
+    def _arbitrage_panel(self) -> Panel:
+        if not self._arbitrage:
+            return Panel(
+                Text("  Waiting for YES/NO orderbook scan...", style="grey50"),
+                title="[bold bright_white]ARB Monitor[/bold bright_white]",
+                border_style="grey42",
+            )
+
+        table = Table(
+            show_header=True,
+            header_style="bold bright_white on grey19",
+            border_style="grey35",
+            box=None,
+            expand=True,
+            padding=(0, 1),
+        )
+        table.add_column("MKT",    style="bold white",   width=5)
+        table.add_column("Y_ASK",  style="bright_red",   width=7, justify="right")
+        table.add_column("N_ASK",  style="bright_red",   width=7, justify="right")
+        table.add_column("SUM",    style="grey70",       width=7, justify="right")
+        table.add_column("NET",    style="bright_cyan",  width=8, justify="right")
+        table.add_column("SIZE",   style="white",        width=8, justify="right")
+        table.add_column("PROFIT", style="bright_green", width=8, justify="right")
+        table.add_column("RISK",   style="grey70",       width=7, justify="center")
+        table.add_column("ACTION", style="white",        width=10, justify="center")
+
+        for ticker in sorted(self._arbitrage):
+            a = self._arbitrage[ticker]
+            yes_ask = float(a.get("yes_ask", 0.0))
+            no_ask = float(a.get("no_ask", 0.0))
+            ask_sum = float(a.get("ask_sum", 0.0))
+            net = float(a.get("net_edge", 0.0))
+            size = float(a.get("max_size", 0.0))
+            profit = float(a.get("est_profit", 0.0))
+            action = str(a.get("action", "WAIT"))
+            risk = str(a.get("fill_risk", "UNKNOWN"))
+            executable = bool(a.get("executable", False))
+
+            net_style = "bold bright_green" if net > 0 else "bright_red" if net < 0 else "grey62"
+            profit_style = "bold bright_green" if profit > 0 else "grey62"
+            risk_style = {"LOW": "bright_green", "MEDIUM": "bright_yellow", "HIGH": "bright_red"}.get(risk, "grey62")
+            action_style = "bold bright_green" if executable else "bright_yellow" if action == "EXIT_ARB" else "grey62"
+
+            table.add_row(
+                ticker,
+                f"{yes_ask:.4f}" if yes_ask > 0 else "--",
+                f"{no_ask:.4f}" if no_ask > 0 else "--",
+                f"{ask_sum:.4f}" if ask_sum > 0 else "--",
+                Text(f"{net:+.2%}", style=net_style),
+                f"{size:.2f}" if size > 0 else "--",
+                Text(f"${profit:.3f}", style=profit_style),
+                Text(risk, style=risk_style),
+                Text(action, style=action_style),
+            )
+
+        return Panel(
+            table,
+            title="[bold bright_cyan]ARB Monitor - YES+NO Locked Profit[/bold bright_cyan]",
+            border_style="bright_cyan",
+        )
+
     def _trades_panel(self) -> Panel:
         if not self._recent_trades:
             return Panel(
@@ -1003,7 +1081,7 @@ class PolymarketRealtimeDisplay:
         return Panel(
             Text.assemble(*rows),
             title="[bold bright_white]📋 Recent Trades[/bold bright_white]",
-            border_style="grey42",
+            border_style="bright_blue",
         )
 
     # ------------------------------------------------------------------
@@ -1021,8 +1099,8 @@ class PolymarketRealtimeDisplay:
             f"   🔄 Cycle #{self._cycle_num}"
             f"   ⏳ AI {self._next_in}s"
             f"   📊 5m {btc_win} ● {btc_cd}s"
-            f"   📡 WS {self._ws_status}"
-            f"   [Ctrl+C] Stop",
+            f"   🌐 WS {self._ws_status}"
+            f"   ⌨️  [Ctrl+C] Stop",
             style="grey50",
         )
 
@@ -1034,3 +1112,427 @@ def _progress_bar_block(value: float, width: int = 20, color: str = "bright_gree
     bar.append("░" * (width - filled), style="grey23")
     bar.append(f" {value:.0%}", style="grey62")
     return bar
+
+
+# ------------------------------------------------------------------
+# HFT Paper Trade Display
+# ------------------------------------------------------------------
+
+class HFTPaperDisplay:
+    """Rich Live terminal display for hft_paper_run.py."""
+
+    def __init__(
+        self,
+        balance: float,
+        floor_usd: float,
+        loop_sec: float,
+        strong_bet: float,
+        medium_bet: float,
+        weak_bet: float,
+        strong_max: int,
+        medium_max: int,
+        weak_max: int,
+        max_window_exp: float,
+        tp_pct: float,
+        sl_pct: float,
+    ) -> None:
+        self._balance        = balance
+        self._floor_usd      = floor_usd
+        self._loop_sec       = loop_sec
+        self._strong_bet     = strong_bet
+        self._medium_bet     = medium_bet
+        self._weak_bet       = weak_bet
+        self._strong_max     = strong_max
+        self._medium_max     = medium_max
+        self._weak_max       = weak_max
+        self._max_window_exp = max_window_exp
+        self._tp_pct         = tp_pct
+        self._sl_pct         = sl_pct
+
+        self._bankroll:    float = balance
+        self._cycle:       int   = 0
+        self._spot:        float = 0.0
+        self._ptb:         float = 0.0
+        self._yes:         float = 0.5
+        self._no:          float = 0.5
+        self._countdown:   int   = 300
+        self._slug:        str   = "—"
+        self._win_delta:   float = 0.0
+        self._window_ts:   str   = "--:--"
+
+        self._positions:   list  = []
+        self._signals:     list  = []
+        self._signal_meta: dict  = {}
+        self._closed:      list  = []
+        self._recent:      list  = []
+
+        self._strong_count: int  = 0
+        self._medium_count: int  = 0
+        self._weak_count:   int  = 0
+        self._window_cost:  float = 0.0
+        self._window_cap:   float = 0.0
+        self._locked_side:  str  = "FREE"
+        self._can_enter:    bool = True
+        self._signal_skip:  str  = ""
+
+        self._started_at = datetime.now(tz=UTC)
+
+        self._live = Live(
+            self._render(),
+            console=_CONSOLE,
+            refresh_per_second=2,
+            screen=True,
+        )
+
+    def __enter__(self) -> "HFTPaperDisplay":
+        self._live.__enter__()
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self._live.__exit__(*args)
+
+    def update_market(
+        self,
+        spot: float, ptb: float, yes: float, no: float,
+        countdown: int, slug: str, window_ts: str = "--:--",
+    ) -> None:
+        self._spot      = spot
+        self._ptb       = ptb
+        self._yes       = yes
+        self._no        = no
+        self._countdown = countdown
+        self._slug      = slug
+        self._window_ts = window_ts
+        self._win_delta = (spot - ptb) / ptb * 100.0 if ptb > 0 else 0.0
+        self._refresh()
+
+    def update_cycle(
+        self,
+        cycle: int,
+        bankroll: float,
+        positions: list,
+        closed: list,
+        strong_count: int,
+        medium_count: int,
+        weak_count: int,
+        window_cost: float,
+        window_cap: float,
+        locked_side: str,
+        can_enter: bool,
+        signal_skip: str,
+    ) -> None:
+        self._cycle        = cycle
+        self._bankroll     = bankroll
+        self._positions    = positions
+        self._closed       = closed
+        self._strong_count = strong_count
+        self._medium_count = medium_count
+        self._weak_count   = weak_count
+        self._window_cost  = window_cost
+        self._window_cap   = window_cap
+        self._locked_side  = locked_side
+        self._can_enter    = can_enter
+        self._signal_skip  = signal_skip
+        self._refresh()
+
+    def update_signals(self, signals: list, meta: dict | None = None) -> None:
+        self._signals     = signals
+        self._signal_meta = meta or {}
+        self._refresh()
+
+    def add_settled(self, trade: dict) -> None:
+        self._recent.insert(0, trade)
+        if len(self._recent) > 8:
+            self._recent.pop()
+        self._refresh()
+
+    def _refresh(self) -> None:
+        self._live.update(self._render())
+
+    def _render(self) -> Layout:
+        layout = Layout()
+        layout.split_column(
+            Layout(self._header(),       name="header",   size=4),
+            Layout(name="top",                            size=6),
+            Layout(self._pos_panel(),    name="pos",      size=7),
+            Layout(name="mid",                            size=7),
+            Layout(self._recent_panel(), name="recent",   size=6),
+            Layout(self._footer(),       name="footer",   size=1),
+        )
+        layout["top"].split_row(
+            Layout(self._market_panel(), name="market"),
+            Layout(self._stats_panel(),  name="stats"),
+        )
+        layout["mid"].split_row(
+            Layout(self._signal_panel(),   name="signal"),
+            Layout(self._exposure_panel(), name="exposure"),
+        )
+        return layout
+
+    def _header(self) -> Panel:
+        line1 = Text()
+        line1.append("🎯  ", style="bold bright_yellow")
+        line1.append("PolyTrade HFT", style="bold bright_cyan")
+        line1.append("  │  ", style="grey35")
+        line1.append(" 🌊 POLYMARKET ", style="bold white on dark_blue")
+        line1.append("  ")
+        line1.append(" ⏱ 5M BINARY ", style="bold white on purple4")
+        line1.append("  ")
+        line1.append(" 📄 PAPER TRADE ", style="bold white on dark_orange")
+
+        line2 = Text()
+        line2.append("  ⚡ Tiers:  ", style="bright_yellow")
+        line2.append(f"🔥 S ${self._strong_bet:.2f}  ", style="bold bright_green")
+        line2.append(f"🛡️ M ${self._medium_bet:.2f}  ", style="bold bright_yellow")
+        line2.append(f"📉 W ${self._weak_bet:.2f}  ", style="bold bright_red")
+        line2.append("│  ", style="grey35")
+        line2.append(f"🛑 Floor ${self._floor_usd:.2f}  ", style="bright_red")
+        line2.append("│  ", style="grey35")
+        line2.append(f"🎯 TP {self._tp_pct*100:.0f}%  ", style="bright_green")
+        line2.append(f"🛡️ SL {self._sl_pct*100:.0f}%  ", style="bright_red")
+        line2.append("│  ", style="grey35")
+        line2.append(f"🔄 Loop {self._loop_sec:g}s", style="grey70")
+
+        content = Text.assemble(line1, "\n", line2)
+        return Panel(content, border_style="bright_cyan", padding=(0, 1))
+
+    def _market_panel(self) -> Panel:
+        cd = self._countdown
+        if cd <= 15:
+            cd_style, cd_icon = "bold bright_red", "🔴"
+        elif cd <= 60:
+            cd_style, cd_icon = "bold bright_yellow", "🟡"
+        else:
+            cd_style, cd_icon = "grey62", "🟢"
+
+        above       = self._spot > self._ptb
+        delta_style = "bright_green" if self._win_delta >= 0 else "bright_red"
+        delta_arrow = "▲" if self._win_delta >= 0 else "▼"
+        bias_txt    = "✅ YES bias" if above else "❌ NO  bias"
+        bias_style  = "bold bright_green" if above else "bold bright_red"
+
+        t = Text()
+        t.append("  💰 Spot    ", style="grey70")
+        t.append(f"${self._spot:>12,.2f}", style="bold bright_white")
+        t.append("\n  🎯 PTB     ", style="grey70")
+        t.append(f"${self._ptb:>12,.2f}", style="bold white")
+        t.append("\n  📊 Δ Delta ", style="grey70")
+        t.append(f"{delta_arrow} {self._win_delta:+.3f}%", style=f"bold {delta_style}")
+        t.append("   ")
+        t.append(bias_txt, style=bias_style)
+        t.append("\n  📈 YES     ", style="grey70")
+        t.append(f"{self._yes:.4f}", style="bold bright_green")
+        t.append("   📉 NO  ", style="grey70")
+        t.append(f"{self._no:.4f}", style="bold bright_red")
+        t.append("\n  ⏱  Window  ", style="grey70")
+        t.append(f"{self._window_ts}", style="grey62")
+        t.append("  ")
+        t.append(f"{cd_icon} {cd}s left", style=cd_style)
+
+        return Panel(t, title="[bold bright_white]📡 BTC Market[/bold bright_white]", border_style="bright_blue")
+
+    def _stats_panel(self) -> Panel:
+        closed    = self._closed
+        wins      = [c for c in closed if c["pnl"] > 0]
+        losses    = [c for c in closed if c["pnl"] <= 0]
+        total_pnl = sum(c["pnl"] for c in closed)
+        wr        = len(wins) / max(len(closed), 1) * 100
+        roi       = (self._bankroll - self._balance) / max(self._balance, 0.01) * 100
+
+        pnl_style = "bold bright_green" if total_pnl >= 0 else "bold bright_red"
+        wr_style  = "bold bright_green" if wr >= 54 else "bold bright_yellow" if wr >= 50 else "bold bright_red"
+        roi_style = "bold bright_green" if roi >= 0 else "bold bright_red"
+        bal_style = "bold bright_green" if self._bankroll > self._floor_usd * 2 else "bold bright_red"
+        pnl_emoji = "📈" if total_pnl >= 0 else "📉"
+        roi_emoji = "🚀" if roi >= 0 else "🔻"
+
+        t = Text()
+        t.append("  💼 Bankroll  ", style="grey70")
+        t.append(f"${self._bankroll:.4f}", style=bal_style)
+        t.append(f"\n  {roi_emoji} ROI       ", style="grey70")
+        t.append(f"{roi:+.2f}%", style=roi_style)
+        t.append(f"\n  {pnl_emoji} Total PnL ", style="grey70")
+        t.append(f"{total_pnl:+.4f}", style=pnl_style)
+        t.append("\n  ✅ Wins  ", style="grey70")
+        t.append(f"{len(wins)}", style="bold bright_green")
+        t.append("  ❌ Losses  ", style="grey70")
+        t.append(f"{len(losses)}", style="bold bright_red")
+        t.append("\n  🎯 Win Rate  ", style="grey70")
+        t.append(f"{wr:.1f}%", style=wr_style)
+        t.append("  Total  ", style="grey70")
+        t.append(f"{len(closed)}", style="bold white")
+
+        return Panel(t, title="[bold bright_white]📊 Session Stats[/bold bright_white]", border_style="grey42")
+
+    def _pos_panel(self) -> Panel:
+        if not self._positions:
+            t = Text("  💤 No open positions this window.", style="grey50")
+            return Panel(t, title="[bold bright_white]📂 Open Positions[/bold bright_white]", border_style="grey42")
+
+        table = Table(
+            show_header=True,
+            header_style="bold bright_white on grey19",
+            border_style="grey35",
+            box=None,
+            expand=True,
+            padding=(0, 1),
+        )
+        table.add_column("TIER",   width=8,  justify="center")
+        table.add_column("SIDE",   width=5,  justify="center")
+        table.add_column("ENTRY",  width=8,  justify="right")
+        table.add_column("CUR",    width=8,  justify="right")
+        table.add_column("UNRLZD", width=9,  justify="right")
+        table.add_column("COST",   width=7,  justify="right")
+        table.add_column("EV",     width=8,  justify="right")
+        table.add_column("HELD",   width=7,  justify="right")
+
+        import time as _t
+        for pos in self._positions:
+            cur   = self._yes if pos.side == "YES" else self._no
+            unr   = pos.unrealized(cur)
+            held  = int(_t.time() - pos.entry_time)
+            tier  = pos.bet_tier
+
+            tier_s = "bold bright_green" if tier == "STRONG" else "bold bright_yellow" if tier == "MEDIUM" else "bold bright_red"
+            side_s = "bright_green" if pos.side == "YES" else "bright_red"
+            unr_s  = "bright_green" if unr >= 0 else "bright_red"
+            arrow  = "▲" if unr >= 0 else "▼"
+            tier_icon = "🔥" if tier == "STRONG" else "🛡️" if tier == "MEDIUM" else "📉"
+            side_icon = "📈" if pos.side == "YES" else "📉"
+
+            table.add_row(
+                Text(f"{tier_icon} {tier}", style=tier_s),
+                Text(f"{side_icon} {pos.side}", style=side_s),
+                Text(f"{pos.entry_price:.4f}"),
+                Text(f"{cur:.4f}"),
+                Text(f"{arrow} {abs(unr)*100:.2f}%", style=unr_s),
+                Text(f"${pos.cost:.2f}"),
+                Text(f"{pos.ev:+.4f}"),
+                Text(f"{held}s"),
+            )
+
+        return Panel(table, title="[bold bright_white]📂 Open Positions[/bold bright_white]", border_style="bright_blue")
+
+    def _signal_panel(self) -> Panel:
+        meta     = self._signal_meta
+        rsi      = float(meta.get("rsi",      50.0))
+        mom      = float(meta.get("mom",       0.0))
+        w_delta  = float(meta.get("win_delta", 0.0))
+        p_yes    = float(meta.get("p_yes",     0.5))
+
+        rsi_style = "bright_red" if rsi > 70 else "bright_green" if rsi < 30 else "white"
+        mom_style = "bright_green" if mom > 0.3 else "bright_red" if mom < -0.3 else "grey62"
+        pd_style  = "bright_green" if w_delta > 0 else "bright_red"
+        py_style  = "bright_green" if p_yes > 0.55 else "bright_red" if p_yes < 0.45 else "white"
+
+        t = Text()
+        t.append("  📐 RSI-14    ", style="grey70")
+        t.append(f"{rsi:.1f}", style=f"bold {rsi_style}")
+        t.append("\n  🌊 Momentum  ", style="grey70")
+        t.append(f"{mom:+.3f}%", style=f"bold {mom_style}")
+        t.append("\n  📊 WinDelta  ", style="grey70")
+        t.append(f"{w_delta:+.3f}%", style=f"bold {pd_style}")
+        t.append("\n  🎲 P(YES)    ", style="grey70")
+        t.append(f"{p_yes:.4f}", style=f"bold {py_style}")
+
+        if self._signals:
+            sig   = self._signals[0]
+            tier, side, ep, pm, ev, edge = sig[0], sig[1], sig[2], sig[3], sig[4], sig[5]
+            ts    = "bold bright_green" if tier == "STRONG" else "bold bright_yellow" if tier == "MEDIUM" else "bold bright_red"
+            ev_s  = "bright_green" if ev > 0 else "bright_red"
+            t.append("\n  ─── Last Signal ─────────────", style="grey23")
+            t.append(f"\n  🔥 Tier  ", style="grey70")
+            t.append(f"[{tier}]", style=ts)
+            t.append(f" {side} @ {ep:.4f}", style="white")
+            t.append(f"\n  ⚡ EV    ", style="grey70")
+            t.append(f"{ev:+.4f}", style=f"bold {ev_s}")
+            t.append("  Edge  ", style="grey50")
+            t.append(f"{edge:+.4f}", style=ev_s)
+        elif self._signal_skip:
+            t.append("\n  ⭕ Signal ", style="grey70")
+            t.append(self._signal_skip, style="grey50")
+
+        return Panel(t, title="[bold bright_cyan]⚡ Signal Engine[/bold bright_cyan]", border_style="bright_cyan")
+
+    def _exposure_panel(self) -> Panel:
+        cost   = self._window_cost
+        cap    = max(self._window_cap, 0.01)
+        pct    = min(cost / cap, 1.0)
+        bar_w  = 28
+        filled = round(pct * bar_w)
+        b_col  = "bright_red" if pct > 0.8 else "bright_yellow" if pct > 0.5 else "bright_green"
+
+        bar = Text()
+        bar.append("▓" * filled, style=b_col)
+        bar.append("░" * (bar_w - filled), style="grey23")
+        bar.append(f" {pct:.0%}", style="grey62")
+
+        lock_s  = "bright_green" if self._locked_side == "YES" else "bright_red" if self._locked_side == "NO" else "grey62"
+        enter_s = "bright_green" if self._can_enter else "bright_red"
+        enter_t = "✅ CAN ENTER" if self._can_enter else "🚫 NO ENTRY"
+
+        t = Text()
+        t.append("  📊 Exposure  ", style="grey70")
+        t.append_text(bar)
+        t.append(f"\n  💵 Cost      ", style="grey70")
+        t.append(f"${cost:.3f}", style="bold white")
+        t.append(f" / ${cap:.3f} cap", style="grey50")
+        t.append("\n  🔒 Side Lock ", style="grey70")
+        t.append(f"{self._locked_side}", style=f"bold {lock_s}")
+        t.append("\n  ⚡ Tier Cnt  ", style="grey70")
+        t.append(f"🔥 S={self._strong_count}/{self._strong_max}  ", style="bold bright_green")
+        t.append(f"🛡️ M={self._medium_count}/{self._medium_max}  ", style="bold bright_yellow")
+        t.append(f"📉 W={self._weak_count}/{self._weak_max}", style="bold bright_red")
+        t.append("\n  🎯 Entry     ", style="grey70")
+        t.append(enter_t, style=f"bold {enter_s}")
+        t.append(f"   🔄 Cycle #{self._cycle}", style="grey50")
+
+        return Panel(t, title="[bold bright_white]🪟 Window Exposure[/bold bright_white]", border_style="grey42")
+
+    def _recent_panel(self) -> Panel:
+        if not self._recent:
+            t = Text("  💤 No settled trades yet.", style="grey50")
+            return Panel(t, title="[bold bright_white]📋 Recent Settled[/bold bright_white]", border_style="grey42")
+
+        rows: list[object] = []
+        for tr in self._recent:
+            pnl    = float(tr["pnl"])
+            ps     = "bright_green" if pnl > 0 else "bright_red"
+            pe     = "💰" if pnl > 0 else "💥"
+            ss     = "bright_green" if tr["side"] == "YES" else "bright_red"
+            side_i = "📈" if tr["side"] == "YES" else "📉"
+            ts     = "bold bright_green" if tr.get("tier") == "STRONG" else "bold bright_yellow" if tr.get("tier") == "MEDIUM" else "bold bright_red"
+            tier_i = "🔥" if tr.get("tier") == "STRONG" else "🛡️" if tr.get("tier") == "MEDIUM" else "📉"
+            reason = tr.get("reason", "settle")
+            r_emoji = "🎯" if reason == "TP" else "🛑" if reason == "SL" else "⏱️"
+
+            row = Text()
+            row.append(f"  🕐 {tr.get('time','--')} ", style="grey50")
+            row.append(f"{tier_i} [{tr.get('tier','--'):6s}]", style=ts)
+            row.append(f" {side_i} [{ss}]{tr['side']}[/{ss}]")
+            row.append(f"  entry={tr.get('entry',0.0):.4f}", style="grey70")
+            row.append(f"  exit={tr.get('exit',0.0):.4f}", style="grey70")
+            row.append(f"  {pe} ", style="grey70")
+            row.append(f"{pnl:+.4f}", style=f"bold {ps}")
+            row.append(f"  {r_emoji} [{reason}]", style="grey50")
+            rows += [row, "\n"]
+
+        return Panel(
+            Text.assemble(*rows),
+            title="[bold bright_white]📋 Recent Settled[/bold bright_white]",
+            border_style="grey42",
+        )
+
+    def _footer(self) -> Text:
+        uptime = datetime.now(tz=UTC) - self._started_at
+        mins, secs = divmod(int(uptime.total_seconds()), 60)
+        now  = datetime.now(tz=UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
+        warn = "   ⚠️  NEAR FLOOR!" if self._bankroll < self._floor_usd * 1.5 else ""
+        return Text(
+            f"  🕐 {now}   ⏱ Uptime {mins:02d}:{secs:02d}"
+            f"   🔄 Cycle #{self._cycle}"
+            f"   ⏳ Loop {self._loop_sec:g}s"
+            f"   📊 5m {self._window_ts} ● {self._countdown}s"
+            f"{warn}   ⌨️  [Ctrl+C] Stop",
+            style="grey50",
+        )

@@ -4,6 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+from polymarket.arbitrage import ArbitrageScanner
 from polymarket.client import OrderReceipt, OrderbookSnapshot, PolymarketClient
 from polymarket.gamma_fetcher import GammaMarket
 from polymarket.trader import PolymarketTrader, TradeOutcome
@@ -45,6 +46,7 @@ class PolymarketClientStubTests(unittest.TestCase):
         # Paper trading should not call connect() on the CLOB.
         trader.settings = MagicMock()
         trader.settings.paper_trading = True
+        trader.settings.account_balance = 10_000.0
         trader._ensure_connected()
         self.assertTrue(trader._connected)
 
@@ -67,6 +69,70 @@ class PolymarketClientStubTests(unittest.TestCase):
         client._client = mock_clob
         result = client.cancel_order("order-123")
         self.assertFalse(result)
+
+    def test_get_orderbook_parses_dict_response_best_prices(self) -> None:
+        client = PolymarketClient()
+        mock_clob = MagicMock()
+        mock_clob.get_order_book.return_value = {
+            "bids": [
+                {"price": "0.10", "size": "20"},
+                {"price": "0.53", "size": "7"},
+                {"price": "0.51", "size": "11"},
+            ],
+            "asks": [
+                {"price": "0.70", "size": "4"},
+                {"price": "0.55", "size": "8"},
+                {"price": "0.60", "size": "9"},
+            ],
+        }
+        client._client = mock_clob
+
+        ob = client.get_orderbook("token-123")
+
+        self.assertEqual(ob.best_bid, 0.53)
+        self.assertEqual(ob.bid_size, 7.0)
+        self.assertEqual(ob.best_ask, 0.55)
+        self.assertEqual(ob.ask_size, 8.0)
+        self.assertEqual(ob.spread, 0.02)
+
+
+class ArbitrageScannerTests(unittest.TestCase):
+    def test_scan_marks_buy_both_when_yes_no_sum_locks_profit(self) -> None:
+        client = MagicMock()
+        client.get_orderbook.side_effect = [
+            OrderbookSnapshot("yes-token", 0.46, 0.47, 0.01, 50.0, 20.0),
+            OrderbookSnapshot("no-token", 0.49, 0.50, 0.01, 40.0, 15.0),
+        ]
+        scanner = ArbitrageScanner(
+            client,
+            min_net_edge=0.005,
+            min_profit_usdc=0.02,
+            fee_buffer=0.002,
+            slippage_buffer=0.003,
+        )
+
+        opp = scanner.scan("BTC", "yes-token", "no-token")
+
+        self.assertTrue(opp.executable)
+        self.assertEqual(opp.action, "BUY_BOTH")
+        self.assertAlmostEqual(opp.ask_sum, 0.97)
+        self.assertAlmostEqual(opp.net_edge, 0.025)
+        self.assertAlmostEqual(opp.max_size, 15.0)
+        self.assertAlmostEqual(opp.est_profit, 0.375)
+
+    def test_scan_waits_when_net_edge_is_below_threshold(self) -> None:
+        client = MagicMock()
+        client.get_orderbook.side_effect = [
+            OrderbookSnapshot("yes-token", 0.49, 0.50, 0.01, 50.0, 20.0),
+            OrderbookSnapshot("no-token", 0.49, 0.50, 0.01, 40.0, 15.0),
+        ]
+        scanner = ArbitrageScanner(client, min_net_edge=0.005)
+
+        opp = scanner.scan("BTC", "yes-token", "no-token")
+
+        self.assertFalse(opp.executable)
+        self.assertEqual(opp.action, "WAIT")
+        self.assertEqual(opp.reason, "net_edge_below_threshold")
 
 
 class PolymarketTraderPaperModeTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 # PolyTrade Crypto Scalper — Current Project Status
 
-> **Updated:** 2026-04-27 | **Version:** v4.0 (HFT Tiered Signal + Dominant-Side Lock)
+> **Updated:** 2026-05-03 | **Version:** v4.0 (HFT Tiered Signal + Dominant-Side Lock)
 > **For:** Internal tracking + sharing with external AI assistants
 > **Safe to copy-paste into any AI assistant for context.**
 
@@ -30,7 +30,7 @@
 | Web Dashboard (Next.js) | ✅ Port 3000 | |
 | Backend API (FastAPI) | ✅ Port 8000 | |
 | Telegram Alerts | ✅ Active | |
-| Live Trading | ❌ บล็อก | MATIC = 0 |
+| Live Trading | ✅ Active | กำลังรันโหมด Live Trade (ใช้เงินจริง) |
 
 ---
 
@@ -194,16 +194,15 @@ python hft_paper_run.py
 
 | เงื่อนไข | สถานะ |
 |---------|-------|
-| Polymarket API key | ✅ มีแล้ว |
-| USDC ใน wallet (~$8.82) | ✅ มีแล้ว |
-| MATIC สำหรับ gas | ❌ **= 0 ← ปัญหาหลัก** |
-| Paper trade 48h ผ่าน | ❌ ยังไม่รัน |
-| PAPER_TRADING=false ใน .env | ❌ ยัง true |
+| Polymarket API key | ✅ ยืนยันเชื่อมต่อสำเร็จ |
+| USDC ใน wallet | ✅ ยืนยันผ่านเกณฑ์ Floor > $5.00 |
+| MATIC / POL สำหรับ gas | ✅ เตรียมแล้ว |
+| Paper trade 48h ผ่าน | ⚠️ ข้ามขั้นตอน (เข้าเทรดจริงทันที) |
+| PAPER_TRADING=false ใน .env | ✅ เป็น false แล้ว (Live Trade Active) |
 
-**ขั้นตอน go-live:**
-1. ซื้อ MATIC ≥ 0.5 ใส่ `0x645a661bcf56c28297538848b6c519e378e833e2`
-2. รัน paper 48–72 ชั่วโมง → ดู hft_trades.csv
-3. ถ้า WR > 51% และ MaxDD < 20% → set `PAPER_TRADING=false`
+**สเตตัสปัจจุบัน: LIVE TRADING**
+- บอททำงานด้วยเงินจริง โปรดเฝ้าระวังประสิทธิภาพอย่างใกล้ชิด
+- ใช้ `python daily_report.py --today` เพื่อเช็คกำไร/ขาดทุนจบวัน
 
 ---
 
@@ -260,8 +259,8 @@ research/
 
 ## 11. Next Steps (ลำดับความสำคัญ)
 
-1. **รัน paper 48h** → `python hft_paper_run.py` ค้างคืน
-2. **ซื้อ MATIC** ~0.5 หรือ 1 เหรียญ (ราคา ~$0.40–0.50/เหรียญ)
-3. **วิเคราะห์ hft_trades.csv** หลัง paper รัน → ดู WR, avg pnl, tier performance
-4. **Wire hft/ modules** เข้า main loop ถ้าต้องการ Strategy A/B/C + smart routing
-5. **Go Live** ถ้า paper ผ่านเกณฑ์
+1. **Monitor Live Trading** → เฝ้าระวังการรันโหมดเงินจริง (Live Trade) อย่างน้อย 3-5 วันแรก
+2. **ประเมินผลกำไรรายวัน (Daily Report)** → ใช้คำสั่ง `python daily_report.py --today` เพื่อเช็ค P&L และตรวจดูว่า Drawdown เกิน 8% หรือไม่
+3. **การจัดการความเสี่ยง** → หากยอดเงินลดลงใกล้ `$5.00` บอทจะตัดการทำงาน (Floor Breach) ให้ประเมินกลยุทธ์ใหม่ก่อนเติมเงิน
+4. **Wire hft/ modules** เข้า main loop ถ้าต้องการเปิดใช้ Strategy A/B/C + smart routing ขั้นสูง (Option)
+

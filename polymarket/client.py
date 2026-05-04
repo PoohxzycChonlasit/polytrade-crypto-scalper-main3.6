@@ -217,13 +217,27 @@ class PolymarketClient:
 
         raw = self._api_call_with_retry(_fetch, operation=f"get_orderbook({token_id[:12]}...)")
 
-        bids: list[dict[str, Any]] = raw.bids or []
-        asks: list[dict[str, Any]] = raw.asks or []
+        if isinstance(raw, dict):
+            bids: list[Any] = raw.get("bids") or []
+            asks: list[Any] = raw.get("asks") or []
+        else:
+            bids = raw.bids or []
+            asks = raw.asks or []
 
-        best_bid = float(bids[0]["price"]) if bids else 0.0
-        bid_size = float(bids[0]["size"]) if bids else 0.0
-        best_ask = float(asks[0]["price"]) if asks else 0.0
-        ask_size = float(asks[0]["size"]) if asks else 0.0
+        def _level_value(level: Any, field: str) -> float:
+            if isinstance(level, dict):
+                value = level.get(field, 0.0)
+            else:
+                value = getattr(level, field, 0.0)
+            return float(value or 0.0)
+
+        best_bid_level = max(bids, key=lambda level: _level_value(level, "price"), default=None)
+        best_ask_level = min(asks, key=lambda level: _level_value(level, "price"), default=None)
+
+        best_bid = _level_value(best_bid_level, "price") if best_bid_level is not None else 0.0
+        bid_size = _level_value(best_bid_level, "size") if best_bid_level is not None else 0.0
+        best_ask = _level_value(best_ask_level, "price") if best_ask_level is not None else 0.0
+        ask_size = _level_value(best_ask_level, "size") if best_ask_level is not None else 0.0
         spread = round(best_ask - best_bid, 6) if best_bid and best_ask else 0.0
 
         snapshot = OrderbookSnapshot(

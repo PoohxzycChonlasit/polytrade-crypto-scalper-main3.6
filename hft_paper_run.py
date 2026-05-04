@@ -1,26 +1,12 @@
 """
 hft_paper_run.py
 ================
-HFT paper trade — Tiered Signal System
-
-Signal tiers (เพิ่มโอกาสเข้าเทรดด้วย 3 ระดับ):
-  STRONG : EV > 2.5%  Edge > 4%              → bet $1.50
-  MEDIUM : EV > 0.8%  Edge > 1.5%            → bet $0.75
-  WEAK   : EV > 0.2%  Edge > 0.5% (no mom)  → bet $0.30
-
-Kelly math:
-  Weak edge 0.5%  → kelly ≈ 0.01 → bet = bankroll × 0.08 × 0.01 = $0.08 → floor $0.30
-  Med  edge 2%    → kelly ≈ 0.04 → bet = bankroll × 0.15 × 0.04 = $0.60 → floor $0.75
-  Str  edge 5%    → kelly ≈ 0.10 → bet = bankroll × 0.25 × 0.10 = $2.50 → cap  $1.50
-
-Max window exposure: 3×$1.50 + 2×$0.75 + 2×$0.30 = $6.60 = 6.6% → safe
-
-Settlement: binary จริง (spot > PTB → YES wins → $1/share)
+HFT paper trade — Tiered Signal System  (Rich terminal display)
 """
 from __future__ import annotations
 import argparse, asyncio, csv, io, logging, sys, time, uuid
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8","utf_8"):
@@ -107,9 +93,6 @@ class Position:
 
     def pnl(self, exit_price: float) -> float:
         return round(self.shares * (exit_price - self.entry_price), 4)
-
-
-def sep(c="=", n=68): print(c * n, flush=True)
 
 def current_epoch():
     now = int(time.time())
@@ -277,18 +260,19 @@ def _close_trade(pos: Position, exit_price: float, bankroll: float) -> float:
 
 # ── Window settlement ──────────────────────────────────────────────────────────
 
-def settle_positions(positions, spot, ptb, bankroll, closed):
+def settle_positions(positions, spot, ptb, bankroll, closed, display=None):
     yes_won = spot > ptb
-    result  = "YES wins" if yes_won else "NO wins"
-    print(f"\n  [WINDOW END] {result} | spot={spot:,.2f} {'>' if yes_won else '<='} ptb={ptb:,.2f}", flush=True)
     for pos in positions:
         exit_price = (1.0 if yes_won else 0.0) if pos.side == "YES" else (0.0 if yes_won else 1.0)
         p = _close_trade(pos, exit_price, bankroll)
         bankroll += pos.cost + p
-        closed.append({"side": pos.side, "pnl": p, "tier": pos.bet_tier})
-        tag = "WIN " if p > 0 else "LOSS"
-        print(f"  [SETTLE] {tag} | {pos.bet_tier:6s} {pos.side} | "
-              f"entry={pos.entry_price:.4f} exit={exit_price:.1f} | pnl={p:+.4f}", flush=True)
+        trade = {"side": pos.side, "pnl": p, "tier": pos.bet_tier,
+                 "entry": pos.entry_price, "exit": exit_price,
+                 "time": datetime.now(timezone.utc).strftime("%H:%M:%S"),
+                 "reason": "win" if p > 0 else "loss"}
+        closed.append(trade)
+        if display:
+            display.add_settled(trade)
     return closed, bankroll
 
 
@@ -320,27 +304,31 @@ def _write_summary() -> None:
 
 
 async def main(duration_seconds: float | None = None, balance: float = BALANCE, loop_sec: float = LOOP_SEC, write_final_summary: bool = True):
-    print("=" * 68, flush=True)
+    from utils.display import HFTPaperDisplay
+
     deadline = time.time() + duration_seconds if duration_seconds else None
     _ensure_trade_log_schema()
 
-    print(f"  HFT PAPER TRADE — Tiered Signal | Balance=${balance:.2f}", flush=True)
-    print(f"  STRONG(EV>{STRONG_EV*100:.1f}%,bet=${STRONG_BET}) "
-          f"MEDIUM(EV>{MEDIUM_EV*100:.1f}%,bet=${MEDIUM_BET}) "
-          f"WEAK(EV>{WEAK_EV*100:.1f}%,bet=${WEAK_BET})", flush=True)
-    print(f"  Max window exp={MAX_WINDOW_EXP*100:.0f}%  "
-          f"TP={TP_PCT*100:.0f}%  SL={SL_PCT*100:.0f}%  Loop={loop_sec:g}s", flush=True)
-    if duration_seconds:
-        print(f"  Run duration={duration_seconds/3600:.2f}h | will finish after open window settles", flush=True)
-    print("=" * 68, flush=True)
+    display = HFTPaperDisplay(
+        balance=balance,
+        floor_usd=FLOOR_USD,
+        loop_sec=loop_sec,
+        strong_bet=STRONG_BET,
+        medium_bet=MEDIUM_BET,
+        weak_bet=WEAK_BET,
+        strong_max=STRONG_MAX,
+        medium_max=MEDIUM_MAX,
+        weak_max=WEAK_MAX,
+        max_window_exp=MAX_WINDOW_EXP,
+        tp_pct=TP_PCT,
+        sl_pct=SL_PCT,
+    )
 
-    print("\n  Starting Binance feed...", flush=True)
     from polymarket.market_feed import get_feed
     feed = get_feed()
     for _ in range(20):
         if feed.is_ready("BTC"): break
         await asyncio.sleep(0.5)
-    print("  Feed ready.\n", flush=True)
 
     bankroll        = balance
     positions       = []
@@ -350,168 +338,161 @@ async def main(duration_seconds: float | None = None, balance: float = BALANCE, 
     last_ptb        = 0.0
     window_side_lock: dict = {}   # epoch → "YES" | "NO"  (dominant side lock)
 
-    while True:
-        cycle += 1
-        epoch = current_epoch()
-        sl    = secs_left(epoch)
+    with display:
+        while True:
+            cycle += 1
+            epoch = current_epoch()
+            sl    = secs_left(epoch)
 
-        yes_price, no_price, ptb, spot, slug = await fetch_market()
+            yes_price, no_price, ptb, spot, slug = await fetch_market()
 
-        # ── Window rollover ────────────────────────────────────────────────────
-        if epoch != last_epoch and last_epoch != 0 and positions:
-            closed, bankroll = settle_positions(positions, spot, last_ptb, bankroll, closed)
-            positions.clear()
-        if epoch != last_epoch:
-            # Prune old locks
-            window_side_lock.pop(last_epoch, None)
-        last_epoch = epoch
-        last_ptb   = ptb
+            # ── window timestamp ──────────────────────────────────────────────
+            now_ts   = int(time.time())
+            win_start = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%H:%M")
+            win_end   = datetime.fromtimestamp(epoch + 300, tz=timezone.utc).strftime("%H:%M")
+            window_ts = f"{win_start}-{win_end}"
 
-        # ── TP / SL ───────────────────────────────────────────────────────────
-        still_open = []
-        for pos in positions:
-            cur = yes_price if pos.side == "YES" else no_price
-            unr = pos.unrealized(cur)
-            if unr >= TP_PCT:
-                p = _close_trade(pos, cur, bankroll)
-                bankroll += pos.cost + p
-                closed.append({"side": pos.side, "pnl": p, "tier": pos.bet_tier})
-                print(f"\n  [TP] {pos.bet_tier} {pos.side} | pnl={p:+.4f} (+{unr*100:.1f}%)", flush=True)
-            elif unr <= -SL_PCT:
-                p = _close_trade(pos, cur, bankroll)
-                bankroll += pos.cost + p
-                closed.append({"side": pos.side, "pnl": p, "tier": pos.bet_tier})
-                print(f"\n  [SL] {pos.bet_tier} {pos.side} | pnl={p:+.4f} ({unr*100:.1f}%)", flush=True)
+            # ── Window rollover ───────────────────────────────────────────────
+            if epoch != last_epoch and last_epoch != 0 and positions:
+                closed, bankroll = settle_positions(positions, spot, last_ptb, bankroll, closed, display)
+                positions.clear()
+            if epoch != last_epoch:
+                window_side_lock.pop(last_epoch, None)
+            last_epoch = epoch
+            last_ptb   = ptb
+
+            # ── TP / SL ───────────────────────────────────────────────────────
+            still_open = []
+            for pos in positions:
+                cur = yes_price if pos.side == "YES" else no_price
+                unr = pos.unrealized(cur)
+                if unr >= TP_PCT:
+                    p = _close_trade(pos, cur, bankroll)
+                    bankroll += pos.cost + p
+                    trade = {"side": pos.side, "pnl": p, "tier": pos.bet_tier,
+                             "entry": pos.entry_price, "exit": cur,
+                             "time": datetime.now(timezone.utc).strftime("%H:%M:%S"),
+                             "reason": "TP"}
+                    closed.append(trade)
+                    display.add_settled(trade)
+                elif unr <= -SL_PCT:
+                    p = _close_trade(pos, cur, bankroll)
+                    bankroll += pos.cost + p
+                    trade = {"side": pos.side, "pnl": p, "tier": pos.bet_tier,
+                             "entry": pos.entry_price, "exit": cur,
+                             "time": datetime.now(timezone.utc).strftime("%H:%M:%S"),
+                             "reason": "SL"}
+                    closed.append(trade)
+                    display.add_settled(trade)
+                else:
+                    still_open.append(pos)
+            positions = still_open
+
+            # ── Window exposure tracking ──────────────────────────────────────
+            window_positions = [p for p in positions if p.window_epoch == epoch]
+            window_cost      = sum(p.cost for p in window_positions)
+            window_cap       = bankroll * MAX_WINDOW_EXP
+
+            strong_count = sum(1 for p in window_positions if p.bet_tier == "STRONG")
+            medium_count = sum(1 for p in window_positions if p.bet_tier == "MEDIUM")
+            weak_count   = sum(1 for p in window_positions if p.bet_tier == "WEAK")
+
+            # ── Signal computation ────────────────────────────────────────────
+            entered_this_cycle = []
+            stopping  = bool(deadline and time.time() >= deadline)
+            can_enter = (
+                ENTRY_MIN_SECS <= sl <= ENTRY_MAX_SECS
+                and bankroll > FLOOR_USD
+                and window_cost < window_cap
+                and not stopping
+            )
+            signal_skip = ""
+            sig_meta: dict = {}
+
+            if can_enter:
+                signals = compute_tiered_signal("BTC", yes_price, no_price, spot, ptb, epoch)
+                if signals:
+                    # extract meta from first signal
+                    _s = signals[0]
+                    sig_meta = {"mom": _s[6], "win_delta": _s[7], "rsi": _s[8]}
+                    display.update_signals(signals, sig_meta)
+
+                for tier, side, ep, pm, ev, edge, mom, wdelta, rsi in signals:
+                    locked_side = window_side_lock.get(epoch)
+                    if locked_side and side != locked_side:
+                        continue
+                    if tier == "STRONG" and strong_count >= STRONG_MAX: continue
+                    if tier == "MEDIUM" and medium_count >= MEDIUM_MAX: continue
+                    if tier == "WEAK"   and weak_count   >= WEAK_MAX:   continue
+
+                    bet = {"STRONG": STRONG_BET, "MEDIUM": MEDIUM_BET, "WEAK": WEAK_BET}[tier]
+                    if window_cost + bet > window_cap: break
+                    if bankroll - bet < FLOOR_USD: break
+
+                    shares      = bet / max(ep, 0.01)
+                    bankroll   -= bet
+                    window_cost += bet
+
+                    pos = Position(
+                        side=side, entry_price=ep, shares=shares,
+                        cost=bet, p_model=pm, bet_tier=tier,
+                        entry_time=time.time(), window_epoch=epoch,
+                        trade_id=uuid.uuid4().hex[:10],
+                        edge=edge, ev=ev,
+                        momentum_pct=mom, window_delta_pct=wdelta,
+                        rsi=rsi, secs_at_entry=sl,
+                    )
+                    positions.append(pos)
+                    entered_this_cycle.append((tier, side, ep, shares, bet, pm, ev, edge))
+
+                    if epoch not in window_side_lock:
+                        window_side_lock[epoch] = side
+
+                    if tier == "STRONG": strong_count += 1
+                    elif tier == "MEDIUM": medium_count += 1
+                    else: weak_count += 1
+                    break
+
+                if not signals:
+                    signal_skip = "no edge this cycle"
+            elif stopping:
+                signal_skip = "stopping — no new entries"
+            elif sl < ENTRY_MIN_SECS:
+                signal_skip = f"too late ({sl}s < {ENTRY_MIN_SECS}s)"
+            elif sl > ENTRY_MAX_SECS:
+                signal_skip = f"too early ({sl}s > {ENTRY_MAX_SECS}s)"
             else:
-                still_open.append(pos)
-        positions = still_open
+                signal_skip = "floor/cap reached"
 
-        # ── Window exposure tracking ───────────────────────────────────────────
-        window_positions = [p for p in positions if p.window_epoch == epoch]
-        window_cost      = sum(p.cost for p in window_positions)
-        window_cap       = bankroll * MAX_WINDOW_EXP
+            # ── Update display ────────────────────────────────────────────────
+            locked_side_display = window_side_lock.get(epoch, "FREE")
 
-        strong_count = sum(1 for p in window_positions if p.bet_tier == "STRONG")
-        medium_count = sum(1 for p in window_positions if p.bet_tier == "MEDIUM")
-        weak_count   = sum(1 for p in window_positions if p.bet_tier == "WEAK")
+            display.update_market(
+                spot=spot, ptb=ptb, yes=yes_price, no=no_price,
+                countdown=sl, slug=slug, window_ts=window_ts,
+            )
+            display.update_cycle(
+                cycle=cycle,
+                bankroll=bankroll,
+                positions=positions,
+                closed=closed,
+                strong_count=strong_count,
+                medium_count=medium_count,
+                weak_count=weak_count,
+                window_cost=window_cost,
+                window_cap=window_cap,
+                locked_side=locked_side_display,
+                can_enter=can_enter,
+                signal_skip=signal_skip,
+            )
+            if not can_enter or not signals:
+                display.update_signals([], sig_meta)
 
-        # ── Signal computation ─────────────────────────────────────────────────
-        entered_this_cycle = []
-        stopping = bool(deadline and time.time() >= deadline)
-        can_enter = (
-            ENTRY_MIN_SECS <= sl <= ENTRY_MAX_SECS
-            and bankroll > FLOOR_USD
-            and window_cost < window_cap
-            and not stopping
-        )
+            if stopping:
+                if not positions:
+                    break
 
-        if can_enter:
-            signals = compute_tiered_signal("BTC", yes_price, no_price, spot, ptb, epoch)
-
-            for tier, side, ep, pm, ev, edge, mom, wdelta, rsi in signals:
-                # Dominant-side lock: once a side is chosen for this window, stick with it
-                locked_side = window_side_lock.get(epoch)
-                if locked_side and side != locked_side:
-                    continue  # skip conflicting side
-
-                # Check per-tier limits
-                if tier == "STRONG" and strong_count >= STRONG_MAX: continue
-                if tier == "MEDIUM" and medium_count >= MEDIUM_MAX: continue
-                if tier == "WEAK"   and weak_count   >= WEAK_MAX:   continue
-
-                # Pick bet size
-                bet = {"STRONG": STRONG_BET, "MEDIUM": MEDIUM_BET, "WEAK": WEAK_BET}[tier]
-
-                # Check exposure & floor
-                if window_cost + bet > window_cap: break
-                if bankroll - bet < FLOOR_USD: break
-
-                shares   = bet / max(ep, 0.01)
-                bankroll -= bet
-                window_cost += bet
-
-                pos = Position(
-                    side=side, entry_price=ep, shares=shares,
-                    cost=bet, p_model=pm, bet_tier=tier,
-                    entry_time=time.time(), window_epoch=epoch,
-                    trade_id=uuid.uuid4().hex[:10],
-                    edge=edge, ev=ev,
-                    momentum_pct=mom, window_delta_pct=wdelta,
-                    rsi=rsi, secs_at_entry=sl,
-                )
-                positions.append(pos)
-                entered_this_cycle.append((tier, side, ep, shares, bet, pm, ev, edge))
-
-                # Set dominant side lock on first entry
-                if epoch not in window_side_lock:
-                    window_side_lock[epoch] = side
-
-                if tier == "STRONG": strong_count += 1
-                elif tier == "MEDIUM": medium_count += 1
-                else: weak_count += 1
-
-                # ไม่เข้าซ้ำ side เดิมใน cycle เดียว (รอ cycle ถัดไป)
-                break
-
-        # ── Dashboard ─────────────────────────────────────────────────────────
-        sep("-")
-        win_delta_pct = (spot - ptb) / ptb * 100.0 if ptb > 0 else 0.0
-        wins      = [c for c in closed if c["pnl"] > 0]
-        total_pnl = sum(c["pnl"] for c in closed)
-
-        print(f"  {datetime.now().strftime('%H:%M:%S')} | cycle={cycle} | {slug[-20:]} | {sl:3d}s", flush=True)
-        print(f"  spot=${spot:,.2f}  ptb=${ptb:,.2f}  delta={win_delta_pct:+.3f}%  "
-              f"YES={yes_price:.4f}  NO={no_price:.4f}", flush=True)
-        print(f"  bankroll=${bankroll:.4f} | closed={len(closed)} wins={len(wins)} "
-              f"pnl={total_pnl:+.4f} | open={len(positions)}", flush=True)
-
-        # Window exposure bar
-        used_pct = window_cost / max(bankroll, 1) * 100
-        bar_filled = int(used_pct / 2)
-        bar = "[" + "#" * bar_filled + "-" * (50 - bar_filled) + "]"
-        locked_side_display = window_side_lock.get(epoch, "FREE")
-        print(f"  Window exp: {bar} {used_pct:.1f}%/{MAX_WINDOW_EXP*100:.0f}% "
-              f"(S={strong_count}/{STRONG_MAX} M={medium_count}/{MEDIUM_MAX} W={weak_count}/{WEAK_MAX}) "
-              f"[lock={locked_side_display}]",
-              flush=True)
-
-        # Open positions
-        for pos in positions:
-            cur = yes_price if pos.side == "YES" else no_price
-            unr = pos.unrealized(cur)
-            bar = "+" if unr >= 0 else "-"
-            print(f"  [{pos.bet_tier:6s}] {pos.side} | entry={pos.entry_price:.4f} "
-                  f"cur={cur:.4f} {bar}{abs(unr)*100:.2f}% | "
-                  f"held={int(time.time()-pos.entry_time)}s EV={pos.ev:+.4f}", flush=True)
-
-        # Signal fired this cycle
-        if entered_this_cycle:
-            for tier, side, ep, shares, bet, pm, ev, edge in entered_this_cycle:
-                print(f"\n  >>> [{tier}] BUY {side} | price={ep:.4f} shares={shares:.4f} "
-                      f"bet=${bet:.2f} | p_model={pm:.4f} EV={ev:+.4f} edge={edge:+.4f} | "
-                      f"bankroll=${bankroll:.4f}", flush=True)
-        elif can_enter:
-            print(f"  SIGNAL: no edge found this cycle", flush=True)
-        elif sl < ENTRY_MIN_SECS:
-            print(f"  SIGNAL: too late ({sl}s < {ENTRY_MIN_SECS}s)", flush=True)
-        elif sl > ENTRY_MAX_SECS:
-            print(f"  SIGNAL: too early ({sl}s > {ENTRY_MAX_SECS}s)", flush=True)
-        elif stopping:
-            print("  SIGNAL: stopping; no new entries", flush=True)
-        else:
-            print(f"  SIGNAL: floor/cap reached", flush=True)
-
-        sep("-")
-        print(flush=True)
-
-        if stopping:
-            if positions:
-                print("  [STOP] Duration reached; waiting for open positions to settle.", flush=True)
-            else:
-                print("  [STOP] Duration reached; no open positions remain.", flush=True)
-                break
-
-        await asyncio.sleep(loop_sec)
+            await asyncio.sleep(loop_sec)
 
     if write_final_summary:
         _write_summary()

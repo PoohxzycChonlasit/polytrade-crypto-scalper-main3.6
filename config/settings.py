@@ -103,6 +103,13 @@ class Settings(BaseSettings):
     snipe_min_edge: float = 0.30            # Min relative misprice to trigger snipe entry
     stall_exit_seconds: int = 180           # Exit underwater position after N seconds (MR needs time to play out)
 
+    arb_display_enabled: bool = True        # Scan/display YES+NO locked-profit arbitrage; no auto execution
+    arb_min_net_edge: float = 0.005         # Minimum net edge after buffers before terminal marks BUY_BOTH
+    arb_min_profit_usdc: float = 0.02       # Ignore tiny opportunities below this estimated profit
+    arb_fee_buffer: float = 0.002           # Conservative fee/protocol buffer per share
+    arb_slippage_buffer: float = 0.003      # Conservative execution/slippage buffer per share
+    arb_max_leg_spread: float = 0.08        # Skip arb if either YES/NO orderbook spread is wider than this
+
     # ── Take Profit & Let Profit Run (v3.1) ────────────────────────────────────
     tp_partial_pct: float = 0.05            # Partial TP at 5% unrealized profit (sell 50%)
     tp_full_pct: float = 0.10               # Full TP at 10% unrealized profit (sell 100%)

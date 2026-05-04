@@ -14,6 +14,7 @@ import csv
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
+from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -170,6 +171,49 @@ def build_daily_message(date_str: str | None = None) -> str:
     return msg
 
 
+def build_startup_alert(
+    mode: str,
+    status: str,
+    interval: int,
+    bankroll: float,
+    paper: bool,
+    wallet: str = "",
+    gas_note: str = "Check MATIC before live orders",
+    snipe_min_edge: float = 0.0,
+    floor: float = 5.0,
+    daily_dd_limit: float = 0.10,
+    max_open_positions: int = 0,
+) -> str:
+    mode_tag = "🟢 LIVE" if not paper else "🟡 PAPER"
+    status_tag = "🟢 CONNECTED" if status == "CONNECTED" else "🔴 CONNECTION FAILED"
+    wallet_short = f"{wallet[:6]}...{wallet[-4:]}" if wallet else "N/A"
+    return (
+        f"🚀 <b>PolyTrade Bot Started</b>  {mode_tag}\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"🧭 <b>Runtime</b>\n"
+        f"  • Mode        <code>{escape(mode)}</code>\n"
+        f"  • Status      <code>{status_tag}</code>\n"
+        f"  • Scan Loop   <code>{interval}s</code>\n"
+        f"  • Strategy    <code>Polymarket 5m Counter-Momentum</code>\n"
+        f"\n"
+        f"💼 <b>Capital</b>\n"
+        f"  • Bankroll    <code>${bankroll:.4f} USDC</code>\n"
+        f"  • Floor Stop  <code>${floor:.2f}</code>\n"
+        f"  • Daily DD    <code>{daily_dd_limit * 100:.0f}% hard stop</code>\n"
+        f"  • Open Slots  <code>{max_open_positions}</code>\n"
+        f"\n"
+        f"🎯 <b>Execution Watch</b>\n"
+        f"  • Snipe Edge  <code>{snipe_min_edge * 100:.1f}%+</code>\n"
+        f"  • Wallet      <code>{wallet_short}</code>\n"
+        f"  • Gas         <code>{escape(gas_note)}</code>\n"
+        f"\n"
+        f"📩 <b>You will receive alerts for:</b>\n"
+        f"  🟢 Entry opened | 🔴 Stop loss | 💰 Take profit\n"
+        f"  🏁 Settlement result | 🛑 Risk pause | ❌ Errors\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
+
 def build_trade_alert(
     asset: str,
     signal: str,
@@ -180,21 +224,85 @@ def build_trade_alert(
     entry_price: float = 0.50,
     ptb_display: str = "N/A",
     paper: bool = True,
+    confidence: float = 0.0,
+    edge_pct: float = 0.0,
+    shares: float = 0.0,
+    stop_loss: float = 0.0,
+    take_profit: float = 0.0,
+    order_id: str = "",
+    strategy: str = "auto",
+    risk_tier: str = "",
 ) -> str:
-    mode_tag  = "🟡 PAPER" if paper else "🟢 LIVE"
-    direction = "📉 NO  (Revert Down)" if signal == "NO" else "📈 YES (Revert Up)"
-    mom_str   = f"{momentum_pct:+.3f}%"
+    mode_tag = "🟡 PAPER" if paper else "🟢 LIVE"
+    direction = "🔴 NO (revert down)" if signal == "NO" else "🟢 YES (revert up)"
+    order_line = f"  • Order ID    <code>{escape(order_id)}</code>\n" if order_id else ""
     return (
-        f"🔔 <b>Trade Fired</b>  {mode_tag}\n"
+        f"🔔 <b>ENTRY OPENED</b>  {mode_tag}\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"🪙 Asset      <code>{asset}</code>\n"
-        f"📌 Signal     <code>{direction}</code>\n"
-        f"📊 Momentum   <code>{mom_str}</code>\n"
-        f"⭐ Score      <code>{score:.2f} / 0.95</code>\n"
-        f"💵 Size       <code>${position_size:.4f}</code>\n"
-        f"🎯 Entry      <code>{entry_price:.4f}</code>\n"
-        f"📍 PTB        <code>{ptb_display}</code>\n"
-        f"💼 Bankroll   <code>${bankroll:.4f}</code>\n"
+        f"🪙 <b>Market</b>\n"
+        f"  • Asset       <code>{escape(asset)}</code>\n"
+        f"  • Signal      <code>{direction}</code>\n"
+        f"  • Strategy    <code>{escape(strategy.upper())}</code>\n"
+        f"  • Risk Tier   <code>{escape(risk_tier.upper() or 'N/A')}</code>\n"
+        f"\n"
+        f"📊 <b>Signal Quality</b>\n"
+        f"  • Score       <code>{score:.2f}</code>\n"
+        f"  • Confidence  <code>{confidence:.1%}</code>\n"
+        f"  • Edge        <code>{edge_pct:+.2f}%</code>\n"
+        f"  • Momentum    <code>{momentum_pct:+.3f}%</code>\n"
+        f"\n"
+        f"💵 <b>Order</b>\n"
+        f"  • Entry       <code>{entry_price:.4f}</code>\n"
+        f"  • Shares      <code>{shares:.4f}</code>\n"
+        f"  • Cost        <code>${position_size:.4f}</code>\n"
+        f"  • Stop Loss   <code>{stop_loss:.4f}</code>\n"
+        f"  • Take Profit <code>{take_profit:.4f}</code>\n"
+        f"{order_line}"
+        f"\n"
+        f"📍 <b>Window</b>\n"
+        f"  • PTB         <code>{escape(ptb_display)}</code>\n"
+        f"  • Bankroll    <code>${bankroll:.4f}</code>\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━"
+    )
+
+
+def build_exit_alert(
+    title: str,
+    asset: str,
+    side: str,
+    entry_price: float,
+    exit_price: float,
+    pnl: float,
+    bankroll: float,
+    reason: str,
+    paper: bool = True,
+    shares: float = 0.0,
+    unrealized_pct: float = 0.0,
+    countdown: int | None = None,
+) -> str:
+    mode_tag = "🟡 PAPER" if paper else "🟢 LIVE"
+    win = pnl >= 0
+    result_tag = "🟢 PROFIT" if win else "🔴 LOSS"
+    pnl_str = f"+${pnl:.4f}" if win else f"-${abs(pnl):.4f}"
+    pct_line = f"  • Move        <code>{unrealized_pct:+.2f}%</code>\n" if unrealized_pct else ""
+    countdown_line = f"  • Countdown   <code>{countdown}s</code>\n" if countdown is not None else ""
+    return (
+        f"{'💰' if win else '🛑'} <b>{escape(title)}</b>  {mode_tag}\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"🏁 <b>Exit Result</b>\n"
+        f"  • Result      <code>{result_tag}</code>\n"
+        f"  • Asset       <code>{escape(asset)}</code>\n"
+        f"  • Side        <code>{escape(side)}</code>\n"
+        f"  • Reason      <code>{escape(reason)}</code>\n"
+        f"{countdown_line}"
+        f"\n"
+        f"💵 <b>P&amp;L</b>\n"
+        f"  • Entry       <code>{entry_price:.4f}</code>\n"
+        f"  • Exit        <code>{exit_price:.4f}</code>\n"
+        f"  • Shares      <code>{shares:.4f}</code>\n"
+        f"{pct_line}"
+        f"  • P&amp;L        <code>{pnl_str}</code>\n"
+        f"  • Bankroll    <code>${bankroll:.4f}</code>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━"
     )
 
@@ -284,28 +392,39 @@ def build_settlement_alert(
     pnl: float,
     bankroll: float,
     paper: bool = True,
+    entry_price: float = 0.0,
+    exit_price: float = 1.0,
+    shares: float = 0.0,
+    side: str = "",
+    reason: str = "binary settlement",
 ) -> str:
     mode_tag = "🟡 PAPER" if paper else "🟢 LIVE"
-    if won:
-        emoji = "🟢"
-        result_text = "WIN"
-        pnl_str = f"+${abs(pnl):.4f}"
-    else:
-        emoji = "🔴"
-        result_text = "LOSS"
-        pnl_str = f"-${abs(pnl):.4f}"
-        
+    result = "🟢 WIN" if won else "🔴 LOSS"
+    pnl_str = f"+${abs(pnl):.4f}" if won else f"-${abs(pnl):.4f}"
+    side_line = f"  • Side        <code>{escape(side)}</code>\n" if side else ""
+    price_lines = ""
+    if entry_price > 0:
+        price_lines = (
+            f"  • Entry       <code>{entry_price:.4f}</code>\n"
+            f"  • Exit        <code>{exit_price:.4f}</code>\n"
+            f"  • Shares      <code>{shares:.4f}</code>\n"
+        )
     return (
-        f"{emoji} <b>Trade Settled: {result_text}</b>  {mode_tag}\n"
+        f"🏁 <b>POSITION SETTLED</b>  {mode_tag}\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━\n"
-        f"🪙 Asset      <code>{asset}</code>\n"
-        f"💵 P&amp;L        <code>{pnl_str}</code>\n"
-        f"💼 Bankroll   <code>${bankroll:.4f}</code>\n"
+        f"🎯 <b>Result</b>\n"
+        f"  • Outcome     <code>{result}</code>\n"
+        f"  • Asset       <code>{escape(asset)}</code>\n"
+        f"{side_line}"
+        f"  • Reason      <code>{escape(reason)}</code>\n"
+        f"\n"
+        f"💵 <b>P&amp;L</b>\n"
+        f"{price_lines}"
+        f"  • P&amp;L        <code>{pnl_str}</code>\n"
+        f"  • Bankroll    <code>${bankroll:.4f}</code>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━"
     )
 
-
-# ── CLI ───────────────────────────────────────────────────────────────────────
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="PolyTrade Telegram Reporter")

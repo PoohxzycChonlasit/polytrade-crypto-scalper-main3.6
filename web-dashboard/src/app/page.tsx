@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useSharedState, Ic, LiveDot, Badge, Ticker, Particles } from "@/lib/shared";
+import { useSharedState, Ic, LiveDot, Ticker, Particles, SERVER_IP } from "@/lib/shared";
 import { OverviewScreen, PositionsScreen, QuantScreen, LogScreen } from "@/lib/mobile-screens";
 import { DesktopDashboard, DesktopPositions, DesktopAnalytics, DesktopLog } from "@/lib/desktop-screens";
 
@@ -147,6 +147,10 @@ function DesktopApp() {
           <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 10px", background: "rgba(0,255,80,0.03)", border: "1px solid rgba(0,255,80,0.08)", borderRadius: 10 }}>
             <LiveDot /><span style={{ fontSize: 10, color: "var(--t2)", fontWeight: 600 }}>Engine Running</span>
           </div>
+          <div style={{ marginTop: 8, padding: "0 4px" }}>
+            <span style={{ fontSize: 11, color: "var(--t3)" }}>IP Address: </span>
+            <span className="mono" style={{ fontSize: 11, color: "var(--t2)", fontWeight: 700 }}>{SERVER_IP}</span>
+          </div>
           <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 8, padding: "0 4px" }}>
             <div style={{ width: 24, height: 24, borderRadius: 7, background: "rgba(0,255,80,0.05)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--t3)" }}><Ic.Telegram /></div>
             <span style={{ fontSize: 11, color: "var(--t3)" }}>Telegram Connected</span>
@@ -163,6 +167,10 @@ function DesktopApp() {
             <p style={{ fontSize: 11, color: "var(--t2)" }}>Polymarket 5-min BTC/ETH/SOL · Polygon L2</p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(0,255,80,0.04)", border: "1px solid rgba(0,255,80,0.08)", borderRadius: 9, padding: "6px 12px" }}>
+              <span style={{ fontSize: 10, color: "var(--t3)" }}>IP Address:</span>
+              <span className="mono" style={{ fontSize: 11, color: "var(--t2)", fontWeight: 700 }}>{SERVER_IP}</span>
+            </div>
             <div style={{ display: "flex", alignItems: "center", gap: 6, background: "rgba(0,255,80,0.04)", border: "1px solid rgba(0,255,80,0.08)", borderRadius: 9, padding: "6px 12px" }}>
               <LiveDot size={5} />
               <span className="mono" style={{ fontSize: 11, color: "var(--t2)" }}>Synced {now}</span>

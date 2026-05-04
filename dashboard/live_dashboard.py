@@ -29,6 +29,7 @@ BASE     = Path(__file__).resolve().parent.parent
 LOGS_DIR = BASE / "runtime" / "realtime_logs"
 BT_DIR   = BASE / "backtest_results" / "polymarket_5m"
 REFRESH  = 30   # seconds
+SERVER_IP = "199.247.29.111"
 
 ASSET_COLORS: dict[str, str] = {
     "BTC": "#F7931A", "ETH": "#627EEA", "SOL": "#9945FF",
@@ -171,12 +172,13 @@ def render_header(cfg: dict, summary: dict) -> None:
     label   = "🟠 PAPER TRADING" if paper else "🔴 LIVE TRADING"
     now     = datetime.now(timezone.utc).strftime("%Y-%m-%d  %H:%M:%S UTC")
 
-    c1, c2, c3, c4, c5 = st.columns([4, 2, 2, 2, 3])
+    c1, c2, c3, c4, c5, c6 = st.columns([4, 2, 2, 2, 3, 2])
     c1.markdown("# 🤖 PolyTrade Bot")
     c2.markdown(f'<span class="status-badge {badge}">{label}</span>', unsafe_allow_html=True)
     c3.metric("Balance", f"${balance:.4f}")
     c4.metric("Floor Limit", f"${cfg.get('floor', 5.0):.2f}")
     c5.markdown(f"<div style='padding-top:16px;color:#555'>{now}</div>", unsafe_allow_html=True)
+    c6.markdown(f"<div style='padding-top:16px;color:#888'>IP Address: <code>{SERVER_IP}</code></div>", unsafe_allow_html=True)
     st.divider()
 
 

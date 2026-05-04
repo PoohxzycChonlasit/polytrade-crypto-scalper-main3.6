@@ -5,12 +5,14 @@ import json
 import logging
 import subprocess
 import threading
+from dataclasses import asdict
 from pathlib import Path
 
 
 from config.settings import get_settings
 from crypto_scalper.live_runner import main as run_scalper
-from utils.logger import setup_logger
+from utils.logger import get_telegram_notifier, setup_logger
+from polymarket.signal import BACKTEST_WIN_RATE
 
 
 LOGGER = logging.getLogger(__name__)
@@ -209,6 +211,25 @@ def run_polymarket_realtime(interval: int) -> int:
         "polymarket-realtime started | interval=%ds paper=%s snipe_edge=%.0f%%",
         interval, settings.paper_trading, settings.snipe_min_edge * 100,
     )
+    tg = get_telegram_notifier()
+    if tg:
+        mode = "PAPER" if settings.paper_trading else "LIVE"
+        status = "CONNECTED" if trader._connected else "CONNECTION_FAILED"
+        from utils.telegram_reporter import build_startup_alert
+        wallet = settings.polymarket_proxy_wallet or settings.polymarket_funder
+        tg.send_message(build_startup_alert(
+            mode=mode,
+            status=status,
+            interval=interval,
+            bankroll=settings.account_balance,
+            paper=settings.paper_trading,
+            wallet=wallet,
+            gas_note="Required for LIVE orders on Polygon",
+            snipe_min_edge=settings.snipe_min_edge,
+            floor=settings.bankroll_floor,
+            daily_dd_limit=settings.max_daily_drawdown,
+            max_open_positions=settings.max_open_positions,
+        ))
 
     try:
         from daily_report import run_scheduler
@@ -223,6 +244,7 @@ def run_polymarket_realtime(interval: int) -> int:
         last_cycle = time.monotonic() - interval  # fire immediately on first loop
 
         last_tick = 0.0
+        last_orderbook_tick = 0.0
 
         while not stop.is_set():
             now_mono = time.monotonic()
@@ -259,6 +281,30 @@ def run_polymarket_realtime(interval: int) -> int:
                         "countdown":     countdown,
                         "window_ts":     window_ts,
                     }
+
+                if now_mono - last_orderbook_tick >= 5.0:
+                    last_orderbook_tick = now_mono
+                    for ticker in ("BTC",):
+                        sig = trader.last_signals.get(ticker)
+                        outcome = sig.side if sig and sig.side in ("YES", "NO") else "YES"
+                        confidence = sig.score if sig and sig.score > 0 else BACKTEST_WIN_RATE
+                        metrics = trader.get_market_display_metrics(
+                            ticker=ticker,
+                            outcome=outcome,
+                            confidence=confidence,
+                        )
+                        ticker_updates.setdefault(ticker, {}).update({
+                            "bid":         metrics.bid,
+                            "ask":         metrics.ask,
+                            "spread":      metrics.spread,
+                            "snipe_score": metrics.snipe_score,
+                            "edge_pct":    metrics.edge_pct,
+                        })
+                        if settings.arb_display_enabled:
+                            arb = trader.get_arbitrage_opportunity(ticker)
+                            arb_data = asdict(arb)
+                            arb_data.pop("ticker", None)
+                            display.update_arbitrage(ticker, **arb_data)
 
                 display.update_realtime_batch(ticker_updates)
 
@@ -308,17 +354,6 @@ def run_polymarket_realtime(interval: int) -> int:
                 for outcome in outcomes:
                     ticker = outcome.market_id.replace("pm-5m-", "").upper()
 
-                    # Try fetching live orderbook (fails gracefully in paper mode)
-                    bid, ask, spread, snipe_score = 0.0, 0.0, 0.0, 0.0
-                    try:
-                        ob     = trader.client.get_orderbook(outcome.market_id)
-                        bid    = ob.best_bid
-                        ask    = ob.best_ask
-                        spread = ob.spread
-                        snipe_score = trader._snipe_score(ask, outcome.confidence)
-                    except Exception as exc:
-                        LOGGER.debug("Orderbook fetch failed for display %s: %s", outcome.market_id, exc)
-
                     decision  = "rejected" if outcome.skipped else "approved"
                     notional  = outcome.risk_plan.notional_size if outcome.risk_plan else 0.0
                     signal    = "long" if outcome.decision == "buy" else "flat" if outcome.skipped else "wait"
@@ -326,8 +361,21 @@ def run_polymarket_realtime(interval: int) -> int:
                     # Only call AI and Risk for open slots, but update display with latest fetched ptb
                     ptb_info = trader.ptb_tracker.get_market_ptb(ticker)
 
-                    # edge_pct: use snipe_score as a proxy; will be 0 until AI provides it
-                    edge_pct = snipe_score if snipe_score > 0 else 0.0
+                    sig = trader.last_signals.get(ticker)
+                    display_outcome = "NO" if outcome.decision == "sell" else "YES"
+                    if outcome.skipped and sig and sig.side in ("YES", "NO"):
+                        display_outcome = sig.side
+                    display_confidence = (
+                        outcome.confidence
+                        if outcome.confidence > 0
+                        else sig.score if sig and sig.score > 0
+                        else BACKTEST_WIN_RATE
+                    )
+                    metrics = trader.get_market_display_metrics(
+                        ticker=ticker,
+                        outcome=display_outcome,
+                        confidence=display_confidence,
+                    )
 
                     display.update_market(
                         ticker,
@@ -335,11 +383,11 @@ def run_polymarket_realtime(interval: int) -> int:
                         current_price = ptb_info.current_price,
                         is_above      = ptb_info.is_above_ptb,
                         price_diff    = ptb_info.price_diff_pct,
-                        bid           = bid,
-                        ask           = ask,
-                        spread        = spread,
-                        snipe_score   = snipe_score,
-                        edge_pct      = edge_pct,
+                        bid           = metrics.bid,
+                        ask           = metrics.ask,
+                        spread        = metrics.spread,
+                        snipe_score   = metrics.snipe_score,
+                        edge_pct      = metrics.edge_pct,
                         signal        = signal,
                         confidence    = outcome.confidence,
                         decision      = decision,
@@ -363,7 +411,7 @@ def run_polymarket_realtime(interval: int) -> int:
                         "decision":    decision,
                         "confidence":  outcome.confidence,
                         "skipped":     outcome.skipped,
-                        "snipe_score": snipe_score,
+                        "snipe_score": metrics.snipe_score,
                     })
 
                     # ── Write scan record to CSV log ──────────────────────────
