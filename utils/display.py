@@ -342,9 +342,9 @@ class RealtimeTickerDisplay:
 class PolymarketRealtimeDisplay:
     """Rich terminal display for --mode polymarket-realtime."""
 
-    _TICKERS = ["BTC", "ETH", "SOL", "XRP", "DOGE", "HYPE", "BNB"]
-    _WEAK    = {"BTC", "HYPE", "DOGE"}
-    _STRONG  = {"BNB", "XRP", "SOL"}
+    _TICKERS = ["BTC", "ETH"]
+    _WEAK    = {"BTC"}
+    _STRONG  = {"ETH"}
 
     def __init__(
         self,

@@ -284,7 +284,7 @@ def run_polymarket_realtime(interval: int) -> int:
 
                 if now_mono - last_orderbook_tick >= 5.0:
                     last_orderbook_tick = now_mono
-                    for ticker in ("BTC",):
+                    for ticker in display._TICKERS:
                         sig = trader.last_signals.get(ticker)
                         outcome = sig.side if sig and sig.side in ("YES", "NO") else "YES"
                         confidence = sig.score if sig and sig.score > 0 else BACKTEST_WIN_RATE
@@ -321,16 +321,17 @@ def run_polymarket_realtime(interval: int) -> int:
                 ws_status = trader.ptb_tracker._feed.get_ws_sync_status()
                 display.update_ws_status(ws_status)
 
-                # Log BTC oracle line every second (file log only — console removed)
-                btc = ticker_updates.get("BTC", {})
-                btc_edge = display._markets["BTC"].get("edge_pct") or 0.0
-                LOGGER.info(
-                    "[REALTIME 1s] BTC PTB: $%s | Oracle: $%s | Countdown: %ds | Edge: %.2f%%",
-                    f"{btc.get('ref_price', 0.0):,.2f}",
-                    f"{btc.get('current_price', 0.0):,.2f}",
-                    countdown,
-                    float(btc_edge) * 100,
-                )
+                # Log a compact oracle line for active markets only (file log only — console removed).
+                active_bits = []
+                for ticker in display._TICKERS:
+                    item = ticker_updates.get(ticker, {})
+                    edge = display._markets[ticker].get("edge_pct") or 0.0
+                    active_bits.append(
+                        f"{ticker} PTB=${float(item.get('ref_price', 0.0)):,.2f} "
+                        f"Oracle=${float(item.get('current_price', 0.0)):,.2f} "
+                        f"Edge={float(edge) * 100:.2f}%"
+                    )
+                LOGGER.info("[REALTIME 1s] %s | Countdown: %ds", " | ".join(active_bits), countdown)
 
             if elapsed >= interval:
                 last_cycle = time.monotonic()

@@ -1,0 +1,18 @@
+timestamp_utc,date_th,time_th,asset,feed,decision,confidence,edge,momentum_pct,score,signal,position_size,order_id,order_status,skip_reason,daily_pnl_pct,bankroll
+2026-05-04T05:49:34.563170+00:00,04/05/2026,05:49:34,BTC,polymarket-5m,rejected,0.5875,0.6500,0.0000,0.6500,NO,0.000000,,skipped,Entry timing: 27s < 30s min,0.0000,8.7000
+2026-05-04T05:50:33.732899+00:00,04/05/2026,05:50:33,BTC,polymarket-5m,rejected,0.6691,0.7000,0.0000,0.7000,NO,2.675000,,skipped,Position tracker blocked: Total exposure would exceed limit: 2.68 > 2.61 (30% of balance).,0.0000,8.7000
+2026-05-04T05:51:33.796111+00:00,04/05/2026,05:51:33,BTC,polymarket-5m,rejected,0.6624,0.7000,0.0000,0.7000,NO,3.675000,,skipped,Position tracker blocked: Total exposure would exceed limit: 3.67 > 2.61 (30% of balance).,0.0000,8.7000
+2026-05-04T06:29:09.982649+00:00,04/05/2026,06:29:09,BTC,polymarket-5m,approved,0.6481,0.7000,0.0000,0.7000,NO,0.160000,,skipped,,-0.0057,8.6500
+2026-05-04T06:29:10.187414+00:00,04/05/2026,06:29:10,ETH,polymarket-5m,approved,0.5843,0.8300,0.0000,0.8300,YES,0.069000,,skipped,,-0.0057,8.6500
+2026-05-04T06:29:59.258964+00:00,04/05/2026,06:29:59,BTC,polymarket-5m,rejected,0.5875,0.7800,0.0000,0.7800,YES,0.000000,,skipped,Entry timing: 2s < 30s min,-0.0057,8.6500
+2026-05-04T06:29:59.466349+00:00,04/05/2026,06:29:59,ETH,polymarket-5m,rejected,0.5875,0.7800,0.0000,0.7800,YES,0.000000,,skipped,Entry timing: 2s < 30s min,-0.0057,8.6500
+2026-05-04T06:30:59.481737+00:00,04/05/2026,06:30:59,BTC,polymarket-5m,rejected,0.6634,0.7300,0.0000,0.7300,YES,0.000000,,skipped,Sniper max entry price exceeded: 0.4550 > 0.45,-0.0057,8.6500
+2026-05-04T06:30:59.697771+00:00,04/05/2026,06:30:59,ETH,polymarket-5m,rejected,0.6807,0.7800,0.0000,0.7800,YES,0.000000,,skipped,Sniper max entry price exceeded: 0.5250 > 0.45,-0.0057,8.6500
+2026-05-04T06:31:59.861394+00:00,04/05/2026,06:31:59,BTC,polymarket-5m,rejected,0.5991,0.7300,0.0000,0.7300,YES,0.000000,,skipped,Sniper max entry price exceeded: 0.6450 > 0.45,-0.0057,8.6500
+2026-05-04T06:32:00.126868+00:00,04/05/2026,06:32:00,ETH,polymarket-5m,rejected,0.6292,0.8000,0.0000,0.8000,NO,3.500000,,skipped,Position tracker blocked: Total exposure would exceed limit: 3.50 > 2.60 (30% of balance).,-0.0057,8.6500
+2026-05-04T06:33:00.037500+00:00,04/05/2026,06:33:00,BTC,polymarket-5m,rejected,0.6382,0.7300,0.0000,0.7300,YES,0.000000,,skipped,Sniper max entry price exceeded: 0.7950 > 0.45,-0.0057,8.6500
+2026-05-04T06:33:00.305347+00:00,04/05/2026,06:33:00,ETH,polymarket-5m,rejected,0.6439,0.8000,0.0000,0.8000,NO,4.875000,,skipped,Position tracker blocked: Total exposure would exceed limit: 4.88 > 2.60 (30% of balance).,-0.0057,8.6500
+2026-05-04T06:34:00.845742+00:00,04/05/2026,06:34:00,BTC,polymarket-5m,rejected,0.6210,0.7300,0.0000,0.7300,YES,0.000000,,skipped,Sniper max entry price exceeded: 0.4750 > 0.45,-0.0057,8.6500
+2026-05-04T06:34:01.069167+00:00,04/05/2026,06:34:01,ETH,polymarket-5m,rejected,0.6263,0.8000,0.0000,0.8000,NO,3.514000,,skipped,Position tracker blocked: Total exposure would exceed limit: 3.51 > 2.60 (30% of balance).,-0.0057,8.6500
+2026-05-04T06:35:06.658340+00:00,04/05/2026,06:35:06,BTC,polymarket-5m,approved,0.7306,0.7000,0.0000,0.7000,NO,2.525000,,skipped,,-0.4909,4.4295
+2026-05-04T06:35:06.869122+00:00,04/05/2026,06:35:06,ETH,polymarket-5m,rejected,0.7212,0.8000,0.0000,0.8000,NO,0.000000,,skipped,Floor breach: balance $4.43 < floor $5.00,-0.4909,4.4295

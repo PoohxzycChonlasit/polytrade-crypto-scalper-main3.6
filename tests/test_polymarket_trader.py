@@ -229,14 +229,15 @@ class PolymarketTraderPaperModeTests(unittest.TestCase):
         # Exception is caught internally — cycle returns empty list, not a crash.
         self.assertEqual(outcomes, [])
 
-    def test_select_markets_returns_active_btc_market(self) -> None:
+    def test_select_markets_returns_active_btc_eth_markets(self) -> None:
         trader = self._make_trader()
 
         with patch.object(trader.gamma, "get_current_5min_market", return_value=None):
             selected = trader._select_markets(top_n=2)
 
-        self.assertEqual(len(selected), 1)
+        self.assertEqual(len(selected), 2)
         self.assertEqual(selected[0].market_id, "pm-5m-btc")
+        self.assertEqual(selected[1].market_id, "pm-5m-eth")
 
     def test_select_markets_caches_real_token_ids(self) -> None:
         trader = self._make_trader()
@@ -247,6 +248,7 @@ class PolymarketTraderPaperModeTests(unittest.TestCase):
 
         self.assertEqual(selected[0].market_id, "pm-5m-btc")
         self.assertEqual(trader._real_token_ids["BTC"], ("yes-token", "no-token"))
+        self.assertEqual(trader._real_token_ids["ETH"], ("yes-token", "no-token"))
 
 
 class TradeOutcomeTests(unittest.TestCase):

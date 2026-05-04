@@ -13,7 +13,6 @@ _DATA_API = "https://fapi.binance.com/futures/data"
 _SYMBOL_MAP = {
     "BTC": "BTCUSDT",
     "ETH": "ETHUSDT",
-    "SOL": "SOLUSDT",
 }
 
 class QuantIndicatorsFeed:

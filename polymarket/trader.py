@@ -168,15 +168,10 @@ class PolymarketTrader:
 
         Also refreshes self._real_token_ids so live orders use correct CLOB token IDs.
         """
-        # Only BTC is active — other tickers kept here for future re-enabling
+        # Keep the live universe small to control VPS bandwidth and log volume.
         crypto_tickers = {
             "BTC":  "BTC/USD",
-            # "ETH":  "ETH/USD",
-            # "SOL":  "SOL/USD",
-            # "XRP":  "XRP/USD",
-            # "DOGE": "DOGE/USD",
-            # "HYPE": "HYPE/USD",
-            # "BNB":  "BNB/USD",
+            "ETH":  "ETH/USD",
         }
         self._refresh_token_ids(crypto_tickers.keys())
 

@@ -1,26 +1,42 @@
 {
-  "timestamp": "2026-05-02T00:32:28.481124",
-  "account_balance": 50.0,
+  "timestamp": "2026-05-04T13:35:06.442248",
+  "account_balance": 4.42955,
   "open_positions": [],
   "is_paper_trading": false,
   "current_countdown": 0,
   "last_signals": {
     "BTC": {
       "asset": "BTC",
-      "side": "SKIP",
-      "score": 0.0,
+      "side": "NO",
+      "score": 0.7000000000000001,
       "momentum_pct": 0.0,
-      "rsi": 50.0,
-      "vol_ratio": 0.0,
-      "skip_reason": "no_strategy_met_threshold",
-      "strategy": "",
-      "zscore": -1.0917497439167103,
-      "adx": 11.771388454217782,
-      "orderbook_imbalance": 0.0,
+      "rsi": 30.624576419870607,
+      "vol_ratio": 3.2306068198234623,
+      "skip_reason": "",
+      "strategy": "trend",
+      "zscore": -2.0012496679811957,
+      "adx": 24.59909723739158,
+      "orderbook_imbalance": -0.9138487937821742,
+      "log_volatility": 0.0,
+      "cvd_60s_norm": 0.0,
+      "vpin_score": 0.0
+    },
+    "ETH": {
+      "asset": "ETH",
+      "side": "NO",
+      "score": 0.8000000000000002,
+      "momentum_pct": 0.0,
+      "rsi": 25.784386840585412,
+      "vol_ratio": 2.709269857339119,
+      "skip_reason": "",
+      "strategy": "trend",
+      "zscore": -2.337018472407326,
+      "adx": 30.464385459334096,
+      "orderbook_imbalance": -0.8879690355875713,
       "log_volatility": 0.0,
       "cvd_60s_norm": 0.0,
       "vpin_score": 0.0
     }
   },
-  "last_update": "00:32:28"
+  "last_update": "13:35:06"
 }

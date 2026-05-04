@@ -80,7 +80,7 @@ class Settings(BaseSettings):
 
     crypto_exchange: Literal["binance", "bybit", "coinbase"] = "binance"
     crypto_timeframe: str = "5m"
-    crypto_pairs: list[str] = Field(default_factory=lambda: ["BTC/USDT", "ETH/USDT", "SOL/USDT"])
+    crypto_pairs: list[str] = Field(default_factory=lambda: ["BTC/USDT", "ETH/USDT"])
     crypto_stake_currency: str = "USDT"
     crypto_dry_run: bool = True
     binance_api_key: SecretStr = Field(default=SecretStr(""))

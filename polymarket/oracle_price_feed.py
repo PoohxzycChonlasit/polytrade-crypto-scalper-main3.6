@@ -37,15 +37,10 @@ LOGGER = logging.getLogger(__name__)
 # ── Polymarket crypto-price API (Primary PTB source — openPrice = Chainlink strike) ──
 _PM_CRYPTO_URL = "https://polymarket.com/api/crypto/crypto-price"
 
-# Symbol names as the PM API expects them (all verified live against the endpoint)
+# Symbol names as the PM API expects them.
 _PM_SYMBOL: dict[str, str] = {
     "BTC":  "BTC",
     "ETH":  "ETH",
-    "SOL":  "SOL",
-    "XRP":  "XRP",
-    "DOGE": "DOGE",   # ✅ confirmed — "DOGECOIN" returns 400
-    "HYPE": "HYPE",
-    "BNB":  "BNB",
 }
 
 # ── Coinbase REST (live oracle + epoch-candle fallback) ───────────────────────
@@ -59,11 +54,6 @@ _GAMMA_BASE = "https://gamma-api.polymarket.com"
 ASSET_CONFIG: dict[str, dict] = {
     "BTC":  {"coinbase_pair": "BTC-USD",  "slug_prefix": "btc-updown-5m"},
     "ETH":  {"coinbase_pair": "ETH-USD",  "slug_prefix": "eth-updown-5m"},
-    "SOL":  {"coinbase_pair": "SOL-USD",  "slug_prefix": "sol-updown-5m"},
-    "XRP":  {"coinbase_pair": "XRP-USD",  "slug_prefix": "xrp-updown-5m"},
-    "DOGE": {"coinbase_pair": "DOGE-USD", "slug_prefix": "doge-updown-5m"},
-    "HYPE": {"coinbase_pair": "HYPE-USD", "slug_prefix": "hype-updown-5m"},
-    "BNB":  {"coinbase_pair": "BNB-USD",  "slug_prefix": "bnb-updown-5m"},
 }
 
 

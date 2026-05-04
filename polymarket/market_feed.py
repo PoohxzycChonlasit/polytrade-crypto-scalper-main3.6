@@ -25,15 +25,10 @@ _BINANCE_WS   = "wss://stream.binance.com/stream"
 _SYMBOL_MAP: dict[str, str] = {
     "BTC":  "BTCUSDT",
     "ETH":  "ETHUSDT",
-    "SOL":  "SOLUSDT",
-    "XRP":  "XRPUSDT",
-    "DOGE": "DOGEUSDT",
-    "BNB":  "BNBUSDT",
-    "HYPE": "HYPEUSDT",
 }
 
 # Only these assets are fetched/subscribed — others in _SYMBOL_MAP kept for future use
-_ACTIVE_ASSETS: set[str] = {"BTC"}
+_ACTIVE_ASSETS: set[str] = {"BTC", "ETH"}
 
 _MAX_CANDLES = 120  # ~10 hours of 5-min bars
 _READY_MIN   = 30   # minimum closed candles before feed is "ready" for signal
