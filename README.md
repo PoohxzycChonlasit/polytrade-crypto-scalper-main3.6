@@ -1,5 +1,7 @@
 # PolyTrade Crypto Scalper
 
+**Read this first:** This README preserves earlier version notes. Treat historical performance and operational claims as unverified for present use; this is not a deployment or trading approval.
+
 > **v4.0 — HFT Tiered Signal System**  
 > Algorithmic trading bot for **Polymarket 5-minute BTC binary prediction markets** on Polygon L2.  
 > Designed for high-frequency micro-grinding with Window-Delta primary signal + Counter-momentum entry timing.
